@@ -1,18 +1,19 @@
+
+import { Routes, Route, BrowserRouter } from "react-router-dom";
+import Dashboard from "./Dashboard";
 import Login from "./Login";
+
 
 function App() {
   return (
-    <>
-      <link rel="stylesheet" href="assets/css/d.css?ver=3.2.3" />
-      <link
-        id="skin-default"
-        rel="stylesheet"
-        href="assets/css/t.css?ver=3.2.3"
-      />
-      <Login></Login>
-      <script src="assets/js/bundlee5ca.js?ver=3.2.3"></script>
-      <script src="assets/js/scriptse5ca.js?ver=3.2.3"></script>
-    </>
+    <BrowserRouter>
+    
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
+    
+    </BrowserRouter>
   );
 }
 
