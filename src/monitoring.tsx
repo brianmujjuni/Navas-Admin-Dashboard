@@ -20,6 +20,7 @@ const Monitoring = () => {
                 <div className="card">
                   <h5 className="card-header bg-light">Fleet Monitoring</h5>
                   <div className="card-bod">
+                    <br />
                     <div className="row">
                       <div className="col-md-10">
                         <input

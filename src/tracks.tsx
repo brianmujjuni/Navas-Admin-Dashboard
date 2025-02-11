@@ -24,6 +24,21 @@ const Tracks = () => {
                     <div className="row">
                       <div className="col-md-5">
                         <h5>
+                          <b>Client</b>
+                        </h5>
+                      </div>
+                      <div className="col-md-7">
+                        <select className="form-select">
+                          <option value={DefaultUnitChoice}>
+                            Choose Client
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <br />
+                    <div className="row">
+                      <div className="col-md-5">
+                        <h5>
                           <b>Unit</b>
                         </h5>
                       </div>
@@ -37,42 +52,15 @@ const Tracks = () => {
                     <div className="row">
                       <div className="col-md-5">
                         <h5>
-                          <b>Color</b>
-                        </h5>
-                      </div>
-                      <div className="col-md-7">
-                        <select className="form-select">
-                          <option value={DefaultUnitChoice}>By Speed</option>
-                        </select>
-                      </div>
-                    </div>
-                    <br />
-                    <div className="row">
-                      <div className="col-md-5">
-                        <h5>
-                          <b>Line Thickness</b>
-                        </h5>
-                      </div>
-                      <div className="col-md-7">
-                        <select className="form-select">
-                          <option value={DefaultUnitChoice}>
-                            Choose Level
-                          </option>
-                        </select>
-                      </div>
-                    </div>
-                    <br />
-                    <div className="row">
-                      <div className="col-md-5">
-                        <h5>
-                          <b>Show Annotations</b>
+                          <b>Start Date</b>
                         </h5>
                       </div>
                       <div className="col-md-7">
                         <input
-                          type="checkbox"
-                          className="form-check-input"
-                          id="customCheck1"
+                          type="date"
+                          className="form-control"
+                          placeholder="YYYY-MM-DD"
+                          required
                         />
                       </div>
                     </div>
@@ -80,17 +68,27 @@ const Tracks = () => {
                     <div className="row">
                       <div className="col-md-5">
                         <h5>
-                          <b>Apply Trip Detector</b>
+                          <b>End Date</b>
                         </h5>
                       </div>
                       <div className="col-md-7">
                         <input
-                          type="checkbox"
-                          className="form-check-input"
-                          id="customCheck1"
+                          type="date"
+                          className="form-control"
+                          placeholder="YYYY-MM-DD"
+                          required
                         />
                       </div>
                     </div>
+                    <br />
+
+                    <button
+                      type="submit"
+                      className="btn btn-primary"
+                      style={{ float: "right" }}
+                    >
+                      Show Track
+                    </button>
                     <br />
                   </div>
                 </div>

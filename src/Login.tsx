@@ -1,9 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import AuthLogo from "./assets/images/narvafleet.png";
-import {
-  useNavigate,
-} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
   const [username, setUsername] = useState("");
@@ -141,7 +139,10 @@ const Login = () => {
                     </label>
                   </div>
 
-                  <a href="auth-recoverpw.html" className="text-muted border-bottom border-dashed">
+                  <a
+                    href="auth-recoverpw.html"
+                    className="text-muted border-bottom border-dashed"
+                  >
                     Forgot Password
                   </a>
                 </div>
@@ -159,11 +160,18 @@ const Login = () => {
 
               <p className="text-danger fs-14 mb-4">
                 Don't have an account?{" "}
-                <a href="auth-register.html" className="fw-semibold text-dark ms-1">
+                <a
+                  href="auth-register.html"
+                  className="fw-semibold text-dark ms-1"
+                >
                   Contact Us
                 </a>
               </p>
-              <span style={{marginTop: "30%"}}><small>&copy;3D SERVICES LIMITED&trade; all Rights Reserved</small></span>
+              <span style={{ marginTop: "30%" }}>
+                <small>
+                  &copy;3D SERVICES LIMITED&trade; all Rights Reserved
+                </small>
+              </span>
             </div>
           </div>
 
@@ -192,7 +200,11 @@ const Login = () => {
                 marginTop: "35%",
               }}
             >
-              Narvas System<sup><small>&trade;</small></sup> - 3D Services
+              Narvas System
+              <sup>
+                <small>&trade;</small>
+              </sup>{" "}
+              - 3D Services
             </h2>
           </div>
         </div>
