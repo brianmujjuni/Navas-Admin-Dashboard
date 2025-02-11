@@ -38,7 +38,7 @@ function NavigationBar() {
                   </a>
                 </li>
 
-                <li className="nav-item">
+                {/* <li className="nav-item">
                   <a
                     className="nav-link"
                     href="/messages"
@@ -50,7 +50,7 @@ function NavigationBar() {
                     </span>
                     <span className="menu-text">Messages</span>
                   </a>
-                </li>
+                </li> */}
 
                 <li className="nav-item">
                   <a
@@ -80,7 +80,7 @@ function NavigationBar() {
                   </a>
                 </li>
 
-                <li className="nav-item">
+                {/* <li className="nav-item">
                   <a
                     className="nav-link"
                     href="/routes"
@@ -92,7 +92,7 @@ function NavigationBar() {
                     </span>
                     <span className="menu-text">Routes</span>
                   </a>
-                </li>
+                </li> */}
 
                 <li className="nav-item">
                   <a
@@ -105,6 +105,20 @@ function NavigationBar() {
                       <i className="ti ti-device-desktop-code"></i>
                     </span>
                     <span className="menu-text">Units</span>
+                  </a>
+                </li>
+
+                <li className="nav-item">
+                  <a
+                    className="nav-link"
+                    href="/user-management"
+                    id="topnav-pages"
+                    role="button"
+                  >
+                    <span className="menu-icon">
+                      <i className="ti ti-users-group"></i>
+                    </span>
+                    <span className="menu-text">Users</span>
                   </a>
                 </li>
 
@@ -134,33 +148,33 @@ function NavigationBar() {
                       </span>
                       <span className="menu-text">Drivers</span>
                     </a>
-                    <a className="dropdown-item" href="/trailers">
+                    {/* <a className="dropdown-item" href="/trailers">
                       <span className="menu-icon">
                         <i className="ti ti-truck-delivery"></i>
                       </span>
                       <span className="menu-text">Trailers</span>
-                    </a>
+                    </a> */}
 
-                    <a className="dropdown-item" href="/passengers">
+                    {/* <a className="dropdown-item" href="/passengers">
                       <span className="menu-icon">
                         <i className="ti ti-users"></i>
                       </span>
                       <span className="menu-text">Passengers</span>
-                    </a>
+                    </a> */}
 
-                    <a className="dropdown-item" href="/jobs">
+                    {/* <a className="dropdown-item" href="/jobs">
                       <span className="menu-icon">
                         <i className="ti ti-file-stack"></i>
                       </span>
                       <span className="menu-text">Jobs</span>
-                    </a>
+                    </a> */}
 
-                    <a className="dropdown-item" href="/user-management">
+                    {/* <a className="dropdown-item" href="/user-management">
                       <span className="menu-icon">
                         <i className="ti ti-users-group"></i>
                       </span>
                       <span className="menu-text">Users</span>
-                    </a>
+                    </a> */}
                   </div>
                 </li>
               </ul>

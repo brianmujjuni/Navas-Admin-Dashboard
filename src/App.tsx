@@ -3,6 +3,8 @@ import Dashboard from "./Dashboard";
 import Login from "./Login";
 import Monitoring from "./monitoring";
 import Tracks from "./tracks";
+import UnitsList from "./UnitsList";
+import Reports from "./Reports";
 
 function App() {
   return (
@@ -12,6 +14,8 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/monitoring" element={<Monitoring />} />
         <Route path="/tracks" element={<Tracks />} />
+        <Route path="/devices" element={<UnitsList />} />
+        <Route path="/reports" element={<Reports />} />
       </Routes>
     </BrowserRouter>
   );

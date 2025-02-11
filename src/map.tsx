@@ -1,66 +1,33 @@
-import "@tomtom-international/web-sdk-maps/dist/maps.css";
-import tt from "@tomtom-international/web-sdk-maps";
-import { useEffect, useRef, useState } from "react";
+import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 
-function TheMap() {
-  const mapElement = useRef<HTMLDivElement | null>(null);
-  const [mapLongitude, setMapLongitude] = useState<number>(32.2903);
-  const [mapLatitude, setMapLatitude] = useState<number>(1.3733);
-  const [mapZoom, setMapZoom] = useState<number>(6);
-  const [map, setMap] = useState<tt.Map | null>(null);
+const mapContainerStyle = {
+  width: "100%",
+  height: "600px",
+};
 
-  useEffect(() => {
-    if (mapElement.current) {
-      const ttMap = tt.map({
-        key: "ISZP8XQsiEllwh7VGGg9Zp4tgFAEdfIG",
-        container: mapElement.current,
-        center: [mapLongitude, mapLatitude],
-        zoom: mapZoom,
-      });
-      setMap(ttMap);
-      return () => ttMap.remove();
-    }
-  }, [mapElement, mapLongitude, mapLatitude, mapZoom]);
+const center = {
+  lat: 1.3733,
+  lng: 32.2903,
+};
 
-  const increaseZoom = () => {
-    if (map && mapZoom < 20) {
-      const newZoom = mapZoom + 1;
-      setMapZoom(newZoom);
-      map.setZoom(newZoom);
-    }
-  };
-
-  const decreaseZoom = () => {
-    if (map && mapZoom > 1) {
-      const newZoom = mapZoom - 1;
-      setMapZoom(newZoom);
-      map.setZoom(newZoom);
-    }
-  }
-
+const TheMap = () => {
   return (
-    <>
-      <div className="col-md-8">
-        <div
-          ref={mapElement}
-          style={{
-            width: "100%",
-            height: "100vh",
-            position: "relative",
+    <div className="col-md-8">
+      <LoadScript googleMapsApiKey="AIzaSyCi_02ZC4aH5LpyrTOEKs6Pc2SUPTvoamM">
+        <GoogleMap
+          mapContainerStyle={mapContainerStyle}
+          zoom={7}
+          center={center}
+          options={{
+            fullscreenControl: false,
+            gestureHandling: "greedy",
           }}
-        ></div>
-
-        <div className="map-controls">
-          <button onClick={increaseZoom} className="zoom-button">
-            +
-          </button>
-          <button onClick={decreaseZoom} className="zoom-button">
-            -
-          </button>
-        </div>
-      </div>
-    </>
+        >
+          <Marker position={center} />
+        </GoogleMap>
+      </LoadScript>
+    </div>
   );
-}
+};
 
 export default TheMap;
