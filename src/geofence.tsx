@@ -5,6 +5,7 @@ import Header from "./header";
 import TheMap from "./map";
 import { useState } from "react";
 import GeofenceTable from "./geofence_table";
+import Footer from "./footer";
 
 const DefaultUnitChoice = "";
 
@@ -122,25 +123,7 @@ const Geofence = () => {
               <TheMap></TheMap>
             </div>
           </div>
-
-          <footer className="footer">
-            <div className="page-container">
-              <div className="row">
-                <div className="col-md-6 text-center text-md-start">
-                  {new Date().getFullYear()} &copy; 3D SERVICES™ - all rights
-                  reserved
-                </div>
-                <div className="col-md-6">
-                  <div className="text-md-end footer-links d-none d-md-block">
-                    <a href="javascript: void(0);">
-                      <i className="ti ti-location-search"></i>
-                      &nbsp;&nbsp; Unit Logs
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </footer>
+            <Footer/>
         </div>
       </div>
     </>

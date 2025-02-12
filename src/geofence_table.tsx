@@ -32,8 +32,8 @@ function GeofenceTable() {
               <td>
                 <div className="form-check">
                   <input
-                    className="form-check-input"
-                    type="checkbox"
+                    className="form-radio-input"
+                    type="radio"
                     value=""
                     id="flexCheckDefault"
                   ></input>
@@ -69,7 +69,7 @@ function GeofenceTable() {
                     className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
                   >
                     {" "}
-                    <i className="ti ti-download"></i>
+                    <i className="ti ti-layers-alt"></i>
                   </a>
                   <a
                     href="javascript:void(0);"
