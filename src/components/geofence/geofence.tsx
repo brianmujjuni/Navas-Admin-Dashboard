@@ -7,6 +7,7 @@ import TheMap from "../../map";
 import { useState } from "react";
 import GeofenceTable from "./geofence_table";
 import Footer from "../../footer";
+import GeofenceGroup from "./geofence_group";
 ;
 
 const DefaultUnitChoice = "";
@@ -114,8 +115,8 @@ const Geofence = () => {
                           </div>
                         </div>
                       </div>
-                     
-                    ): (<p>Hello tab group</p>)}
+                   
+                    ): (<GeofenceGroup/>)}
                     </div>
                   </div>
                 </div>
