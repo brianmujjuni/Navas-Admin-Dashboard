@@ -2,9 +2,8 @@ import SearchSystem from "./search_system";
 import NavigationBar from "./navbar";
 import "./assets/dash-assets/css/map.css";
 import Header from "./header";
-import TheMap from "./map";
-import AddUnitModal from "./AddUnitModal";
-import openModal from "./AddUnitModal";
+import UnitListing from "./UnitList";
+import UnitConfigurator from "./Units_Configurator";
 
 const UnitsList = () => {
   return (
@@ -13,7 +12,6 @@ const UnitsList = () => {
         <Header />
         <SearchSystem />
         <NavigationBar />
-        <AddUnitModal />
 
         <div className="page-content">
           <div className="page-container">
@@ -21,20 +19,11 @@ const UnitsList = () => {
             <div className="row">
               <div className="col-md-4">
                 <div className="card">
-                  <h5 className="card-header bg-light">Units Management</h5>
+                  <h5 className="card-header bg-light">Units List</h5>
                   <div className="card-bod">
                     <br />
                     <div className="row">
-                      <div className="col-md-4">
-                        <button
-                          type="button"
-                          className="btn btn-dark"
-                          onClick={openModal}
-                        >
-                          <i className="ti ti-plus fs-18"></i> &nbsp;New
-                        </button>
-                      </div>
-                      <div className="col-md-8">
+                      <div className="col-md-8" style={{ marginLeft: "2%" }}>
                         <input
                           type="email"
                           id="example-email"
@@ -47,25 +36,17 @@ const UnitsList = () => {
 
                     <br />
 
-                    <div className="list-group">
-                      <a
-                        href="ui-list-group.html#"
-                        className="list-group-item list-group-item-action"
-                      >
-                        UBN 783N
-                      </a>
-                      <a
-                        href="ui-list-group.html#"
-                        className="list-group-item list-group-item-action"
-                      >
-                        UA 3433N
-                      </a>
-                    </div>
+                    <UnitListing></UnitListing>
                   </div>
                 </div>
               </div>
-
-              <TheMap></TheMap>
+              <div className="col-md-8">
+                <div className="card">
+                  <div className="card-body">
+                    <UnitConfigurator></UnitConfigurator>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 

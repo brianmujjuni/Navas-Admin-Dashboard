@@ -111,8 +111,13 @@ const Reports = () => {
                   </div>
                 </div>
               </div>
+
               <div className="col-md-8">
-                <PreviousReportsLog></PreviousReportsLog>
+                <div className="card">
+                  <div className="card-body">
+                    <PreviousReportsLog></PreviousReportsLog>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

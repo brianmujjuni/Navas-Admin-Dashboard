@@ -3,7 +3,7 @@ import Dashboard from "./Dashboard";
 import Login from "./Login";
 import Monitoring from "./monitoring";
 import Tracks from "./tracks";
-import UnitsList from "./UnitsList";
+import UnitsList from "./UnitsManagement";
 import Reports from "./Reports";
 import Geofence from "./geofence";
 
