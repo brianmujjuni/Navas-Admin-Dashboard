@@ -4,6 +4,7 @@ import "./assets/dash-assets/css/map.css";
 import Header from "./header";
 import TheMap from "./map";
 import { useState } from "react";
+import GeofenceTable from "./geofence_table";
 
 const DefaultUnitChoice = "";
 
@@ -101,8 +102,18 @@ const Geofence = () => {
                             </div>
                           </form>
                         </div>
+                          {/* geofence list */}
+                      <div className="col-md-12">
+                        <div className="card">
+                            <div className="card-body">
+                                <GeofenceTable/>
+                            </div>
+                        </div>
+                      </div>
                       </div>
                       {/* geofence table list ends here */}
+                    
+
                     </div>
                   </div>
                 </div>
