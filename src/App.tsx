@@ -5,7 +5,7 @@ import Monitoring from "./monitoring";
 import Tracks from "./tracks";
 import UnitsList from "./UnitsManagement";
 import Reports from "./Reports";
-import Geofence from "./geofence";
+import Geofence from "./components/geofence/geofence";
 
 function App() {
   return (

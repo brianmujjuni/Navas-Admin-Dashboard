@@ -88,4 +88,6 @@ function GeofenceTable() {
   );
 }
 
+
+
 export default GeofenceTable;

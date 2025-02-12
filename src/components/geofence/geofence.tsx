@@ -1,11 +1,13 @@
-import SearchSystem from "./search_system";
-import NavigationBar from "./navbar";
-import "./assets/dash-assets/css/map.css";
-import Header from "./header";
-import TheMap from "./map";
+// import "./assets/dash-assets/css/map.css";
+// import "../../assets/dash-assets/map.css"
+import SearchSystem from "../../search_system";
+import Header from "../../header";
+import NavigationBar from "../../navbar"
+import TheMap from "../../map";
 import { useState } from "react";
 import GeofenceTable from "./geofence_table";
-import Footer from "./footer";
+import Footer from "../../footer";
+;
 
 const DefaultUnitChoice = "";
 
@@ -17,7 +19,6 @@ const Geofence = () => {
         <Header />
         <SearchSystem />
         <NavigationBar />
-
         <div className="page-content">
           <div className="page-container">
             <br />
@@ -52,7 +53,8 @@ const Geofence = () => {
                         </div>
                       </div>
                       {/* tabs end here */}
-                      {/* geofence table list starts here */}
+                      { activeTab === "tab1" ? (
+                      
                       <div className="row">
                         <div className="col-md-12">
                           <form className="row gy-2 gx-3 align-items-center ">
@@ -103,18 +105,17 @@ const Geofence = () => {
                             </div>
                           </form>
                         </div>
-                          {/* geofence list */}
-                      <div className="col-md-12">
-                        <div className="card">
+                        {/* geofence list */}
+                        <div className="col-md-12">
+                          <div className="card">
                             <div className="card-body">
-                                <GeofenceTable/>
+                              <GeofenceTable />
                             </div>
+                          </div>
                         </div>
                       </div>
-                      </div>
-                      {/* geofence table list ends here */}
-                    
-
+                     
+                    ): (<p>Hello tab group</p>)}
                     </div>
                   </div>
                 </div>
@@ -123,7 +124,7 @@ const Geofence = () => {
               <TheMap></TheMap>
             </div>
           </div>
-            <Footer/>
+          <Footer />
         </div>
       </div>
     </>
