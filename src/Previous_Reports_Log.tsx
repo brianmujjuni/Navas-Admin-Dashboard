@@ -1,14 +1,14 @@
 function PreviousReportsLog() {
   return (
     <>
-      <div className="card-header d-flex align-items-center justify-content-between border-bottom border-light">
+      {/* <div className="card-header d-flex align-items-center justify-content-between border-bottom border-light">
         <h4 className="header-title">Report Logs</h4>
-      </div>
+      </div> */}
       <div className="table-responsive">
         <table className="table table-hover text-nowrap mb-">
           <thead className="bg-light-subtle">
             <tr>
-              <th>&nbsp;&nbsp;</th>
+              <th>Report Logs</th>
               <th>&nbsp;&nbsp;</th>
               <th className="text-center" style={{ width: "120px;" }}>
                 &nbsp;&nbsp;
