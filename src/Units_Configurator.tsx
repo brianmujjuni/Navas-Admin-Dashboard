@@ -1,23 +1,115 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 function UnitConfigurator() {
   const [activeTab, setActiveTab] = useState("home-b2");
+
+  // Device Model Dropdown
+  const [searchQueryModel, setSearchQueryModel] = useState("");
+  const [showDropdownModel, setShowDropdownModel] = useState(false);
+  const [selectedModel, setSelectedModel] = useState("");
+
+  // Simcard Dropdown
+  const [searchQueryType, setSearchQueryType] = useState("");
+  const [showDropdownType, setShowDropdownType] = useState(false);
+  const [selectedType, setSelectedType] = useState("");
+
+  // References for detecting clicks outside
+  const modelDropdownRef = useRef<HTMLDivElement | null>(null);
+  const simcardDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        modelDropdownRef.current &&
+        !modelDropdownRef.current.contains(event.target as Node)
+      ) {
+        setShowDropdownModel(false);
+      }
+      if (
+        simcardDropdownRef.current &&
+        !simcardDropdownRef.current.contains(event.target as Node)
+      ) {
+        setShowDropdownType(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  const deviceModels = [
+    { value: "", label: "None" },
+    { value: "xirgo_global", label: "Xirgo Global" },
+    { value: "teltonika", label: "Teltonika" },
+    { value: "wetrack2_gto6", label: "Wetrack2 / GTo6 Protocol" },
+    { value: "ruptela", label: "Ruptela" },
+  ];
+
+  const simCards = [
+    { value: "", label: "None" },
+    { value: "id_93922933", label: "+256757635222" },
+    { value: "id_32222939", label: "+256788575166" },
+    { value: "id13933333", label: "+2567836722232" },
+  ];
+
+  const filteredModels = deviceModels.filter((device) =>
+    device.label.toLowerCase().includes(searchQueryModel.toLowerCase())
+  );
+
+  const filteredSimcards = simCards.filter((type) =>
+    type.label.toLowerCase().includes(searchQueryType.toLowerCase())
+  );
 
   return (
     <div className="col-xl-12">
       <div className="card-header border-bottom border-dashed d-flex align-items-center">
         <h4 className="header-title">Unit Configuration ToolKit</h4>
       </div>
-      <div style={{ float: "right" }}>
-        <select className="form-control">
-          <option value="">Choose Device Model</option>
-          <option value="xirgo_global">Xirgo Global</option>
-          <option value="teltonika">Teltonika</option>
-          <option value="wetrack2_gto6">Wetrack2 / GTo6 Protocol</option>
-          <option value="ruptela">Ruptela</option>
-        </select>
+
+      {/* Device Model Dropdown (Top Right) */}
+      <div
+        ref={modelDropdownRef}
+        style={{ float: "right", position: "relative", width: "250px" }}
+      >
+        <input
+          type="text"
+          className="form-control"
+          placeholder="Choose Device Model"
+          value={selectedModel || searchQueryModel}
+          onChange={(e) => setSearchQueryModel(e.target.value)}
+          onFocus={() => setShowDropdownModel(true)}
+        />
+        {showDropdownModel && (
+          <ul
+            className="list-group position-absolute w-100 mt-1"
+            style={{ zIndex: 1000 }}
+          >
+            {filteredModels.length > 0 ? (
+              filteredModels.map((device) => (
+                <li
+                  key={device.value}
+                  className="list-group-item list-group-item-action"
+                  onClick={() => {
+                    setSelectedModel(device.label);
+                    setSearchQueryModel("");
+                    setShowDropdownModel(false);
+                  }}
+                  style={{ cursor: "pointer" }}
+                >
+                  {device.label}
+                </li>
+              ))
+            ) : (
+              <li className="list-group-item text-muted">No results found</li>
+            )}
+          </ul>
+        )}
       </div>
 
+      {/* Tabs Navigation */}
       <ul className="nav nav-tabs nav-justified nav-bordered nav-bordered-danger mb-3">
         {[
           { id: "home-b2", icon: "ti ti-home", label: "Device Properties" },
@@ -45,6 +137,7 @@ function UnitConfigurator() {
         ))}
       </ul>
 
+      {/* Tab Content */}
       <div className="tab-content">
         <div
           className={`tab-pane ${activeTab === "home-b2" ? "show active" : ""}`}
@@ -53,41 +146,60 @@ function UnitConfigurator() {
           <div className="row">
             <div className="col-md-4">
               <input
-                type="email"
-                id="example-email"
-                name="example-email"
+                type="text"
+                name="imei"
                 className="form-control"
-                placeholder="Imei Number..."
+                placeholder="IMEI Number..."
               />
             </div>
             <div className="col-md-4">
               <input
-                type="email"
-                id="example-email"
-                name="example-email"
+                type="text"
+                name="deviceName"
                 className="form-control"
                 placeholder="Device Name"
               />
             </div>
-            <div className="col-md-4">
-              <div className="mb-3">
-                <select
-                  className="form-control"
-                  id="choices-single-no-search"
-                  name="choices-single-no-search"
-                  data-choices
-                  data-choices-search-false="true"
-                  data-choices-removeItem="true"
+            <div
+              className="col-md-4 position-relative"
+              ref={simcardDropdownRef}
+            >
+              {/* Simcard Dropdown */}
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Select Simcard"
+                value={selectedType || searchQueryType}
+                onChange={(e) => setSearchQueryType(e.target.value)}
+                onFocus={() => setShowDropdownType(true)}
+              />
+              {showDropdownType && (
+                <ul
+                  className="list-group position-absolute w-100 mt-1"
+                  style={{ zIndex: 1000 }}
                 >
-                  <option value="Zero">Zero</option>
-                  <option value="One">One</option>
-                  <option value="Two">Two</option>
-                  <option value="Three">Three</option>
-                  <option value="Four">Four</option>
-                  <option value="Five">Five</option>
-                  <option value="Six">Six</option>
-                </select>
-              </div>
+                  {filteredSimcards.length > 0 ? (
+                    filteredSimcards.map((type) => (
+                      <li
+                        key={type.value}
+                        className="list-group-item list-group-item-action"
+                        onClick={() => {
+                          setSelectedType(type.label);
+                          setSearchQueryType("");
+                          setShowDropdownType(false);
+                        }}
+                        style={{ cursor: "pointer" }}
+                      >
+                        {type.label}
+                      </li>
+                    ))
+                  ) : (
+                    <li className="list-group-item text-muted">
+                      No results found
+                    </li>
+                  )}
+                </ul>
+              )}
             </div>
           </div>
         </div>
@@ -102,7 +214,7 @@ function UnitConfigurator() {
               P
             </span>
             "Hi there! I'm a passionate individual who loves to explore new
-            ideas and connect with like-minded people..."
+            ideas..."
           </p>
         </div>
         <div
