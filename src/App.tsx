@@ -6,6 +6,7 @@ import Tracks from "./tracks";
 import UnitsList from "./UnitsManagement";
 import Reports from "./Reports";
 import Geofence from "./components/geofence/geofence";
+import Drivers from "./components/drivers/drivers";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/devices" element={<UnitsList />} />
         <Route path="/reports" element={<Reports />} />
         <Route path="/geofence" element={<Geofence />} />
+        <Route path="/drivers" element={<Drivers />} />
       </Routes>
     </BrowserRouter>
   );
