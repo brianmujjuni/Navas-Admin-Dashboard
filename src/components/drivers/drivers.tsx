@@ -3,8 +3,27 @@ import Header from "../../header";
 import NavigationBar from "../../navbar";
 import TheMap from "../../map";
 import Footer from "../../footer";
+import { useEffect, useRef, useState } from "react";
 
 export default function Drivers() {
+  const selectDropdownRef = useRef<HTMLDivElement | null>(null);
+  const [showSelectOptions, setShowSelectOptions] = useState(false);
+
+  useEffect(() => {
+    const handlClickOutside = (event: MouseEvent) => {
+      if (
+        selectDropdownRef.current &&
+        !selectDropdownRef.current.contains(event.target as Node)
+      ) {
+        setShowSelectOptions(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handlClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handlClickOutside);
+    };
+  },[]);
   return (
     <div className="wrapper">
       <Header />
@@ -21,10 +40,36 @@ export default function Drivers() {
                     <div className="col-md-12 gap-2">
                       <div className="row">
                         <div className="col-md-4">
-                        <button type="button" className="btn btn-light">New</button>
+                          <button type="button" className="btn btn-light">
+                            New
+                          </button>
                         </div>
                         <div className="col-md-4">
-                            <input type="text"  className="form-control" placeholder="Choose drivers category" />
+                          <input
+                            type="text"
+                            className="form-control"
+                            placeholder="Choose drivers category"
+                            onFocus={() => setShowSelectOptions(true)}
+                          />
+                          {showSelectOptions && (
+                            <ul
+                              className="list-group position-absolute w-50 mt-1"
+                              style={{ zIndex: 1000 }}
+                            >
+                              <li className="list-group-item list-group-item-action" onClick={()=>setShowSelectOptions(false)}>
+                                No results found
+                              </li>
+                              <li className="list-group-item list-group-item-action">
+                                No results found
+                              </li>
+                              <li className="list-group-item list-group-item-action">
+                                No results found
+                              </li>
+                              <li className="list-group-item list-group-item-action">
+                                No results found
+                              </li>
+                            </ul>
+                          )}
                         </div>
                         <div className="col-md-4">
                           <input
