@@ -13,9 +13,23 @@ function UnitConfigurator() {
   const [showDropdownType, setShowDropdownType] = useState(false);
   const [selectedType, setSelectedType] = useState("");
 
+  // clients Dropdown
+  const [searchQueryTypeClient, setSearchQueryTypeClient] = useState("");
+  const [showDropdownTypeClient, setShowDropdownTypeClient] = useState(false);
+  const [selectedTypeClient, setSelectedTypeClient] = useState("");
+
+  // billing plan Dropdown
+  const [searchQueryTypeBillingPlan, setSearchQueryTypeBillingPlan] =
+    useState("");
+  const [showDropdownTypeBillingPlan, setShowDropdownTypeBillingPlan] =
+    useState(false);
+  const [selectedTypeBillingPlan, setSelectedTypeBillingPlan] = useState("");
+
   // References for detecting clicks outside
   const modelDropdownRef = useRef<HTMLDivElement | null>(null);
   const simcardDropdownRef = useRef<HTMLDivElement | null>(null);
+  const clientListDropdownRef = useRef<HTMLDivElement | null>(null);
+  const billingPlanListDropdownRef = useRef<HTMLDivElement | null>(null);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -31,6 +45,20 @@ function UnitConfigurator() {
         !simcardDropdownRef.current.contains(event.target as Node)
       ) {
         setShowDropdownType(false);
+      }
+
+      if (
+        clientListDropdownRef.current &&
+        !clientListDropdownRef.current.contains(event.target as Node)
+      ) {
+        setShowDropdownTypeClient(false);
+      }
+
+      if (
+        billingPlanListDropdownRef.current &&
+        !billingPlanListDropdownRef.current.contains(event.target as Node)
+      ) {
+        setShowDropdownTypeBillingPlan(false);
       }
     }
 
@@ -55,12 +83,34 @@ function UnitConfigurator() {
     { value: "id13933333", label: "+2567836722232" },
   ];
 
+  const clientList = [
+    { value: "", label: "None" },
+    { value: "client9993933", label: "Mukwano Testing" },
+    { value: "client3332233", label: "3D Services Client Test" },
+    { value: "client11129292", label: "Sample Client Testing" },
+  ];
+
+  const billingPlans = [
+    { value: "", label: "None" },
+    { value: "xirgo_global", label: "Gold" },
+    { value: "teltonika", label: "Platinum" },
+    { value: "wetrack2_gto6", label: "Econnomy" },
+  ];
+
   const filteredModels = deviceModels.filter((device) =>
     device.label.toLowerCase().includes(searchQueryModel.toLowerCase())
   );
 
   const filteredSimcards = simCards.filter((type) =>
     type.label.toLowerCase().includes(searchQueryType.toLowerCase())
+  );
+
+  const filteredClients = clientList.filter((type) =>
+    type.label.toLowerCase().includes(searchQueryTypeClient.toLowerCase())
+  );
+
+  const filteredBillingPlans = billingPlans.filter((type) =>
+    type.label.toLowerCase().includes(searchQueryTypeBillingPlan.toLowerCase())
   );
 
   return (
@@ -187,6 +237,180 @@ function UnitConfigurator() {
                           setSelectedType(type.label);
                           setSearchQueryType("");
                           setShowDropdownType(false);
+                        }}
+                        style={{ cursor: "pointer" }}
+                      >
+                        {type.label}
+                      </li>
+                    ))
+                  ) : (
+                    <li className="list-group-item text-muted">
+                      No results found
+                    </li>
+                  )}
+                </ul>
+              )}
+            </div>
+            <br />
+            <br />
+            <br />
+            <div className="col-md-4">
+              <input
+                type="text"
+                name="imei"
+                className="form-control"
+                placeholder="Car Make"
+              />
+            </div>
+            <div className="col-sm-4">
+              <input
+                type="text"
+                name="imei"
+                className="form-control"
+                placeholder="Car Model"
+              />
+            </div>
+            <div className="col-md-4 " ref={clientListDropdownRef}>
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Select Client"
+                value={selectedTypeClient || searchQueryTypeClient}
+                onChange={(e) => setSearchQueryTypeClient(e.target.value)}
+                onFocus={() => setShowDropdownTypeClient(true)}
+              />
+              {showDropdownTypeClient && (
+                <ul
+                  className="list-group position-absolute w-100 mt-1"
+                  style={{ zIndex: 1000 }}
+                >
+                  {filteredClients.length > 0 ? (
+                    filteredClients.map((type) => (
+                      <li
+                        key={type.value}
+                        className="list-group-item list-group-item-action"
+                        onClick={() => {
+                          setSelectedTypeClient(type.label);
+                          setSearchQueryTypeClient("");
+                          setShowDropdownTypeClient(false);
+                        }}
+                        style={{ cursor: "pointer" }}
+                      >
+                        {type.label}
+                      </li>
+                    ))
+                  ) : (
+                    <li className="list-group-item text-muted">
+                      No results found
+                    </li>
+                  )}
+                </ul>
+              )}
+            </div>
+
+            <br />
+            <br />
+            <br />
+            <div className="col-md-4">
+              <input
+                type="text"
+                name="imei"
+                className="form-control"
+                placeholder="Car Make"
+              />
+            </div>
+            <div className="col-sm-4">
+              <input
+                type="text"
+                name="imei"
+                className="form-control"
+                placeholder="Car Model"
+              />
+            </div>
+            <div className="col-md-4 " ref={clientListDropdownRef}>
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Select Client"
+                value={selectedTypeClient || searchQueryTypeClient}
+                onChange={(e) => setSearchQueryTypeClient(e.target.value)}
+                onFocus={() => setShowDropdownTypeClient(true)}
+              />
+              {showDropdownTypeClient && (
+                <ul
+                  className="list-group position-absolute w-100 mt-1"
+                  style={{ zIndex: 1000 }}
+                >
+                  {filteredClients.length > 0 ? (
+                    filteredClients.map((type) => (
+                      <li
+                        key={type.value}
+                        className="list-group-item list-group-item-action"
+                        onClick={() => {
+                          setSelectedTypeClient(type.label);
+                          setSearchQueryTypeClient("");
+                          setShowDropdownTypeClient(false);
+                        }}
+                        style={{ cursor: "pointer" }}
+                      >
+                        {type.label}
+                      </li>
+                    ))
+                  ) : (
+                    <li className="list-group-item text-muted">
+                      No results found
+                    </li>
+                  )}
+                </ul>
+              )}
+            </div>
+            <br />
+            <br />
+            <br />
+            <div className="col-md-4">
+              <input
+                type="text"
+                name="imei"
+                className="form-control"
+                placeholder="Vin Number"
+              />
+            </div>
+            <div className="col-sm-4">
+              <select className="form-select">
+                <option value="">Unit Type</option>
+                <option value="seadan">Seadan</option>
+                <option value="suv">SUV</option>
+                <option value="van">Van</option>
+                <option value="mini_van">Mini Van</option>
+                <option value="truck">Truck</option>
+                <option value="hatchback">Hatchback</option>
+                <option value="wagon">Wagon</option>
+                <option value="coupe">Coupe</option>
+              </select>
+            </div>
+            <div className="col-md-4" ref={billingPlanListDropdownRef}>
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Select Billing Plan"
+                value={selectedTypeBillingPlan || searchQueryTypeBillingPlan}
+                onChange={(e) => setSearchQueryTypeBillingPlan(e.target.value)}
+                onFocus={() => setShowDropdownTypeBillingPlan(true)}
+              />
+              {showDropdownTypeBillingPlan && (
+                <ul
+                  className="list-group position-absolute w-100 mt-1"
+                  style={{ zIndex: 1000 }}
+                >
+                  {filteredBillingPlans.length > 0 ? (
+                    filteredBillingPlans.map((type) => (
+                      <li
+                        key={type.value}
+                        className="list-group-item list-group-item-action"
+                        onClick={() => {
+                          setSelectedTypeBillingPlan(type.label);
+                          setSearchQueryTypeBillingPlan("");
+                          setShowDropdownTypeBillingPlan(false);
                         }}
                         style={{ cursor: "pointer" }}
                       >
