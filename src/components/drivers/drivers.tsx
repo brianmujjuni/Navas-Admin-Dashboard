@@ -86,7 +86,7 @@ export default function Drivers() {
                       {/* drivers list starts here */}
                       <div className="card">
                         <div className="card-body">
-                          <div className="d-flex justify-content-between align-items-center">
+                          <div className="d-flex justify-content-between align-items-center border-bottom ">
                             <div className="d-flex flex-row flex-wrap align-items-center">
                               <div className="form-check">
                                 <input
@@ -151,6 +151,66 @@ export default function Drivers() {
                             </div>
                           </div>
                           {/* list is here */}
+                          <div className="d-flex justify-content-between align-items-center border-bottom ">
+                            <div className="d-flex flex-row flex-wrap align-items-center">
+                              <div className="form-check">
+                                <input
+                                  className="form-check-input"
+                                  type="checkbox"
+                                  value=""
+                                  id="flexCheckDefault"
+                                />
+                              </div>
+
+                              <a
+                                href="javascript:void(0);"
+                                className="btn btn-soft-danger btn-icon btn-sm m-2 rounded-circle"
+                              >
+                                <i className="ti ti-download"></i>
+                              </a>
+
+                              <p className="m-2">Hell Brian</p>
+                            </div>
+
+                            <div className="">
+                              <a
+                                href="javascript:void(0);"
+                                className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
+                              >
+                                {" "}
+                                <i className="ti ti-download"></i>
+                              </a>
+                              <a
+                                href="javascript:void(0);"
+                                className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
+                              >
+                                {" "}
+                                <i className="ti ti-download"></i>
+                              </a>
+                              <a
+                                href="javascript:void(0);"
+                                className="btn btn-soft-danger btn-icon btn-sm  m-1 rounded-circle"
+                              >
+                                {" "}
+                                <i className="ti ti-download"></i>
+                              </a>
+                              <a
+                                href="javascript:void(0);"
+                                className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
+                              >
+                                {" "}
+                                <i className="ti ti-download"></i>
+                              </a>
+                              <a
+                                href="javascript:void(0);"
+                                className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
+                              >
+                                {" "}
+                                <i className="ti ti-download"></i>
+                              </a>
+                            </div>
+                          </div>
+                          {/*  */}
                         </div>
                       </div>
 
