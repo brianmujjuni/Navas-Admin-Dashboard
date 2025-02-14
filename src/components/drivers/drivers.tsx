@@ -167,7 +167,7 @@ export default function Drivers() {
                                 href="javascript:void(0);"
                                 className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
-                                <i className="ti ti-steering-wheel fs-3 "></i>
+                                <i className="ti ti-steering-wheel btn-sm fs-5 "></i>
                               </a>
 
                               <p className="m-2 fw-semibold">Mujjuni Brian</p>
@@ -179,35 +179,35 @@ export default function Drivers() {
                                 className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
                                 {" "}
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-car fs-5"></i>
                               </a>
                               <a
                                 href="javascript:void(0);"
                                 className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
                                 {" "}
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-alarm fs-5"></i>
                               </a>
                               <a
                                 href="javascript:void(0);"
                                 className="btn btn-soft-danger btn-icon btn-sm  m-1 rounded-circle"
                               >
                                 {" "}
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-settings"></i>
                               </a>
                               <a
                                 href="javascript:void(0);"
                                 className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
                                 {" "}
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-copy fs-5"></i>
                               </a>
                               <a
                                 href="javascript:void(0);"
                                 className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
                                 {" "}
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-x fs-5"></i>
                               </a>
                             </div>
                           </div>
