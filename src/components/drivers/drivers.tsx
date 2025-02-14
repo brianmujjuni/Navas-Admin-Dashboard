@@ -169,7 +169,7 @@ export default function Drivers() {
                                 <i className="ti ti-download"></i>
                               </a>
 
-                              <p className="m-2">Hell Brian</p>
+                              <p className="m-2 fw-semibold">Mujjuni Brian</p>
                             </div>
 
                             <div className="">
