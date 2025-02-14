@@ -85,6 +85,7 @@ export default function Drivers() {
                 </div>
               </div>
             </div>
+            <TheMap/>
           </div>
         </div>
         <Footer />
