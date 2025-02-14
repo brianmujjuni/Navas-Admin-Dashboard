@@ -80,6 +80,7 @@ function GeofenceTable() {
                   </a>
                 </div>
               </td>
+              
             </tr>
           </tbody>
         </table>
