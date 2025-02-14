@@ -99,16 +99,17 @@ export default function Drivers() {
 
                               <a
                                 href="javascript:void(0);"
-                                className="btn btn-soft-danger btn-icon btn-sm m-2 rounded-circle"
+                                className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-sort-ascending-letters fs-3"></i>
+                                
                               </a>
 
                               <a
                                 href="javascript:void(0);"
                                 className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
                               >
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-chart-dots-3 fs-3"></i>
                               </a>
                             </div>
 
@@ -118,35 +119,35 @@ export default function Drivers() {
                                 className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
                                 {" "}
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-car fs-3"></i>
                               </a>
                               <a
                                 href="javascript:void(0);"
                                 className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
                                 {" "}
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-alarm fs-3"></i>
                               </a>
                               <a
                                 href="javascript:void(0);"
                                 className="btn btn-soft-danger btn-icon btn-sm  m-1 rounded-circle"
                               >
                                 {" "}
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-settings fs-3"></i>
                               </a>
                               <a
                                 href="javascript:void(0);"
                                 className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
                                 {" "}
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-copy fs-3"></i>
                               </a>
                               <a
                                 href="javascript:void(0);"
                                 className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
                                 {" "}
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-x fs-3"></i>
                               </a>
                             </div>
                           </div>
@@ -164,9 +165,9 @@ export default function Drivers() {
 
                               <a
                                 href="javascript:void(0);"
-                                className="btn btn-soft-danger btn-icon btn-sm m-2 rounded-circle"
+                                className="btn btn-soft-danger btn-icon btn-sm m-1 rounded-circle"
                               >
-                                <i className="ti ti-download"></i>
+                                <i className="ti ti-steering-wheel fs-3 "></i>
                               </a>
 
                               <p className="m-2 fw-semibold">Mujjuni Brian</p>
