@@ -33,7 +33,7 @@ export default function UserTabs({ show, handleClose }: UserTabsProps) {
   
   return (
     <Offcanvas
-      placement="bottom"
+      placement="top"
       backdrop="static"
       show={show}
       onHide={handleClose}
