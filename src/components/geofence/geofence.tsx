@@ -8,9 +8,8 @@ import { useState } from "react";
 import GeofenceTable from "./geofence_table";
 import Footer from "../../footer";
 import GeofenceGroup from "./geofence_group";
-;
 
-const DefaultUnitChoice = "";
+
 
 const Geofence = () => {
   const [activeTab, setActiveTab] = useState("tab1");
