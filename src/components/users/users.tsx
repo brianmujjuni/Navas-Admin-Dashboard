@@ -4,10 +4,13 @@ import SearchSystem from "../../search_system";
 import NavigationBar from "../../navbar";
 import TheMap from "../../map";
 import { Button, Form, InputGroup,Offcanvas } from "react-bootstrap";
+import UserTabs from "./userTabs";
 
 export default function Users() {
   const [showCreate,setshowCreate] = useState(false)
-
+  const handleUserTabs = ()=>{
+    setshowCreate(!showCreate)
+  }
   return (
     <>
       <div className="wrapper">
@@ -25,7 +28,7 @@ export default function Users() {
                      <div className="row">
 
                      <div className="col-md-4">
-                     <Button variant="primary" size="sm" onClick={()=>{setshowCreate(!showCreate)}}>
+                     <Button variant="primary" size="sm" onClick={handleUserTabs}>
                         New
                       </Button>
                      </div>
@@ -45,6 +48,7 @@ export default function Users() {
                 </div>
               </div>
               <TheMap />
+              <UserTabs show={showCreate} handleClose={handleUserTabs}/>
             </div>
           </div>
         </div>
