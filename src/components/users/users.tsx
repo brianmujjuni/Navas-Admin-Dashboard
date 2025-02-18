@@ -1,11 +1,13 @@
-import React from "react";
+import { useState } from "react";
 import Header from "../../header";
 import SearchSystem from "../../search_system";
 import NavigationBar from "../../navbar";
 import TheMap from "../../map";
-import { Button, Form, InputGroup } from "react-bootstrap";
+import { Button, Form, InputGroup,Offcanvas } from "react-bootstrap";
 
 export default function Users() {
+  const [showCreate,setshowCreate] = useState(false)
+
   return (
     <>
       <div className="wrapper">
@@ -23,7 +25,7 @@ export default function Users() {
                      <div className="row">
 
                      <div className="col-md-4">
-                     <Button variant="primary" size="sm">
+                     <Button variant="primary" size="sm" onClick={()=>{setshowCreate(!showCreate)}}>
                         New
                       </Button>
                      </div>
@@ -31,8 +33,8 @@ export default function Users() {
                       <InputGroup className="mb-3">
                         <InputGroup.Text id="basic-addon1">@</InputGroup.Text>
                         <Form.Control
-                          placeholder="Username"
-                          aria-label="Username"
+                          placeholder="Search ..."
+                          aria-label="Search..."
                           aria-describedby="basic-addon1"
                         />
                       </InputGroup>
