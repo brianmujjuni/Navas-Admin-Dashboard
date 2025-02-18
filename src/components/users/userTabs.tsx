@@ -39,7 +39,7 @@ export default function UserTabs({ show, handleClose }: UserTabsProps) {
       onHide={handleClose}
     >
       <Offcanvas.Header closeButton>
-        <Offcanvas.Title>Offcanvas</Offcanvas.Title>
+        <Offcanvas.Title>User Management</Offcanvas.Title>
       </Offcanvas.Header>
       <Offcanvas.Body>
         <Card className="text-center">
