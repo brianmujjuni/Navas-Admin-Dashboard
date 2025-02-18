@@ -5,9 +5,32 @@ interface UserTabsProps {
   show: boolean;
   handleClose: () => void;
 }
-
+const tabList = [
+    { id: "home-b2", icon: "ti ti-home", label: "General" },
+    {
+      id: "access",
+      icon: "ti ti-user-circle",
+      label: "Access",
+    },
+    {
+      id: "settings-b2",
+      icon: "ti ti-settings",
+      label: "Advanced",
+    },
+    {
+      id: "logs",
+      icon: "ti ti-settings",
+      label: "Logs",
+    },
+    {
+      id: "custom-fields",
+      icon: "ti ti-settings",
+      label: "Custom Fields",
+    },
+  ];
 export default function UserTabs({ show, handleClose }: UserTabsProps) {
   const [activeTab, setActiveTab] = useState("home-b2");
+  
   return (
     <Offcanvas
       placement="bottom"
@@ -22,24 +45,7 @@ export default function UserTabs({ show, handleClose }: UserTabsProps) {
         <Card className="text-center">
           <Card.Body>
             <ul className="nav nav-tabs nav-justified nav-bordered nav-bordered-danger mb-3">
-              {[
-                { id: "home-b2", icon: "ti ti-home", label: "General" },
-                {
-                  id: "access",
-                  icon: "ti ti-user-circle",
-                  label: "Access",
-                },
-                {
-                  id: "settings-b2",
-                  icon: "ti ti-settings",
-                  label: "Advanced",
-                },
-                {
-                  id: "logs",
-                  icon: "ti ti-settings",
-                  label: "Logs",
-                },
-              ].map((tab) => (
+              {tabList.map((tab) => (
                 <li className="nav-item" key={tab.id}>
                   <button
                     className={`nav-link ${
