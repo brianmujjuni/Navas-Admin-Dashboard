@@ -1,13 +1,13 @@
 import customAxios from "./custom-axios";
 
 const AbortHandler = {
-    abortController: new AbortController(),
+  abortController: new AbortController(),
 
-    abortHttpRequest(){
-        this.abortController.abort();
-        this.abortController = new AbortController();
-        customAxios.defaults.signal = this.abortController.signal
-    },
+  abortHttpRequests() {
+    this.abortController.abort();
+    this.abortController = new AbortController();
+    customAxios.defaults.signal = this.abortController.signal;
+  },
 };
 
 export default AbortHandler;
