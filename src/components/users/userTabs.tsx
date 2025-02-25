@@ -33,10 +33,11 @@ export default function UserTabs({ show, handleClose }: UserTabsProps) {
   
   return (
     <Offcanvas
-      placement="bottom"
+      placement="end"
       backdrop="static"
       show={show}
       onHide={handleClose}
+      style={{ width: "60vw" }}
     >
       <Offcanvas.Header closeButton>
         <Offcanvas.Title>User Management</Offcanvas.Title>
