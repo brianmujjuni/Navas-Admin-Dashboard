@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Offcanvas, Card } from "react-bootstrap";
-import General from "./general";
+import AccessForm from "./accessForm";
 interface UserTabsProps {
   show: boolean;
   handleClose: () => void;
@@ -63,6 +63,16 @@ export default function UserTabs({ show, handleClose }: UserTabsProps) {
                 </li>
               ))}
             </ul>
+            <div className="tab-content">
+              <div
+                className={`tab-pane ${
+                  activeTab === "home-b2" ? "show active" : ""
+                }`}
+                id="home-b2"
+              >
+                <AccessForm />
+              </div>
+            </div>
           </Card.Body>
         </Card>
       </Offcanvas.Body>
