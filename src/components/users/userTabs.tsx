@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Offcanvas, Card } from "react-bootstrap";
 import AccessForm from "./accessForm";
+import AccesRoles from "./accesRoles";
 interface UserTabsProps {
   show: boolean;
   handleClose: () => void;
@@ -71,6 +72,14 @@ export default function UserTabs({ show, handleClose }: UserTabsProps) {
                 id="home-b2"
               >
                 <AccessForm />
+              </div>
+              <div
+                className={`tab-pane ${
+                  activeTab === "access" ? "show active" : ""
+                }`}
+                id="home-b2"
+              >
+                <AccesRoles />
               </div>
             </div>
           </Card.Body>

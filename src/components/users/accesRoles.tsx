@@ -1,14 +1,149 @@
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
+import InputGroup from "react-bootstrap/InputGroup";
+import { FaSearch, FaSortAlphaDown } from "react-icons/fa";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Button from "react-bootstrap/Button";
+import { useState } from "react";
+import { Card, ListGroup } from "react-bootstrap";
 
-export default function accesRoles() {
+type SelectOptions =
+  | "Name"
+  | "Creator"
+  | "Account"
+  | "Unit Group"
+  | "Unique ID";
+
+type selectoptions2 = "Units" | "Resources";
+
+const options: SelectOptions[] = [
+  "Name",
+  "Creator",
+  "Account",
+  "Unit Group",
+  "Unique ID",
+];
+
+const options2: selectoptions2[] = ["Units", "Resources"];
+
+export default function AccesRoles() {
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const handleSearch = (e: any) => {
+    setSearchTerm(e.target.value);
+    // Add your search logic here
+  };
   return (
-   <Row className="m-auto">
-    <Col md={5}></Col>
-    <Col md={7}></Col>
-   </Row>
-  )
+    <Row className="m-auto">
+      <Col md={4}>
+        <Row className="mb-3">
+          <Col>
+            <Form.Select aria-label="Default select example">
+              {options2.map((option, index) => (
+                <option
+                  key={option}
+                  value={index === 0 ? "" : index.toString()} // Using empty string for default "Name" option
+                >
+                  {option}
+                </option>
+              ))}
+            </Form.Select>
+          </Col>
+        </Row>
+        <Row className="mb-3 align-items-center">
+          <Col>
+            <Form.Select aria-label="Default select example">
+              {options.map((option, index) => (
+                <option
+                  key={option}
+                  value={index === 0 ? "" : index.toString()} // Using empty string for default "Name" option
+                >
+                  {option}
+                </option>
+              ))}
+            </Form.Select>
+          </Col>
+        </Row>
+        <Row className="mb-3 align-items-center">
+          <Col>
+            <div className="d-flex align-items-center justify-content-between gap-3">
+              <FaSortAlphaDown size={24} />
+              <InputGroup className="flex-grow-1" style={{ maxWidth: "500px" }}>
+                <InputGroup.Text id="basic-addon2">
+                  <FaSearch />
+                </InputGroup.Text>
+                <Form.Control
+                  placeholder="Search..."
+                  aria-label="Search"
+                  aria-describedby="basic-addon2"
+                />
+              </InputGroup>
+            </div>
+          </Col>
+        </Row>
+        <Row>
+          <Col>
+            <Card className="mb-3">
+              <Card.Header>
+                <h3 className="mb-0 text-start">Units</h3>
+                <hr className="border border-danger border-1 opacity-50" />
+              </Card.Header>
+
+              <ListGroup
+                variant="flush"
+                style={{ maxHeight: "200px", overflowY: "auto" }}
+              >
+                <ListGroup.Item className="text-start" active>
+                  Hello
+                </ListGroup.Item>
+                <ListGroup.Item className="text-start">Hello</ListGroup.Item>
+              </ListGroup>
+            </Card>
+          </Col>
+        </Row>
+      </Col>
+      <Col md={8} className="text-start">
+        <Row className="mb-3">
+          <Col className="text-start">
+            <h4>Presets of access rights for units</h4>
+          </Col>
+        </Row>
+        <Row className="mb-3">
+          <Col className="d-flex justify-content-between">
+            <Form.Check // prettier-ignore
+              type="switch"
+              id="custom-switch"
+              label="Check this switch"
+            />
+            <Form.Check // prettier-ignore
+              type="switch"
+              id="custom-switch"
+              label="Check this switch"
+            />
+            <Form.Check // prettier-ignore
+              type="switch"
+              id="custom-switch"
+              label="Check this switch"
+            />
+          </Col>
+          
+          <hr className="mt-4"/>
+        </Row>
+        <Row className="mb-3">
+          <Col className="">
+            <Button variant="danger float-end">Edit Preset</Button>
+          </Col>
+        </Row>
+        <Row>
+            <Col md={6}>
+            <h4 className="text-center">Standard access rights</h4>
+            </Col>
+            <Col md={6}>
+            <h4 className="text-center">Special access rights</h4>
+            </Col>
+        </Row>
+      </Col>
+    </Row>
+  );
 }
