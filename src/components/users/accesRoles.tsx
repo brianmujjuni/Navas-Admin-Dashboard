@@ -194,12 +194,22 @@ export default function AccesRoles() {
                     className="mb-0 text-truncate"
                     style={{ maxWidth: "90%" }}
                   >
-                    View objects and its basic properties
+                    View connectivity settings (device type)
                   </h5>
                 </ListGroup.Item>
               </ListGroup>
             </Card>
           </Col>
+        </Row>
+        <Row>
+          <Card>
+            <Col className="d-flex justify-content-end">
+              <Button type="submit" className="m-2 p-2">
+                Cancel
+              </Button>
+              <Button className="m-2 p-2">Ok</Button>
+            </Col>
+          </Card>
         </Row>
       </Col>
     </Row>
