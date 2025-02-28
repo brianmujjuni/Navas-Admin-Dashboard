@@ -159,13 +159,46 @@ export default function AccesRoles() {
             <Button variant="danger float-end">Edit Preset</Button>
           </Col>
         </Row>
-        <Row>
+        <Row className="" style={{ maxHeight: "200px", overflowY: "auto" }}>
           <Col md={6}>
             <h4 className="text-center">Standard access rights</h4>
+            <Card>
+              <ListGroup variant="flush">
+                <ListGroup.Item className="text-start d-flex align-items-center">
+                  <Form.Check // prettier-ignore
+                    type="checkbox"
+                    id="custom-checkbox"
+                    className="me-2" // Adds margin to the right of the checkbox
+                  />
+                  <h5
+                    className="mb-0 text-truncate"
+                    style={{ maxWidth: "90%" }}
+                  >
+                    View objects and its basic properties
+                  </h5>
+                </ListGroup.Item>
+              </ListGroup>
+            </Card>
           </Col>
           <Col md={6}>
             <h4 className="text-center">Special access rights</h4>
-            <Card></Card>
+            <Card>
+              <ListGroup variant="flush">
+                <ListGroup.Item className="text-start d-flex align-items-center">
+                  <Form.Check // prettier-ignore
+                    type="checkbox"
+                    id="custom-checkbox"
+                    className="me-2" // Adds margin to the right of the checkbox
+                  />
+                  <h5
+                    className="mb-0 text-truncate"
+                    style={{ maxWidth: "90%" }}
+                  >
+                    View objects and its basic properties
+                  </h5>
+                </ListGroup.Item>
+              </ListGroup>
+            </Card>
           </Col>
         </Row>
       </Col>
