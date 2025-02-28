@@ -29,7 +29,25 @@ const options2: selectoptions2[] = ["Units", "Resources"];
 
 export default function AccesRoles() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [noAccess, setnoAccess] = useState(false);
+  const [fullAccess, setfullAccess] = useState(false);
+  const [readOnly, setreadOnly] = useState(false);
 
+  const handleNoAccess = () => {
+    setnoAccess(!noAccess);
+    setfullAccess(false);
+    setreadOnly(false);
+  };
+  const handleFullAccess = () => {
+    setfullAccess(!fullAccess);
+    setnoAccess(false);
+    setreadOnly(false);
+  };
+  const handleReadOnly = () => {
+    setreadOnly(!readOnly);
+    setnoAccess(false);
+    setfullAccess(false);
+  };
   const handleSearch = (e: any) => {
     setSearchTerm(e.target.value);
     // Add your search logic here
@@ -114,21 +132,27 @@ export default function AccesRoles() {
             <Form.Check // prettier-ignore
               type="switch"
               id="custom-switch"
-              label="Check this switch"
+              label="No access"
+              onClick={handleNoAccess}
+              checked={noAccess}
             />
             <Form.Check // prettier-ignore
               type="switch"
               id="custom-switch"
-              label="Check this switch"
+              label="Full access"
+              onClick={handleFullAccess}
+              checked={fullAccess}
             />
             <Form.Check // prettier-ignore
               type="switch"
               id="custom-switch"
-              label="Check this switch"
+              label="Read only"
+              onClick={handleReadOnly}
+              checked={readOnly}
             />
           </Col>
-          
-          <hr className="mt-4"/>
+
+          <hr className="mt-4" />
         </Row>
         <Row className="mb-3">
           <Col className="">
@@ -136,12 +160,13 @@ export default function AccesRoles() {
           </Col>
         </Row>
         <Row>
-            <Col md={6}>
+          <Col md={6}>
             <h4 className="text-center">Standard access rights</h4>
-            </Col>
-            <Col md={6}>
+          </Col>
+          <Col md={6}>
             <h4 className="text-center">Special access rights</h4>
-            </Col>
+            <Card></Card>
+          </Col>
         </Row>
       </Col>
     </Row>
