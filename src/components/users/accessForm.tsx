@@ -133,8 +133,9 @@ export default function AccessForm() {
         </Col>
       </Row>
       <Row>
-        <Col>
-          <Button type="submit">Submit</Button>
+        <Col className="d-flex justify-content-end">
+          <Button type="submit" className="m-2 p-2">Submit</Button>
+          <Button className="m-2 p-2">Close</Button>
         </Col>
       </Row>
     </Form>
