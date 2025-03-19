@@ -24,7 +24,7 @@ const Login = () => {
 
     try {
       const authResponse = await axios.post(
-        "https://centinel-xl.santripe.com/users/auth",
+        "https://narvas.3dservices.co.ug/users/auth",
         authPayload
       );
       if (authResponse.data.status === "success") {
@@ -33,7 +33,7 @@ const Login = () => {
 
         try {
           const detailsResponse = await axios.get(
-            `https://centinel-xl.santripe.com/users/${accountId}/details`
+            `https://narvas.3dservices.co.ug/users/${accountId}/details`
           );
 
           if (detailsResponse.data.status === "success") {
@@ -61,7 +61,7 @@ const Login = () => {
         setError(
           err.response?.data.message || "An error occurred. Please try again."
         );
-        navigate("/dashboard");
+        // navigate("/dashboard");
       } else {
         setError("Network error. Please try again.");
       }
