@@ -19,23 +19,13 @@ const UnitsList = () => {
             <div className="row">
               <div className="col-md-4">
                 <div className="card">
-                  <h5 className="card-header bg-light">Units List</h5>
+                  <h5
+                    className="card-header bg-dark"
+                    style={{ color: "white" }}
+                  >
+                    <b>Units List</b>
+                  </h5>
                   <div className="card-bod">
-                    <br />
-                    <div className="row">
-                      <div className="col-md-8" style={{ marginLeft: "2%" }}>
-                        <input
-                          type="email"
-                          id="example-email"
-                          name="example-email"
-                          className="form-control"
-                          placeholder="Search Unit..."
-                        />
-                      </div>
-                    </div>
-
-                    <br />
-
                     <UnitListing></UnitListing>
                   </div>
                 </div>

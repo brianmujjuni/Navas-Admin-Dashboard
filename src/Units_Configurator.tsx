@@ -106,7 +106,6 @@ function UnitConfigurator() {
         console.error("Error fetching simcards:", error);
       });
   }
-  getSimcards();
 
   const deviceModels = [
     { value: "", label: "None" },
@@ -135,6 +134,7 @@ function UnitConfigurator() {
       });
   }
 
+  getSimcards();
   getClients();
 
   const billingPlans = [
