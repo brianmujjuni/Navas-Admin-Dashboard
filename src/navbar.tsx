@@ -34,11 +34,7 @@ function NavigationBar() {
                     <span className="menu-icon">
                       <i className="ti ti-antenna"></i>
                     </span>
-<<<<<<< HEAD
-                    <span className="menu-text">History</span>
-=======
                     <span className="menu-text">Histroy</span>
->>>>>>> origin/staging-EL
                   </a>
                 </li>
 
