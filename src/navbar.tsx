@@ -20,7 +20,7 @@ function NavigationBar() {
                     <span className="menu-icon">
                       <i className="ti ti-world"></i>
                     </span>
-                    <span className="menu-text">Monitoring</span>
+                    <span className="menu-text">Live</span>
                   </a>
                 </li>
 
@@ -34,7 +34,7 @@ function NavigationBar() {
                     <span className="menu-icon">
                       <i className="ti ti-antenna"></i>
                     </span>
-                    <span className="menu-text">Tracks</span>
+                    <span className="menu-text">Histroy</span>
                   </a>
                 </li>
 
