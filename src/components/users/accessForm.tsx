@@ -3,7 +3,7 @@ import { useState } from "react";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
-import  InputGroup  from "react-bootstrap";
+import InputGroup from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Button from "react-bootstrap/Button";
 import { FaSearch } from "react-icons/fa";
@@ -30,7 +30,7 @@ export default function AccessForm() {
             label="Email address"
             className="mb-1"
           >
-            <Form.Control placeholder="First name" type="text" required />
+            <Form.Control placeholder="First name" type="email" required />
           </FloatingLabel>
         </Col>
       </Row>
@@ -38,11 +38,31 @@ export default function AccessForm() {
         <Col>
           <FloatingLabel
             controlId="floatingPassword"
+            label="Account Name"
+            className="mb-1"
+          >
+            <Form.Control type="text" placeholder="Account Name" required />
+          </FloatingLabel>
+        </Col>
+        <Col>
+          <FloatingLabel
+            controlId="floatingPasswordConfirm"
+            label="User Name"
+            className="mb-1"
+          >
+            <Form.Control type="text" placeholder="User Name" required />
+          </FloatingLabel>
+        </Col>
+      </Row>
+
+      <Row className="mb-3">
+        <Col>
+          <FloatingLabel
+            controlId="floatingPassword"
             label="Password"
             className="mb-1"
           >
-            <Form.Control type="password" placeholder="Password" />
-           
+            <Form.Control type="password" placeholder="Password" required />
           </FloatingLabel>
         </Col>
         <Col>
@@ -51,91 +71,56 @@ export default function AccessForm() {
             label="Confirm Password"
             className="mb-1"
           >
-            <Form.Control type="password" placeholder="Confirm Password" />
+            <Form.Control
+              type="password"
+              placeholder="Confirm Password"
+              required
+            />
           </FloatingLabel>
         </Col>
       </Row>
       <Row className="mb-3">
         <Col>
           <FloatingLabel
-            controlId="hostMask"
-            label="Host Mask"
+            controlId="account_type"
+            label="Account Type"
             className="mb-1"
           >
-            <Form.Control placeholder="Host Mask" type="text" />
-          </FloatingLabel>
-        </Col>
-        <Col>
-          <FloatingLabel controlId="creator" label="Creator" className="mb-1">
-            <Form.Select aria-label="Creator">
-              <option>Mujjuni Brian</option>
+            <Form.Select aria-label="Assigned Role">
+              <option>super_admin</option>
             </Form.Select>
-          </FloatingLabel>
-        </Col>
-      </Row>
-      <Row className="mb-3">
-        <Col>
-          <FloatingLabel controlId="acoount" label="Account" className="mb-1">
-            <Form.Control placeholder="Account" type="text" />
           </FloatingLabel>
         </Col>
         <Col>
           <FloatingLabel
-            controlId="units"
-            label="Measurement Units"
+            controlId="assinged_role"
+            label="Assigned Role"
             className="mb-1"
           >
-            <Form.Select aria-label="Creator">
-              <option>Metric</option>
-              <option>U.S.</option>
-              <option>Imperial</option>
-              <option>Metric with gallons</option>
+            <Form.Select aria-label="Assigned Role">
+              <option>super_admin</option>
             </Form.Select>
           </FloatingLabel>
         </Col>
       </Row>
       <Row className="mb-3">
         <Col>
-          <Form.Check
-            required
-            label="Can create objects"
-            feedback="You must agree before submitting."
-            feedbackType="invalid"
-          />
+          <FloatingLabel controlId="root_account" label="Root Account" className="mb-1">
+            <Form.Control placeholder="Root Account" type="text" required />
+          </FloatingLabel>
         </Col>
         <Col>
-          <Form.Check
-            required
-            label="Can change password"
-            feedback="You must agree before submitting."
-            feedbackType="invalid"
-          />
+          <FloatingLabel controlId="author" label="Author" className="mb-1">
+            <Form.Control placeholder="Author" type="text" required />
+          </FloatingLabel>
         </Col>
         <Col>
-          <Form.Check
-            required
-            label="Can send sms"
-            feedback="You must agree before submitting."
-            feedbackType="invalid"
-          />
-        </Col>
-        <Col>
-          <Form.Check
-            required
-            label="Enabled"
-            feedback="You must agree before submitting."
-            feedbackType="invalid"
-          />
-        </Col>
-        <Col>
-          <Form.Check
-            required
-            label="Can change settings"
-            feedback="You must agree before submitting."
-            feedbackType="invalid"
-          />
+          <FloatingLabel controlId="billing_type" label="Billing Type" className="mb-1">
+            <Form.Control placeholder="Billing Type" type="text" required />
+          </FloatingLabel>
         </Col>
       </Row>
+    
       <Row>
         <Col className="d-flex justify-content-end">
           <Button type="submit" className="m-2 p-2">

@@ -92,3 +92,14 @@ function GeofenceTable() {
 
 
 export default GeofenceTable;
+
+
+
+    
+    // "account_type": "service_provider",
+    // "assigned_role": "super_admin",
+    // "email": "ericdevhart@gmail.com",
+    // "password": "password",
+    // "root_account": "sentinel",
+    // "author": "santripe_0001",
+    // "billing_type": "per_month"
