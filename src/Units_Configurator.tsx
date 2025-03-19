@@ -1806,7 +1806,11 @@ function UnitConfigurator() {
               {showDropdownTypeClient && (
                 <ul
                   className="list-group position-absolute w-100 mt-1"
-                  style={{ zIndex: 1000 }}
+                  style={{
+                    zIndex: 1000,
+                    maxHeight: "200px", // Constrain the height
+                    overflowY: "auto", // Enable scrolling
+                  }}
                 >
                   {filteredClients.length > 0 ? (
                     filteredClients.map((type) => (

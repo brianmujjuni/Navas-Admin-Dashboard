@@ -1,7 +1,7 @@
 !(function () {
     var t = sessionStorage.getItem("__OSEN_CONFIG__"),
         e = document.getElementsByTagName("html")[0],
-        i = { theme: "dark", nav: "horizontal", layout: { mode: "fluid" }, topbar: { color: "light" }, menu: { color: "dark" }, sidenav: { size: "sm-hover-active", user: !1 } },
+        i = { theme: "light", nav: "horizontal", layout: { mode: "fluid" }, topbar: { color: "dark" }, menu: { color: "dark" }, sidenav: { size: "sm-hover-active", user: !1 } },
         n = ((this.html = document.getElementsByTagName("html")[0]), (config = Object.assign(JSON.parse(JSON.stringify(i)), {})), this.html.getAttribute("data-bs-theme")),
         n = ((config.theme = null !== n ? n : i.theme), this.html.getAttribute("data-layout")),
         n = ((config.nav = null !== n ? ("topnav" === n ? "horizontal" : "vertical") : i.nav), this.html.getAttribute("data-layout-mode")),
