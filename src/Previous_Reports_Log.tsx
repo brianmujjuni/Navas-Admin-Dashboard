@@ -10,7 +10,7 @@ function PreviousReportsLog() {
             <tr>
               <th>Report Logs</th>
               <th>&nbsp;&nbsp;</th>
-              <th className="text-center" style={{ width: "120px;" }}>
+              <th className="text-center" style={{ width: "160px;" }}>
                 &nbsp;&nbsp;
               </th>
             </tr>
