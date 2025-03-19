@@ -2,6 +2,7 @@ import SearchSystem from "./search_system";
 import NavigationBar from "./navbar";
 import Header from "./header";
 import DashboardStats from "./dashboard_stats";
+import Footer from "./footer";
 
 const Dashboard = () => (
   <div className="wrapper">
@@ -26,24 +27,7 @@ const Dashboard = () => (
         <DashboardStats></DashboardStats>
       </div>
 
-      <footer className="footer">
-        <div className="page-container">
-          <div className="row">
-            <div className="col-md-6 text-center text-md-start">
-              <script>document.write(new Date().getFullYear())</script> &copy;
-              3D SERVICES&trade; - all rights reserved
-            </div>
-            <div className="col-md-6">
-              <div className="text-md-end footer-links d-none d-md-block">
-                <a href="javascript: void(0);">
-                  <i className="ti ti-location-search"></i>
-                  &nbsp;&nbsp; Unit Logs
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer/>
     </div>
   </div>
 );
