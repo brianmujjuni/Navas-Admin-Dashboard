@@ -3,10 +3,41 @@ import { useState } from "react";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
-import InputGroup from "react-bootstrap";
+
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Button from "react-bootstrap/Button";
-import { FaSearch } from "react-icons/fa";
+
+const AccountType = {
+  CLIENT: "client",
+  SERVICE_PROVIDER: "service_provider",
+  INHOUSE: "inhouse",
+};
+
+const AccountRoles = {
+  user: "User",
+  admin: "Admin",
+  bo1_user: "Bo1 User",
+  bo1_admin: "Bo1 Admin",
+  bo_level_support: "Bo Level Support",
+  super_admin: "Super Admin",
+};
+
+// Map enum values to labels
+const accountTypeLabels = {
+  [AccountType.CLIENT]: "Client Account",
+  [AccountType.SERVICE_PROVIDER]: "Service Provider",
+  [AccountType.INHOUSE]: "In House Account",
+};
+
+const accountRoleLabels ={
+  [AccountRoles.user]: "User",
+  [AccountRoles.admin]: "Admin",
+  [AccountRoles.bo1_user]: "Bo1 User",
+  [AccountRoles.bo1_admin]: "Bo1 Admin",
+  [AccountRoles.bo_level_support]: "Bo Level Support",
+  [AccountRoles.super_admin]: "Super Admin",
+
+}
 
 export default function AccessForm() {
   const [validated, setValidated] = useState(false);
@@ -86,41 +117,59 @@ export default function AccessForm() {
             label="Account Type"
             className="mb-1"
           >
-            <Form.Select aria-label="Assigned Role">
-              <option>super_admin</option>
+            <Form.Select aria-label="Assigned Role" onChange={(e) => {}}>
+              {Object.entries(accountTypeLabels).map(([key, label]) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              ))}
             </Form.Select>
           </FloatingLabel>
         </Col>
+
         <Col>
           <FloatingLabel
-            controlId="assinged_role"
-            label="Assigned Role"
+            controlId="account_type"
+            label="Account Type"
             className="mb-1"
           >
-            <Form.Select aria-label="Assigned Role">
-              <option>super_admin</option>
+            <Form.Select aria-label="Assigned Role" onChange={(e) => {}}>
+              {Object.entries(accountRoleLabels).map(([key, label]) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              ))}
             </Form.Select>
           </FloatingLabel>
         </Col>
       </Row>
       <Row className="mb-3">
         <Col>
-          <FloatingLabel controlId="root_account" label="Root Account" className="mb-1">
+          <FloatingLabel
+            controlId="root_account"
+            label="Root Account"
+            className="mb-1"
+          >
             <Form.Control placeholder="Root Account" type="text" required />
           </FloatingLabel>
         </Col>
+
         <Col>
           <FloatingLabel controlId="author" label="Author" className="mb-1">
             <Form.Control placeholder="Author" type="text" required />
           </FloatingLabel>
         </Col>
         <Col>
-          <FloatingLabel controlId="billing_type" label="Billing Type" className="mb-1">
+          <FloatingLabel
+            controlId="billing_type"
+            label="Billing Type"
+            className="mb-1"
+          >
             <Form.Control placeholder="Billing Type" type="text" required />
           </FloatingLabel>
         </Col>
       </Row>
-    
+
       <Row>
         <Col className="d-flex justify-content-end">
           <Button type="submit" className="m-2 p-2">

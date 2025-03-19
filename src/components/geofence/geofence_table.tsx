@@ -93,13 +93,15 @@ function GeofenceTable() {
 
 export default GeofenceTable;
 
+const accountRoles={
+  "user": "User",
+  "admin": "Admin",
+  "bo1_user": "Bo1 User",
+  "bo1_admin": "Bo1 Admin",
+  "bo_level_support": "Bo Level Support",
+  "super_admin": "Super Admin"
+}
 
 
     
-    // "account_type": "service_provider",
-    // "assigned_role": "super_admin",
-    // "email": "ericdevhart@gmail.com",
-    // "password": "password",
-    // "root_account": "sentinel",
-    // "author": "santripe_0001",
-    // "billing_type": "per_month"
+  
