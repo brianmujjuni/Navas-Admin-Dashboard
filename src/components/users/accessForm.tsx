@@ -3,11 +3,14 @@ import { useState } from "react";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
+import  InputGroup  from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Button from "react-bootstrap/Button";
+import { FaSearch } from "react-icons/fa";
 
 export default function AccessForm() {
   const [validated, setValidated] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (event: any) => {
     const form = event.currentTarget;
@@ -39,6 +42,7 @@ export default function AccessForm() {
             className="mb-1"
           >
             <Form.Control type="password" placeholder="Password" />
+           
           </FloatingLabel>
         </Col>
         <Col>
@@ -134,7 +138,9 @@ export default function AccessForm() {
       </Row>
       <Row>
         <Col className="d-flex justify-content-end">
-          <Button type="submit" className="m-2 p-2">Submit</Button>
+          <Button type="submit" className="m-2 p-2">
+            Submit
+          </Button>
           <Button className="m-2 p-2">Close</Button>
         </Col>
       </Row>

@@ -4,6 +4,7 @@ import Row from "react-bootstrap/Row";
 import InputGroup from "react-bootstrap/InputGroup";
 import { FaSearch, FaSortAlphaDown } from "react-icons/fa";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
+
 import Button from "react-bootstrap/Button";
 import { useState } from "react";
 import { Card, ListGroup } from "react-bootstrap";
@@ -32,6 +33,7 @@ export default function AccesRoles() {
   const [noAccess, setnoAccess] = useState(false);
   const [fullAccess, setfullAccess] = useState(false);
   const [readOnly, setreadOnly] = useState(false);
+
 
   const handleNoAccess = () => {
     setnoAccess(!noAccess);
@@ -92,6 +94,7 @@ export default function AccesRoles() {
                   <FaSearch />
                 </InputGroup.Text>
                 <Form.Control
+                  type="text"
                   placeholder="Search..."
                   aria-label="Search"
                   aria-describedby="basic-addon2"
