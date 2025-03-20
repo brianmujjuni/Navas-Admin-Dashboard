@@ -3,9 +3,11 @@ import { useState } from "react";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
-
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Button from "react-bootstrap/Button";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
+import Input from "../global/Input";
 
 const AccountType = {
   CLIENT: "client",
@@ -29,21 +31,51 @@ const accountTypeLabels = {
   [AccountType.INHOUSE]: "In House Account",
 };
 
-const accountRoleLabels ={
+const accountRoleLabels = {
   [AccountRoles.user]: "User",
   [AccountRoles.admin]: "Admin",
   [AccountRoles.bo1_user]: "Bo1 User",
   [AccountRoles.bo1_admin]: "Bo1 Admin",
   [AccountRoles.bo_level_support]: "Bo Level Support",
   [AccountRoles.super_admin]: "Super Admin",
-
-}
+};
 
 export default function AccessForm() {
+  const [email, setEmail] = useState("");
+  const [accountName, setAccountName] = useState("");
+  const [userName, setUserName] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [assignedRole, setAssignedRole] = useState("");
+  // const [rootAccount,setRootAccount] = uset
+  //
+  const [accountType, setAccountType] = useState("");
+
   const [validated, setValidated] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
+  const toast = () => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#fcba03",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes,Continue creating account!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire({
+          title: "Added",
+          text: "User has been created.",
+          icon: "success",
+        });
+      }
+    });
+  };
+
   const handleSubmit = (event: any) => {
+    toast();
     const form = event.currentTarget;
     if (form.checkValidity() === false) {
       event.preventDefault();
@@ -88,26 +120,25 @@ export default function AccessForm() {
 
       <Row className="mb-3">
         <Col>
-          <FloatingLabel
-            controlId="floatingPassword"
+          <Input
+            value={password}
             label="Password"
-            className="mb-1"
-          >
-            <Form.Control type="password" placeholder="Password" required />
-          </FloatingLabel>
+            placeholder="Password"
+            type="password"
+            
+            onChange={(e: any) => setPassword(e.target.value)}
+          />
         </Col>
         <Col>
-          <FloatingLabel
-            controlId="floatingPasswordConfirm"
+         
+           <Input
+            value={confirmPassword}
             label="Confirm Password"
-            className="mb-1"
-          >
-            <Form.Control
-              type="password"
-              placeholder="Confirm Password"
-              required
-            />
-          </FloatingLabel>
+            placeholder="Confirm Password"
+            type="password"
+            
+            onChange={(e: any) => setConfirmPassword(e.target.value)}
+          />
         </Col>
       </Row>
       <Row className="mb-3">
@@ -129,11 +160,16 @@ export default function AccessForm() {
 
         <Col>
           <FloatingLabel
-            controlId="account_type"
-            label="Account Type"
+            controlId="assinged_role"
+            label="Assigned Role"
             className="mb-1"
           >
-            <Form.Select aria-label="Assigned Role" onChange={(e) => {}}>
+            <Form.Select
+              aria-label="Assigned Role"
+              onChange={(e) => {
+                console.log(e.target.value);
+              }}
+            >
               {Object.entries(accountRoleLabels).map(([key, label]) => (
                 <option key={key} value={key}>
                   {label}

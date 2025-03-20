@@ -93,14 +93,6 @@ function GeofenceTable() {
 
 export default GeofenceTable;
 
-const accountRoles={
-  "user": "User",
-  "admin": "Admin",
-  "bo1_user": "Bo1 User",
-  "bo1_admin": "Bo1 Admin",
-  "bo_level_support": "Bo Level Support",
-  "super_admin": "Super Admin"
-}
 
 
     
