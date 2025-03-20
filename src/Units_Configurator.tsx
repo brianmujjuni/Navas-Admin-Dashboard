@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import "select2/dist/css/select2.min.css";
 import Preloader from "./uis-basics/preloader";
+import getAllConfigured_Units from "./UnitList";
 
 function UnitConfigurator() {
   const deviceImei = useRef<HTMLInputElement | null>(null);
@@ -106,7 +107,6 @@ function UnitConfigurator() {
         console.error("Error fetching simcards:", error);
       });
   }
-  getSimcards();
 
   const deviceModels = [
     { value: "", label: "None" },
@@ -135,7 +135,10 @@ function UnitConfigurator() {
       });
   }
 
-  getClients();
+  useEffect(() => {
+    getSimcards();
+    getClients();
+  }, []);
 
   const billingPlans = [
     { value: "", label: "None" },
@@ -969,6 +972,7 @@ function UnitConfigurator() {
         let apiStatus = response.data.status;
 
         if (apiStatus == "success") {
+          getAllConfigured_Units();
           setLoading(false);
           setStatusUpdate("Unit Added Successfully");
           setTimeout(function () {
@@ -1180,6 +1184,7 @@ function UnitConfigurator() {
         let apiStatus = response.data.status;
 
         if (apiStatus == "success") {
+          getAllConfigured_Units();
           setLoadingXirgo(false);
           setStatusUpdateXirgo("Unit Added Successfully");
           setTimeout(function () {
@@ -1554,6 +1559,7 @@ function UnitConfigurator() {
         let apiStatus = response.data.status;
 
         if (apiStatus == "success") {
+          getAllConfigured_Units();
           setLoadingWetrack(false);
           setStatusUpdateWetrack("Unit Added Successfully");
           setTimeout(function () {
@@ -1773,9 +1779,9 @@ function UnitConfigurator() {
                 </ul>
               )} */}
             </div>
-            <br />
-            <br />
-            <br />
+          </div>
+          <br></br>
+          <div className="row">
             <div className="col-md-4">
               <input
                 ref={carMake}
@@ -1794,51 +1800,79 @@ function UnitConfigurator() {
                 placeholder="Car Model"
               />
             </div>
-            <div className="col-md-4 " ref={clientListDropdownRef}>
-              <input
-                type="text"
+            <div className="col-md-4">
+              {/* <select
                 className="form-control"
-                placeholder="Select Client"
-                value={selectedTypeClient || searchQueryTypeClient}
-                onChange={(e) => setSearchQueryTypeClient(e.target.value)}
-                onFocus={() => setShowDropdownTypeClient(true)}
-              />
-              {showDropdownTypeClient && (
-                <ul
-                  className="list-group position-absolute w-100 mt-1"
-                  style={{
-                    zIndex: 1000,
-                    maxHeight: "200px", // Constrain the height
-                    overflowY: "auto", // Enable scrolling
-                  }}
-                >
-                  {filteredClients.length > 0 ? (
-                    filteredClients.map((type) => (
-                      <li
-                        key={type.value}
-                        className="list-group-item list-group-item-action"
-                        onClick={() => {
-                          setSelectedTypeClient(type.label);
-                          setSearchQueryTypeClient("");
-                          setShowDropdownTypeClient(false);
-                        }}
-                        style={{ cursor: "pointer" }}
-                      >
-                        {type.label}
-                      </li>
-                    ))
-                  ) : (
-                    <li className="list-group-item text-muted">
-                      No results found
-                    </li>
-                  )}
-                </ul>
-              )}
-            </div>
+                data-choices
+                name="choices-single-default"
+                id="choices-single-default"
+                value={selectedTypeClient || ""} // Ensure default empty value
+                onChange={(e) => {
+                  setSelectedTypeClient(e.target.value);
+                  setSearchQueryTypeClient(""); // Optional: Clear search input if needed
+                }}
+              >
+                <option value="">This is a placeholder</option>
 
-            <br />
-            <br />
-            <br />
+                {(filteredClients || []).length > 0 ? (
+                  filteredClients.map((type) => (
+                    <option key={type.value} value={type.value}>
+                      {type.label}
+                    </option>
+                  ))
+                ) : (
+                  <option value="" disabled>
+                    No results found
+                  </option>
+                )}
+              </select> */}
+
+              <div ref={clientListDropdownRef} style={{ position: "relative" }}>
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="Search Client"
+                  value={selectedTypeClient || searchQueryTypeClient}
+                  onChange={(e) => setSearchQueryTypeClient(e.target.value)}
+                  onFocus={() => setShowDropdownTypeClient(true)}
+                />
+                {showDropdownTypeClient && (
+                  <ul
+                    className="list-group position-absolute w-100 mt-1"
+                    style={{
+                      zIndex: 1000,
+                      maxHeight: "200px",
+                      overflowY: "auto",
+                    }}
+                  >
+                    {filteredClients.length > 0 ? (
+                      filteredClients.map((type) => (
+                        <li
+                          key={type.value}
+                          className="list-group-item list-group-item-action"
+                          onClick={() => {
+                            setSelectedTypeClient(type.value);
+                            setSearchQueryTypeClient("");
+                            setShowDropdownTypeClient(false);
+                          }}
+                          style={{ cursor: "pointer" }}
+                        >
+                          {type.label}
+                        </li>
+                      ))
+                    ) : (
+                      <li className="list-group-item text-muted">
+                        No results found
+                      </li>
+                    )}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <br></br>
+          <div className="row">
             <div className="col-md-4">
               <input
                 ref={vinNumber}
