@@ -75,7 +75,7 @@ function UnitListing() {
       <br />
       <div
         style={{
-          maxHeight: "calc(100vh - 200px)", // Adjust height dynamically based on screen size
+          maxHeight: "calc(100vh - 200px)",
           overflowY: "auto",
           textAlign: "left",
         }}
