@@ -3,7 +3,14 @@ import { Form } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
 
-export default function Input({ value, onChange, placeholder, type, label }) {
+interface InputProps {
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  placeholder: string;
+  type: string;
+}
+
+export default function Input({ value, onChange, placeholder, type }: InputProps) {
   const [showPassword, setShowPassword] = React.useState(false);
 
   const toggleShowPassword = () => {
@@ -12,7 +19,7 @@ export default function Input({ value, onChange, placeholder, type, label }) {
 
   return (
     <div>
-      {/* <Form.Label className="text-muted" style={{ fontSize: '13px' }}>{label}</Form.Label> */}
+      {/* <Form.Label className="text-muted" style={{ fontSize: '10px' }}>{label}</Form.Label> */}
     
       <div className="d-flex align-items-center border rounded p-2">
         
@@ -22,7 +29,8 @@ export default function Input({ value, onChange, placeholder, type, label }) {
           className="border-0 bg-transparent flex-grow-1"
           value={value}
           required
-          onChange={(e) => onChange(e)}
+         
+          onChange={(e) => onChange(e as React.ChangeEvent<HTMLInputElement>)}
         />
         {type === "password" && (
           showPassword ? (

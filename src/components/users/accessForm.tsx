@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { createUser } from "../../services/UserService";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
@@ -47,12 +47,11 @@ export default function AccessForm() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [assignedRole, setAssignedRole] = useState("");
-  // const [rootAccount,setRootAccount] = uset
-  //
+  const [rootAccount, setRootAccount] = useState("");
   const [accountType, setAccountType] = useState("");
-
+  const [author, setAuthor] = useState("");
+  const [billingType, setBillingType] = useState("");
   const [validated, setValidated] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
 
   const toast = () => {
     Swal.fire({
@@ -74,14 +73,26 @@ export default function AccessForm() {
     });
   };
 
-  const handleSubmit = (event: any) => {
-    toast();
+  const handleSubmit = async (event: any) => {
     const form = event.currentTarget;
     if (form.checkValidity() === false) {
       event.preventDefault();
       event.stopPropagation();
     }
-
+    const response = await createUser(
+      accountName,
+      userName,
+      accountType,
+      assignedRole,
+      email,
+      confirmPassword,
+      rootAccount,
+      author,
+      billingType
+    );
+    if (response) {
+      console.log(response);
+    }
     setValidated(true);
   };
   return (
@@ -93,7 +104,13 @@ export default function AccessForm() {
             label="Email address"
             className="mb-1"
           >
-            <Form.Control placeholder="First name" type="email" required />
+            <Form.Control
+              placeholder="Email Addres"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </FloatingLabel>
         </Col>
       </Row>
@@ -104,7 +121,13 @@ export default function AccessForm() {
             label="Account Name"
             className="mb-1"
           >
-            <Form.Control type="text" placeholder="Account Name" required />
+            <Form.Control
+              type="text"
+              placeholder="Account Name"
+              value={accountName}
+              required
+              onChange={(e) => setAccountName(e.target.value)}
+            />
           </FloatingLabel>
         </Col>
         <Col>
@@ -113,7 +136,13 @@ export default function AccessForm() {
             label="User Name"
             className="mb-1"
           >
-            <Form.Control type="text" placeholder="User Name" required />
+            <Form.Control
+              type="text"
+              placeholder="User Name"
+              value={userName}
+              required
+              onChange={(e) => setUserName(e.target.value)}
+            />
           </FloatingLabel>
         </Col>
       </Row>
@@ -122,21 +151,16 @@ export default function AccessForm() {
         <Col>
           <Input
             value={password}
-            label="Password"
             placeholder="Password"
             type="password"
-            
             onChange={(e: any) => setPassword(e.target.value)}
           />
         </Col>
         <Col>
-         
-           <Input
+          <Input
             value={confirmPassword}
-            label="Confirm Password"
             placeholder="Confirm Password"
             type="password"
-            
             onChange={(e: any) => setConfirmPassword(e.target.value)}
           />
         </Col>
@@ -148,7 +172,10 @@ export default function AccessForm() {
             label="Account Type"
             className="mb-1"
           >
-            <Form.Select aria-label="Assigned Role" onChange={(e) => {}}>
+            <Form.Select
+              aria-label="Account Type"
+              onChange={(e) => setAccountType(e.target.value)}
+            >
               {Object.entries(accountTypeLabels).map(([key, label]) => (
                 <option key={key} value={key}>
                   {label}
@@ -167,7 +194,7 @@ export default function AccessForm() {
             <Form.Select
               aria-label="Assigned Role"
               onChange={(e) => {
-                console.log(e.target.value);
+                setAssignedRole(e.target.value);
               }}
             >
               {Object.entries(accountRoleLabels).map(([key, label]) => (
@@ -186,13 +213,25 @@ export default function AccessForm() {
             label="Root Account"
             className="mb-1"
           >
-            <Form.Control placeholder="Root Account" type="text" required />
+            <Form.Control
+              placeholder="Root Account"
+              type="text"
+              required
+              value={rootAccount}
+              onChange={(e) => setRootAccount(e.target.value)}
+            />
           </FloatingLabel>
         </Col>
 
         <Col>
           <FloatingLabel controlId="author" label="Author" className="mb-1">
-            <Form.Control placeholder="Author" type="text" required />
+            <Form.Control
+              placeholder="Author"
+              type="text"
+              required
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+            />
           </FloatingLabel>
         </Col>
         <Col>
@@ -201,7 +240,12 @@ export default function AccessForm() {
             label="Billing Type"
             className="mb-1"
           >
-            <Form.Control placeholder="Billing Type" type="text" required />
+            <Form.Select
+              aria-label="Billing Type"
+              onChange={(e) => setBillingType(e.target.value)}
+            >
+              <option value="per_month">Per Month</option>
+            </Form.Select>
           </FloatingLabel>
         </Col>
       </Row>
