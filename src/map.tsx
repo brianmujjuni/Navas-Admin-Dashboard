@@ -2,7 +2,7 @@ import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 
 const mapContainerStyle = {
   width: "100%",
-  height: "600px",
+  height: window.innerHeight > 600 ? "600px" : `${window.innerHeight * 0.8}px`,
 };
 
 const center = {

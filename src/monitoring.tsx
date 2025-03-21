@@ -19,7 +19,12 @@ const Monitoring = () => {
             <div className="row">
               <div className="col-md-4">
                 <div className="card">
-                  <h5 className="card-header bg-light">Fleet Monitoring</h5>
+                  <h5
+                    className="card-header bg-dark"
+                    style={{ color: "white" }}
+                  >
+                    Fleet Monitoring
+                  </h5>
                   <div className="card-bod">
                     <br />
                     <div className="row">
@@ -85,7 +90,7 @@ const Monitoring = () => {
             </div>
           </div>
 
-          <Footer/>
+          <Footer />
         </div>
       </div>
     </>

@@ -8,10 +8,14 @@ function UnitListing() {
   >([]);
 
   useEffect(() => {
-    getAllConfigured_Units();
+    getAllConfigured_Units(setUnitsList);
   }, []);
 
-  function getAllConfigured_Units() {
+  function getAllConfigured_Units(
+    setUnitsList: React.Dispatch<
+      React.SetStateAction<{ value: string; label: string }[]>
+    >
+  ) {
     let payloadObjt = {
       data: {
         data_level: "inhouse",
@@ -42,6 +46,8 @@ function UnitListing() {
       });
   }
 
+  // Move this export to the top level of the module
+
   //getAllConfigured_Units();
 
   return (
@@ -59,7 +65,7 @@ function UnitListing() {
               const searchTerm = e.target.value.toLowerCase();
               if (searchTerm === "") {
                 setUnitsList([]); // Clear the list temporarily
-                setTimeout(() => getAllConfigured_Units(), 500); // Simulate loading delay
+                setTimeout(() => getAllConfigured_Units(setUnitsList), 500); // Simulate loading delay
               } else {
                 setUnitsList((prevUnits) =>
                   prevUnits.filter((unit) =>

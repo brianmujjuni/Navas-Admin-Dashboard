@@ -34,7 +34,7 @@ function NavigationBar() {
                     <span className="menu-icon">
                       <i className="ti ti-antenna"></i>
                     </span>
-                    <span className="menu-text">Histroy</span>
+                    <span className="menu-text">History</span>
                   </a>
                 </li>
 
@@ -148,12 +148,12 @@ function NavigationBar() {
                       </span>
                       <span className="menu-text">Drivers</span>
                     </a>
-                    {/* <a className="dropdown-item" href="/trailers">
+                    <a className="dropdown-item" href="/unit-inventory">
                       <span className="menu-icon">
                         <i className="ti ti-truck-delivery"></i>
                       </span>
-                      <span className="menu-text">Trailers</span>
-                    </a> */}
+                      <span className="menu-text">Unit Inventory</span>
+                    </a>
 
                     {/* <a className="dropdown-item" href="/passengers">
                       <span className="menu-icon">

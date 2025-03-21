@@ -2,12 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import "select2/dist/css/select2.min.css";
 import Preloader from "./uis-basics/preloader";
-import getAllConfigured_Units from "./UnitList";
 
 function UnitConfigurator() {
   const deviceImei = useRef<HTMLInputElement | null>(null);
   const deviceName = useRef<HTMLInputElement | null>(null);
-  const deviceSimcard = useRef<HTMLSelectElement | null>(null);
+  const deviceSimcard = useRef<HTMLInputElement | null>(null);
   const carMake = useRef<HTMLInputElement | null>(null);
   const carModel = useRef<HTMLInputElement | null>(null);
   const vinNumber = useRef<HTMLInputElement | null>(null);
@@ -972,7 +971,7 @@ function UnitConfigurator() {
         let apiStatus = response.data.status;
 
         if (apiStatus == "success") {
-          getAllConfigured_Units();
+          location.reload();
           setLoading(false);
           setStatusUpdate("Unit Added Successfully");
           setTimeout(function () {
@@ -1184,7 +1183,7 @@ function UnitConfigurator() {
         let apiStatus = response.data.status;
 
         if (apiStatus == "success") {
-          getAllConfigured_Units();
+          location.reload();
           setLoadingXirgo(false);
           setStatusUpdateXirgo("Unit Added Successfully");
           setTimeout(function () {
@@ -1559,7 +1558,7 @@ function UnitConfigurator() {
         let apiStatus = response.data.status;
 
         if (apiStatus == "success") {
-          getAllConfigured_Units();
+          location.reload();
           setLoadingWetrack(false);
           setStatusUpdateWetrack("Unit Added Successfully");
           setTimeout(function () {
@@ -1717,7 +1716,7 @@ function UnitConfigurator() {
             >
               {/* Simcard Dropdown */}
 
-              <select
+              {/* <select
                 ref={deviceSimcard}
                 id="simcard"
                 className="form-control"
@@ -1726,9 +1725,7 @@ function UnitConfigurator() {
                     (sim) => sim.value === e.target.value
                   );
                   if (selectedOption) {
-                    setSelectedType(
-                      `${selectedOption.value} (${selectedOption.label})`
-                    );
+                    setSelectedType(`${selectedOption.value}`);
                   }
                   setSearchQueryType("");
                   setShowDropdownType(false);
@@ -1740,9 +1737,9 @@ function UnitConfigurator() {
                     {sim.label}
                   </option>
                 ))}
-              </select>
+              </select> */}
 
-              {/* <input
+              <input
                 type="text"
                 ref={deviceSimcard}
                 className="form-control"
@@ -1754,7 +1751,11 @@ function UnitConfigurator() {
               {showDropdownType && (
                 <ul
                   className="list-group position-absolute w-100 mt-1"
-                  style={{ zIndex: 1000 }}
+                  style={{
+                    zIndex: 1000,
+                    maxHeight: "200px", // Limit the height of the list
+                    overflowY: "auto", // Enable scrolling if content exceeds height
+                  }}
                 >
                   {filteredSimcards.length > 0 ? (
                     filteredSimcards.map((type) => (
@@ -1762,7 +1763,7 @@ function UnitConfigurator() {
                         key={type.value}
                         className="list-group-item list-group-item-action"
                         onClick={() => {
-                          setSelectedType(`${type.value} (${type.label})`);
+                          setSelectedType(`${type.value}`);
                           setSearchQueryType("");
                           setShowDropdownType(false);
                         }}
@@ -1777,7 +1778,7 @@ function UnitConfigurator() {
                     </li>
                   )}
                 </ul>
-              )} */}
+              )}
             </div>
           </div>
           <br></br>
