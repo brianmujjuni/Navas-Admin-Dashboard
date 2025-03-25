@@ -53,6 +53,32 @@ export default function AccessForm() {
   const [billingType, setBillingType] = useState("");
   const [validated, setValidated] = useState(false);
 
+  
+
+  const handleSubmit = async (event: any) => {
+    // toast()
+    const form = event.currentTarget;
+    if (form.checkValidity() === false) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    
+    const response = await createUser(
+      accountName,
+      userName,
+      accountType,
+      assignedRole,
+      email,
+      confirmPassword,
+      rootAccount,
+      author,
+      billingType
+    );
+    if (response) {
+      console.log(response);
+    }
+    setValidated(true);
+  };
   const toast = () => {
     Swal.fire({
       title: "Are you sure?",
@@ -70,30 +96,8 @@ export default function AccessForm() {
           icon: "success",
         });
       }
+      
     });
-  };
-
-  const handleSubmit = async (event: any) => {
-    const form = event.currentTarget;
-    if (form.checkValidity() === false) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    const response = await createUser(
-      accountName,
-      userName,
-      accountType,
-      assignedRole,
-      email,
-      confirmPassword,
-      rootAccount,
-      author,
-      billingType
-    );
-    if (response) {
-      console.log(response);
-    }
-    setValidated(true);
   };
   return (
     <Form noValidate validated={validated} onSubmit={handleSubmit}>
@@ -261,3 +265,21 @@ export default function AccessForm() {
     </Form>
   );
 }
+
+
+
+// const getCookie = (name: string) => {
+//   const cookies = document.cookie.split("; ");
+//   const cookie = cookies.find((row) => row.startsWith(`${name}=`));
+//   return cookie ? cookie.substring(name.length + 1) : null;
+// };
+// let accountRoot = getCookie['_stl_ggl_ctp'];
+// Eric
+// 12:48 PM
+// {accountRoot}
+// Eric
+// 12:49 PM
+// let accountRoot = getCookie['_stl_ggl_ctp'];
+// let authorID = getCookie['_stl_ggl_ctc'];
+// {authorID}
+// {accountRoot}

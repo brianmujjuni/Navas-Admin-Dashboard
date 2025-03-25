@@ -37,6 +37,20 @@ export async function createUser(
     throw Error(`err: ${(error as any).message}`);
   }
 }
+
+export async function getUsers() {
+  try {
+    const response = await axios.get("https://narvas.3dservices.co.ug/users/allx");
+    if (response) {
+      return response.data.data;
+    } else {
+      throw Error("Failed to get users");
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+  
+}
 // export async function getMeals() {
 //     try {
 //       const response = await axios.get(

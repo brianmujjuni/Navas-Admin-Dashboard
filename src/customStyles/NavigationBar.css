@@ -1,0 +1,37 @@
+/* NavigationBar.css */
+.nav-link.active-route {
+    position: relative;
+  }
+  
+  .nav-link.active-route::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 3px;
+    background-color: orange;
+    border-radius: 3px;
+  }
+  
+  .dropdown-item.active-route {
+    position: relative;
+  }
+  
+  .dropdown-item.active-route::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 15px;
+    width: 30%;
+    height: 2px;
+    background-color: orange;
+    border-radius: 2px;
+  }
+  
+  /* Adjust the underline position for dropdown parent */
+  .nav-item.dropdown.active-route .nav-link::after {
+    bottom: 5px;
+    width: 40%;
+  }
