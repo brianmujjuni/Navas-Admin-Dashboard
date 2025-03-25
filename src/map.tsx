@@ -12,7 +12,7 @@ const center = {
 
 const TheMap = () => {
   return (
-    <div className="col-md-7">
+    <div className="col-md-8 col-sm-12">
       <LoadScript googleMapsApiKey="AIzaSyCi_02ZC4aH5LpyrTOEKs6Pc2SUPTvoamM">
         <GoogleMap
           mapContainerStyle={mapContainerStyle}

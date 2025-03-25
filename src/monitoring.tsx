@@ -1,11 +1,88 @@
+import { useState, useEffect } from "react";
 import SearchSystem from "./search_system";
 import NavigationBar from "./navbar";
 import "./assets/dash-assets/css/map.css";
 import Header from "./header";
-import TheMap from "./map";
+//import TheMap from "./map";
+import Preloader from "./uis-basics/preloader";
 import Footer from "./footer";
+import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
+import axios from "axios";
+
+const mapContainerStyle = {
+  width: "100%",
+  height: window.innerHeight > 600 ? "600px" : `${window.innerHeight * 0.8}px`,
+};
+
+const center = {
+  lat: 1.3733,
+  lng: 32.2903,
+};
+
+const TheMap = () => {
+  return (
+    <div className="col-md-8 col-sm-12">
+      <LoadScript googleMapsApiKey="AIzaSyCi_02ZC4aH5LpyrTOEKs6Pc2SUPTvoamM">
+        <GoogleMap
+          mapContainerStyle={mapContainerStyle}
+          zoom={7}
+          center={center}
+          options={{
+            fullscreenControl: false,
+            gestureHandling: "greedy",
+          }}
+        >
+          <Marker position={center} />
+        </GoogleMap>
+      </LoadScript>
+    </div>
+  );
+};
 
 const Monitoring = () => {
+  const [unitsList, setUnitsList] = useState<
+    { value: string; label: string }[]
+  >([]);
+
+  useEffect(() => {
+    getAllConfigured_Units(setUnitsList);
+  }, []);
+
+  function getAllConfigured_Units(
+    setUnitsList: React.Dispatch<
+      React.SetStateAction<{ value: string; label: string }[]>
+    >
+  ) {
+    let payloadObjt = {
+      data: {
+        data_level: "inhouse",
+        account_uid: "NTI5NjAwODAxMTI2MjIyODA=",
+      },
+    };
+    axios
+      .post(
+        "https://narvas.3dservices.co.ug/devices/configured/all",
+        payloadObjt,
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      )
+      .then((response) => {
+        if (response.data && response.data.status === "success") {
+          const unitsData = response.data.data.map((unit: any) => ({
+            value: unit.device_uid,
+            label: unit.device_name,
+          }));
+          setUnitsList(unitsData);
+        }
+      })
+      .catch((error) => {
+        console.error("Error fetching units:", error);
+      });
+  }
+
   return (
     <>
       <div className="wrapper">
@@ -47,40 +124,35 @@ const Monitoring = () => {
                     <br />
 
                     <div
-                      className="d-flex justify-content-left align-items-left"
-                      style={{ marginLeft: "8%" }}
+                      style={{
+                        maxHeight: "calc(100vh - 200px)",
+                        overflowY: "auto",
+                        textAlign: "left",
+                      }}
+                      className="list-group"
                     >
-                      <i className="ti ti-map-pin-question fs-18 me-2"></i>
-                      <i className="ti ti-steering-wheel fs-18 me-2"></i>
-                      <i className="ti ti-caravan fs-18 me-2"></i>
-                      <i className="ti ti-viewfinder fs-18 me-2"></i>
-                      <i className="ti ti-circle-arrow-right fs-18 me-2"></i>
-                      <i className="ti ti-satellite fs-18 me-2"></i>
-                      <i className="ti ti-cloud-network fs-18 me-2"></i>
-                      <i className="ti ti-brand-speedtest fs-18 me-2"></i>
-                      <i className="ti ti-battery-charging fs-18 me-2"></i>
-                      <i className="ti ti-antenna fs-18 me-2"></i>
-                      <i className="ti ti-clipboard-list fs-18 me-2"></i>
-                      <i className="ti ti-message-2 fs-18 me-2"></i>
-                      <i className="ti ti-photo-ai fs-18 me-2"></i>
-                      <i className="ti ti-terminal-2 fs-18"></i>
-                    </div>
-
-                    <br />
-
-                    <div className="list-group">
-                      <a
-                        href="ui-list-group.html#"
-                        className="list-group-item list-group-item-action"
-                      >
-                        UBN 783N
-                      </a>
-                      <a
-                        href="ui-list-group.html#"
-                        className="list-group-item list-group-item-action"
-                      >
-                        UA 3433N
-                      </a>
+                      {unitsList.length === 0 ? (
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            height: "100%",
+                          }}
+                        >
+                          <Preloader />
+                        </div>
+                      ) : (
+                        unitsList.map((unit, index) => (
+                          <a
+                            key={unit.value || index}
+                            href="ui-list-group.html#"
+                            className="list-group-item list-group-item-action"
+                          >
+                            {unit.label}
+                          </a>
+                        ))
+                      )}
                     </div>
                   </div>
                 </div>
