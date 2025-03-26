@@ -1,0 +1,74 @@
+import React from "react";
+import { Badge, Card, Image, Row, Table } from "react-bootstrap";
+import { getInitials } from "../../services/UserService";
+
+export default function UserList({ users }) {
+  console.log(users);
+  return (
+    <Card>
+      <Card.Body>
+        <Row className="mt-4">
+          <Table striped bordered hover responsive>
+            <thead>
+              <tr>
+                <th>Avatar</th>
+                <th>Full Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Account Type</th>
+                <th>Access Status</th>
+                <th>Account Creator</th>
+                <th>Date Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {users.map((user) => (
+                <tr key={user.account_uid}>
+                  <td>
+                    {user.avatar ? (
+                      <Image
+                        src={user.avatar}
+                        roundedCircle
+                        width={50}
+                        height={50}
+                        alt={`${user.account_name}'s avatar`}
+                        className="d-inline-block"
+                      />
+                    ) : (
+                      <div
+                        className="d-inline-flex align-items-center justify-content-center rounded-circle bg-secondary text-white"
+                        style={{ width: 50, height: 50 }}
+                      >
+                        {getInitials(user.account_name)}
+                      </div>
+                    )}
+                  </td>
+                  <td>{user.account_name}</td>
+                  <td>{user.username}</td>
+                  <td>{user.account_role}</td>
+                  <td>{user.account_type}</td>
+                  <td>{user.access_status}</td>
+                  <td>{user.account_creator}</td>
+                  <td>
+                    <Badge
+                      bg={
+                        user.access_status === "Active"
+                          ? "success"
+                          : "secondary"
+                      }
+                    >
+                      {user.access_status}
+                    </Badge>
+                  </td>
+                  <td>{user.date_created}</td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        </Row>
+      </Card.Body>
+    </Card>
+  );
+}

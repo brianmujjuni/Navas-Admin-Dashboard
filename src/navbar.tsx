@@ -10,7 +10,7 @@ function NavigationBar() {
   };
 
   return (
-    <header className="topnav">
+    <header className="topnav" style={{}}>
       <Navbar expand="lg" className="navbar">
         <Container fluid className="page-container">
           <Navbar.Collapse id="topnav-menu-content">

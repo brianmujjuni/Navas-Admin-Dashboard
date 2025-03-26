@@ -21,9 +21,7 @@ const FilterInput: React.FC<{
 
   return (
     <InputGroup className="">
-      <InputGroup.Text>
-        <FiSearch />
-      </InputGroup.Text>
+     
       <Form.Control
         type="text"
         placeholder={placeholder}
@@ -31,6 +29,9 @@ const FilterInput: React.FC<{
         onChange={handleChange}
         aria-label="Filter input"
       />
+       <InputGroup.Text>
+        <FiSearch />
+      </InputGroup.Text>
     </InputGroup>
   );
 };

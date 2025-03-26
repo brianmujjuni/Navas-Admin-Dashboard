@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "../../header";
 import SearchSystem from "../../search_system";
 import NavigationBar from "../../navbar";
@@ -19,43 +19,28 @@ import { FaPlusCircle, FaSortAmountDown } from "react-icons/fa";
 import FilterInput from "../global/FilterInput";
 import { FaFileCsv, FaFileExport, FaFilePdf } from "react-icons/fa6";
 import { RiFileExcel2Line } from "react-icons/ri";
+import { getUsers } from "../../services/UserService";
+import UserList from "./UserList";
 
-// Sample employee data
-const employees = [
-  {
-    id: 1,
-    avatar: "https://randomuser.me/api/portraits/men/1.jpg",
-    name: "John Doe",
-    email: "john.doe@example.com",
-    status: "Active",
-    phone: "(555) 123-4567",
-  },
-  {
-    id: 2,
-    avatar: "https://randomuser.me/api/portraits/women/2.jpg",
-    name: "Jane Smith",
-    email: "jane.smith@example.com",
-    status: "Inactive",
-    phone: "(555) 234-5678",
-  },
-  {
-    id: 3,
-    avatar: "https://randomuser.me/api/portraits/men/3.jpg",
-    name: "Mike Johnson",
-    email: "mike.j@example.com",
-    status: "Active",
-    phone: "(555) 345-6789",
-  },
-];
 export default function Users() {
   const [showCreate, setshowCreate] = useState(false);
   const [showExport, setshowExport] = useState(false);
+  const [users, setUsers] = useState([]);
+
   const handleUserTabs = () => {
     setshowCreate(!showCreate);
   };
   const handleExport = () => {
     setshowExport(!showExport);
   };
+  const fetchUsers = async () => {
+    const response = await getUsers();
+    setUsers(response);
+  };
+  useEffect(() => {
+    fetchUsers();
+    return () => {};
+  }, []);
   return (
     <>
       <div className="wrapper">
@@ -132,52 +117,7 @@ export default function Users() {
               </Row>
             </Card.Body>
           </Card>
-          <Card>
-            <Card.Body>
-              <Row className="mt-4">
-                <Table striped bordered hover responsive>
-                  <thead>
-                    <tr>
-                      <th>Avatar</th>
-                      <th>Name</th>
-                      <th>Email</th>
-                      <th>Status</th>
-                      <th>Phone</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {employees.map((employee) => (
-                      <tr key={employee.id}>
-                        <td>
-                          <Image
-                            src={employee.avatar}
-                            roundedCircle
-                            width={50}
-                            height={50}
-                            alt={`${employee.name}'s avatar`}
-                          />
-                        </td>
-                        <td>{employee.name}</td>
-                        <td>{employee.email}</td>
-                        <td>
-                          <Badge
-                            bg={
-                              employee.status === "Active"
-                                ? "success"
-                                : "secondary"
-                            }
-                          >
-                            {employee.status}
-                          </Badge>
-                        </td>
-                        <td>{employee.phone}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </Table>
-              </Row>
-            </Card.Body>
-          </Card>
+          <UserList users={users} />
 
           <UserTabs show={showCreate} handleClose={handleUserTabs} />
         </Container>
