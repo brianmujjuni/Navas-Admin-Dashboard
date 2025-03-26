@@ -2,7 +2,23 @@ import React from "react";
 import { Badge, Card, Image, Row, Table } from "react-bootstrap";
 import { getInitials } from "../../services/UserService";
 
-export default function UserList({ users }) {
+interface User {
+  account_uid: string;
+  avatar?: string;
+  account_name: string;
+  username: string;
+  account_role: string;
+  account_type: string;
+  access_status: string;
+  account_creator: string;
+  date_created: string;
+}
+
+interface UserListProps {
+  users: User[];
+}
+
+export default function UserList({ users }: UserListProps) {
   console.log(users);
   return (
     <Card>
