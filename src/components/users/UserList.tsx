@@ -1,6 +1,7 @@
 import React from "react";
 import { Badge, Card, Image, Row, Table } from "react-bootstrap";
 import { getInitials } from "../../services/UserService";
+import UserListSkeleton from "./UserListSkeleton";
 
 interface User {
   account_uid: string;
@@ -16,10 +17,19 @@ interface User {
 
 interface UserListProps {
   users: User[];
+
+  loading?: boolean;
+  onUserClick?: (user: User) => void;
 }
 
-export default function UserList({ users }: UserListProps) {
-  console.log(users);
+export default function UserList({
+  users,
+  loading,
+  onUserClick,
+}: UserListProps) {
+  if (loading) {
+    return <UserListSkeleton />;
+  }
   return (
     <Card>
       <Card.Body>
@@ -79,6 +89,14 @@ export default function UserList({ users }: UserListProps) {
                     </Badge>
                   </td>
                   <td>{user.date_created}</td>
+                  <td>
+                    {/* Placeholder for action buttons */}
+                    <div className="d-flex gap-2">
+                      <button className="btn btn-sm btn-outline-primary">
+                        Edit
+                      </button>
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>

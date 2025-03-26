@@ -25,6 +25,7 @@ import UserList from "./UserList";
 export default function Users() {
   const [showCreate, setshowCreate] = useState(false);
   const [showExport, setshowExport] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [users, setUsers] = useState([]);
 
   const handleUserTabs = () => {
@@ -33,13 +34,20 @@ export default function Users() {
   const handleExport = () => {
     setshowExport(!showExport);
   };
-  const fetchUsers = async () => {
-    const response = await getUsers();
-    setUsers(response);
-  };
+
   useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        setLoading(true);
+        const response = await getUsers();
+        setUsers(response);
+      } catch (error) {
+        console.error("Error fetching users:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
     fetchUsers();
-    return () => {};
   }, []);
   return (
     <>
@@ -117,7 +125,7 @@ export default function Users() {
               </Row>
             </Card.Body>
           </Card>
-          <UserList users={users} />
+          <UserList users={users} loading={loading} />
 
           <UserTabs show={showCreate} handleClose={handleUserTabs} />
         </Container>
