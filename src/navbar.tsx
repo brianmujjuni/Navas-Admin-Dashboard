@@ -10,11 +10,11 @@ function NavigationBar() {
   };
 
   return (
-    <header className="topnav" style={{}}>
+    <header className="topnav bg-midnight-blue" >
       <Navbar expand="lg" className="navbar">
         <Container fluid className="page-container">
           <Navbar.Collapse id="topnav-menu-content">
-            <Nav className="navbar-nav">
+            <Nav className="navbar-nav" >
               <Nav.Item className="nav-item">
                 <Nav.Link
                   className={`nav-link ${
@@ -29,7 +29,7 @@ function NavigationBar() {
                 </Nav.Link>
               </Nav.Item>
 
-              <Nav.Item className="nav-item">
+              <Nav.Item className="nav-item nav-item-color" >
                 <Nav.Link
                   className={`nav-link ${
                     isActive("/monitoring") ? "active-route" : ""
@@ -37,13 +37,13 @@ function NavigationBar() {
                   href="/monitoring"
                 >
                   <span className="menu-icon">
-                    <i className="ti ti-world"></i>
+                    <i className="ti ti-world" ></i>
                   </span>
                   <span className="menu-text">Live</span>
                 </Nav.Link>
               </Nav.Item>
 
-              <Nav.Item className="nav-item">
+              <Nav.Item className="nav-item" >
                 <Nav.Link
                   className={`nav-link ${
                     isActive("/tracks") ? "active-route" : ""

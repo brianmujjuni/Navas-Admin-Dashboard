@@ -65,7 +65,7 @@ export default function Users() {
                 variant="primary"
                 size="lg"
                 onClick={handleUserTabs}
-                className="d-flex align-items-center shadow"
+                className=" d-flex align-items-center shadow"
               >
                 <FaPlusCircle className="me-2" />
                 <span>Create New User</span>

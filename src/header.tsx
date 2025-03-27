@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 function Header() {
   return (
     <>
-      <header className="app-topbar">
+      <header className="app-topbar bg-midnight-blue">
         <div className="page-container topbar-menu">
           <div className="d-flex align-items-center gap-2">
             <Link to="/dashboard" className="logo">

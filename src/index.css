@@ -1,0 +1,36 @@
+
+
+body {
+    background-color: #191970 !important;
+    color: #B0C4DE !important;
+    min-height: 100vh; /* Ensures full page coverage */
+    margin: 0; /* Removes default margin */
+}
+
+
+/* Primary Button (Replace default blue) */
+.btn-primary {
+    background-color: #87CEEB !important;
+    border-color: #87CEEB !important;
+    color: #000000 !important; /* Black text for contrast */
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: #6CB4D8 !important; /* Slightly darker on hover */
+    border-color: #6CB4D8 !important;
+}
+
+/* Outline Button (If you want an outline version) */
+.btn-outline-primary {
+    color: #87CEEB !important;
+    border-color: #87CEEB !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+    background-color: #87CEEB !important;
+    color: #000000 !important;
+}

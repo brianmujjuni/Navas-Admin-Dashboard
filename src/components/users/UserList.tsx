@@ -10,7 +10,7 @@ interface User {
   username: string;
   account_role: string;
   account_type: string;
-  access_status: string;
+ access_status: "Active" | "Inactive" | "Pending" | "Suspended";
   account_creator: string;
   date_created: string;
 }
