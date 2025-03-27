@@ -10,7 +10,23 @@ import TheMap from "./map";
 import Footer from "./footer";
 import { Card, ListGroup } from "react-bootstrap";
 import FilterInput from "./components/global/FilterInput";
-
+import {
+  FaMapMarkerAlt,
+  FaQuestionCircle,
+  FaCarAlt,
+  FaCaravan,
+  FaSearch,
+  FaArrowAltCircleRight,
+  FaSatellite,
+  FaNetworkWired,
+  FaTachometerAlt,
+  FaBatteryThreeQuarters,
+  FaSatelliteDish,
+  FaClipboardList,
+  FaCommentAlt,
+  FaImage,
+  FaTerminal,
+} from "react-icons/fa";
 const Monitoring = () => {
   const handleFilterChange = (filterValue: string) => {
     console.log("Filtering by:", filterValue);
@@ -18,7 +34,7 @@ const Monitoring = () => {
   };
   return (
     <>
-      <div className="wrapper">
+      <div className="wrapper d-flex flex-column min-vh-100">
         <Header />
         <SearchSystem />
         <NavigationBar />
@@ -37,21 +53,22 @@ const Monitoring = () => {
                       <FilterInput onFilterChange={handleFilterChange} />
                       <br />
                       <Card.Text className="mr-3">
-                        <div className="d-flex justify-content-left align-items-left">
-                          <i className="ti ti-map-pin-question fs-18 me-2"></i>
-                          <i className="ti ti-steering-wheel fs-18 me-2"></i>
-                          <i className="ti ti-caravan fs-18 me-2"></i>
-                          <i className="ti ti-viewfinder fs-18 me-2"></i>
-                          <i className="ti ti-circle-arrow-right fs-18 me-2"></i>
-                          <i className="ti ti-satellite fs-18 me-2"></i>
-                          <i className="ti ti-cloud-network fs-18 me-2"></i>
-                          <i className="ti ti-brand-speedtest fs-18 me-2"></i>
-                          <i className="ti ti-battery-charging fs-18 me-2"></i>
-                          <i className="ti ti-antenna fs-18 me-2"></i>
-                          <i className="ti ti-clipboard-list fs-18 me-2"></i>
-                          <i className="ti ti-message-2 fs-18 me-2"></i>
-                          <i className="ti ti-photo-ai fs-18 me-2"></i>
-                          <i className="ti ti-terminal-2 fs-18"></i>
+                        <div className="d-flex justify-content-center align-items-center p-3">
+                          <FaMapMarkerAlt className="fs-18 me-2" />
+                          <FaQuestionCircle className="fs-18 me-2" />
+                          <FaCarAlt className="fs-18 me-2" />
+                          <FaCaravan className="fs-18 me-2" />
+                          <FaSearch className="fs-18 me-2" />
+                          <FaArrowAltCircleRight className="fs-18 me-2" />
+                          <FaSatellite className="fs-18 me-2" />
+                          <FaNetworkWired className="fs-18 me-2" />
+                          <FaTachometerAlt className="fs-18 me-2" />
+                          <FaBatteryThreeQuarters className="fs-18 me-2" />
+                          <FaSatelliteDish className="fs-18 me-2" />
+                          <FaClipboardList className="fs-18 me-2" />
+                          <FaCommentAlt className="fs-18 me-2" />
+                          <FaImage className="fs-18 me-2" />
+                          <FaTerminal className="fs-18" />
                         </div>
                       </Card.Text>
                     </Card.Body>

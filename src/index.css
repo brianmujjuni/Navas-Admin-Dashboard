@@ -1,10 +1,9 @@
-
-
 body {
     background-color: #191970 !important;
     color: #B0C4DE !important;
     min-height: 100vh; /* Ensures full page coverage */
-    margin: 0; /* Removes default margin */
+    /* margin: 0; */
+     /* Removes default margin */
 }
 
 
@@ -12,7 +11,8 @@ body {
 .btn-primary {
     background-color: #87CEEB !important;
     border-color: #87CEEB !important;
-    color: #000000 !important; /* Black text for contrast */
+    color: #000000 !important;
+    margin-top: 10px; /* Black text for contrast */
 }
 
 .btn-primary:hover,
@@ -33,4 +33,33 @@ body {
 .btn-outline-primary:active {
     background-color: #87CEEB !important;
     color: #000000 !important;
+}
+footer {
+    background-color: #191970 !important;
+    color: #B0C4DE !important;
+    padding: 20px 0; /* Adds padding to the footer */
+    text-align: center; /* Centers the text */
+}
+footer a {
+    color: #87CEEB !important; /* Link color */
+    text-decoration: none; /* Removes underline */
+}
+footer a:hover {
+    text-decoration: underline; /* Underline on hover */
+}
+.border,
+.border-top,
+.border-end,
+.border-bottom,
+.border-start,
+.border-primary,
+.border-secondary,
+.border-success,
+.border-danger,
+.border-warning,
+.border-info,
+.border-light,
+.border-dark,
+.border-white {
+    border-color: #B0C4DE !important;
 }

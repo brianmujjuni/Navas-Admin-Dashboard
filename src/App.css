@@ -1,0 +1,429 @@
+
+
+body {
+    background-color: #191970 !important;
+    color: #B0C4DE !important;
+    min-height: 100vh; /* Ensures full page coverage */
+    margin: 0;
+     /* Removes default margin */
+}
+
+
+/* Primary Button (Replace default blue) */
+.btn-primary {
+    background-color: #87CEEB !important;
+    border-color: #87CEEB !important;
+    color: #000000 !important;
+    margin-top: 10px; /* Black text for contrast */
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: #6CB4D8 !important; /* Slightly darker on hover */
+    border-color: #6CB4D8 !important;
+}
+
+/* Outline Button (If you want an outline version) */
+.btn-outline-primary {
+    color: #87CEEB !important;
+    border-color: #87CEEB !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+    background-color: #87CEEB !important;
+    color: #000000 !important;
+}
+
+footer {
+    background-color: #191970 !important;
+    color: #B0C4DE !important;
+    padding: 20px 0; /* Adds padding to the footer */
+    text-align: center; /* Centers the text */
+}
+footer a {
+    color: #87CEEB !important; /* Link color */
+    text-decoration: none; /* Removes underline */
+}
+footer a:hover {
+    text-decoration: underline; /* Underline on hover */
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px; /* Adjust font size for smaller screens */
+    }
+    .btn-primary, .btn-outline-primary {
+        width: 100%; /* Full width buttons on small screens */
+    }
+}
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px; /* Width of the scrollbar */
+}
+::-webkit-scrollbar-track {
+    background: #191970; /* Background of the scrollbar track */
+}
+::-webkit-scrollbar-thumb {
+    background: #87CEEB; /* Color of the scrollbar thumb */
+    border-radius: 10px; /* Rounded corners for the scrollbar thumb */
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #6CB4D8; /* Darker color on hover */
+}
+/* Customizing form elements */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border: 1px solid #87CEEB !important; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the input */
+    width: 100%; /* Full width */
+    box-sizing: border-box; /* Include padding and border in element's total width and height */
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+    border-color: #6CB4D8 !important; /* Darker border on focus */
+    outline: none; /* Remove default outline */
+}
+/* Customizing select elements */
+select {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border: 1px solid #87CEEB !important; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the select */
+    width: 100%; /* Full width */
+    box-sizing: border-box; /* Include padding and border in element's total width and height */
+}
+select:focus {
+    border-color: #6CB4D8 !important; /* Darker border on focus */
+    outline: none; /* Remove default outline */
+}
+/* Customizing checkbox and radio buttons */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #87CEEB !important; /* Custom color for checkboxes and radio buttons */
+    width: 20px; /* Width of the checkbox/radio button */
+    height: 20px; /* Height of the checkbox/radio button */
+}
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    accent-color: #6CB4D8 !important; /* Darker color when checked */
+}
+/* Customizing file input */
+input[type="file"] {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border: 1px solid #87CEEB !important; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the file input */
+    width: 100%; /* Full width */
+    box-sizing: border-box; /* Include padding and border in element's total width and height */
+}
+input[type="file"]::file-selector-button {
+    background-color: #87CEEB !important; /* Button color */
+    color: #000000 !important; /* Button text color */
+    border: none; /* No border */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the button */
+    cursor: pointer; /* Pointer cursor on hover */
+}
+input[type="file"]::file-selector-button:hover {
+    background-color: #6CB4D8 !important; /* Darker color on hover */
+}
+/* Customizing progress bar */
+progress {
+    background-color: #191970 !important; /* Dark background */
+    border-radius: 5px; /* Rounded corners */
+    width: 100%; /* Full width */
+    height: 20px; /* Height of the progress bar */
+}
+progress::-webkit-progress-bar {
+    background-color: #191970 !important; /* Background color of the progress bar */
+}
+progress::-webkit-progress-value {
+    background-color: #87CEEB !important; /* Progress color */
+    border-radius: 5px; /* Rounded corners */
+}
+progress::-moz-progress-bar {
+    background-color: #87CEEB !important; /* Progress color for Firefox */
+    border-radius: 5px; /* Rounded corners */
+}
+/* Customizing table elements */
+table {
+    width: 100%; /* Full width */
+    border-collapse: collapse; /* Collapse borders */
+    margin: 20px 0; /* Margin around the table */
+}
+th, td {
+    padding: 10px; /* Padding inside table cells */
+    border: 1px solid #87CEEB !important; /* Border color */
+    text-align: left; /* Left align text */
+}
+th {
+    background-color: #191970 !important; /* Dark background for header */
+    color: #B0C4DE !important; /* Light text color */
+}
+td {
+    background-color: #191970 !important; /* Dark background for cells */
+    color: #B0C4DE !important; /* Light text color */
+}
+tr:nth-child(even) {
+    background-color: #2F4F4F !important; /* Darker background for even rows */
+}
+tr:hover {
+    background-color: #6CB4D8 !important; /* Highlight row on hover */
+    color: #000000 !important; /* Black text on hover */
+}
+/* Customizing tooltip */
+.tooltip {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the tooltip */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Shadow effect */
+}
+.tooltip::after {
+    border-color: #191970 transparent transparent transparent !important; /* Arrow color */
+}
+.tooltip::before {
+    border-color: #191970 transparent transparent transparent !important; /* Arrow color */
+}
+/* Customizing modal */
+.modal-content {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 20px; /* Padding inside the modal */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Shadow effect */
+}
+.modal-header {
+    background-color: #191970 !important; /* Dark background for header */
+    color: #B0C4DE !important; /* Light text color */
+}
+
+
+
+.modal-footer {
+    background-color: #191970 !important; /* Dark background for footer */
+    color: #B0C4DE !important; /* Light text color */
+}
+.modal-footer .btn-primary {
+    background-color: #87CEEB !important; /* Button color */
+    color: #000000 !important; /* Button text color */
+}
+.modal-footer .btn-primary:hover,
+.modal-footer .btn-primary:focus,
+.modal-footer .btn-primary:active {
+    background-color: #6CB4D8 !important; /* Darker color on hover */
+    border-color: #6CB4D8 !important; /* Darker border on hover */
+}
+.modal-footer .btn-outline-primary {
+    color: #87CEEB !important; /* Button color */
+    border-color: #87CEEB !important; /* Button border color */
+}
+.modal-footer .btn-outline-primary:hover,
+.modal-footer .btn-outline-primary:focus,
+.modal-footer .btn-outline-primary:active {
+    background-color: #87CEEB !important; /* Button color on hover */
+    color: #000000 !important; /* Button text color on hover */
+}
+/* Customizing alert */
+.alert {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 20px; /* Padding inside the alert */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Shadow effect */
+}
+.alert-success {
+    background-color: #2E8B57 !important; /* Green background for success */
+    color: #FFFFFF !important; /* White text color */
+}
+.alert-danger {
+    background-color: #FF4500 !important; /* Red background for danger */
+    color: #FFFFFF !important; /* White text color */
+}
+.alert-warning {
+    background-color: #FFA500 !important; /* Orange background for warning */
+    color: #FFFFFF !important; /* White text color */
+}
+.alert-info {
+    background-color: #1E90FF !important; /* Blue background for info */
+    color: #FFFFFF !important; /* White text color */
+}
+.alert .btn-close {
+    color: #B0C4DE !important; /* Close button color */
+}
+.alert .btn-close:hover {
+    color: #FFFFFF !important; /* Close button color on hover */
+}
+/* Customizing pagination */
+.pagination {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the pagination */
+}
+.pagination .page-item {
+    margin: 0 5px; /* Margin between pagination items */
+}
+.pagination .page-link {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border: 1px solid #87CEEB !important; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the pagination link */
+}
+.pagination .page-link:hover,
+.pagination .page-link:focus {
+    background-color: #87CEEB !important; /* Button color on hover */
+    color: #000000 !important; /* Button text color on hover */
+}
+.pagination .page-link.active {
+    background-color: #6CB4D8 !important; /* Active page color */
+    color: #000000 !important; /* Active page text color */
+}
+.pagination .page-link.disabled {
+    background-color: #191970 !important; /* Dark background for disabled */
+    color: #B0C4DE !important; /* Light text color for disabled */
+    cursor: not-allowed; /* Not allowed cursor */
+}
+/* Customizing badge */
+.badge {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 5px 10px; /* Padding inside the badge */
+}
+.badge-success {
+    background-color: #2E8B57 !important; /* Green background for success */
+    color: #FFFFFF !important; /* White text color */
+}
+.badge-danger {
+    background-color: #FF4500 !important; /* Red background for danger */
+    color: #FFFFFF !important; /* White text color */
+}
+.badge-warning {
+    background-color: #FFA500 !important; /* Orange background for warning */
+    color: #FFFFFF !important; /* White text color */
+}
+.badge-info {
+    background-color: #1E90FF !important; /* Blue background for info */
+    color: #FFFFFF !important; /* White text color */
+}
+/* Customizing card */
+.card {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 20px; /* Padding inside the card */
+   /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Shadow effect */
+}
+.card-header {
+    background-color: #191970 !important; /* Dark background for header */
+    color: #B0C4DE !important; /* Light text color */
+}
+.card-footer {
+    background-color: #191970 !important; /* Dark background for footer */
+    color: #B0C4DE !important; /* Light text color */
+}
+.card .btn-primary {
+    background-color: #87CEEB !important; /* Button color */
+    color: #000000 !important; /* Button text color */
+}
+.card .btn-primary:hover,
+.card .btn-primary:focus,
+.card .btn-primary:active {
+    background-color: #6CB4D8 !important; /* Darker color on hover */
+    border-color: #6CB4D8 !important; /* Darker border on hover */
+}
+.card .btn-outline-primary {
+    color: #87CEEB !important; /* Button color */
+    border-color: #87CEEB !important; /* Button border color */
+}
+.card .btn-outline-primary:hover,
+.card .btn-outline-primary:focus,
+.card .btn-outline-primary:active {
+    background-color: #87CEEB !important; /* Button color on hover */
+    color: #000000 !important; /* Button text color on hover */
+}
+/* Customizing dropdown */
+.dropdown-menu {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the dropdown */
+}
+.dropdown-item {
+    padding: 10px; /* Padding inside the dropdown item */
+    color: #B0C4DE !important; /* Light text color */
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #87CEEB !important; /* Button color on hover */
+    color: #000000 !important; /* Button text color on hover */
+}
+.dropdown-item.active {
+    background-color: #6CB4D8 !important; /* Active item color */
+    color: #000000 !important; /* Active item text color */
+}
+
+.dropdown-divider {
+    background-color: #87CEEB !important; /* Divider color */
+    height: 1px; /* Height of the divider */
+}
+.dropdown-toggle {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border: 1px solid #87CEEB !important; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the dropdown toggle */
+}
+.dropdown-toggle:hover,
+.dropdown-toggle:focus {
+    background-color: #87CEEB !important; /* Button color on hover */
+    color: #000000 !important; /* Button text color on hover */
+}
+.dropdown-toggle:active {
+    background-color: #6CB4D8 !important; /* Darker color on active */
+    border-color: #6CB4D8 !important; /* Darker border on active */
+}
+/* Customizing tooltip */
+.tooltip {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the tooltip */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Shadow effect */
+}
+.tooltip::after {
+    border-color: #191970 transparent transparent transparent !important; /* Arrow color */
+}
+.tooltip::before {
+    border-color: #191970 transparent transparent transparent !important; /* Arrow color */
+}
+/* Customizing spinner */
+.spinner-border {
+    border-color: #87CEEB !important; /* Spinner color */
+}
+.spinner-border-sm {
+    width: 1rem; /* Width of the small spinner */
+    height: 1rem; /* Height of the small spinner */
+}
+.spinner-border-lg {
+    width: 3rem; /* Width of the large spinner */
+    height: 3rem; /* Height of the large spinner */
+}
+.spinner-border-primary {
+    border-color: #87CEEB !important; /* Spinner color */
+}
+

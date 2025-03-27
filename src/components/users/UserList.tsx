@@ -2,6 +2,7 @@ import React from "react";
 import { Badge, Card, Image, Row, Table } from "react-bootstrap";
 import { getInitials } from "../../services/UserService";
 import UserListSkeleton from "./UserListSkeleton";
+import { RiFileExcel2Line } from "react-icons/ri";
 
 interface User {
   account_uid: string;
@@ -10,7 +11,7 @@ interface User {
   username: string;
   account_role: string;
   account_type: string;
- access_status: "Active" | "Inactive" | "Pending" | "Suspended";
+  access_status: "Active" | "Inactive" | "Pending" | "Suspended";
   account_creator: string;
   date_created: string;
 }
@@ -31,7 +32,7 @@ export default function UserList({
     return <UserListSkeleton />;
   }
   return (
-    <Card>
+    <Card className="shadow-lg rounded-md ">
       <Card.Body>
         <Row className="mt-4">
           <Table striped bordered hover responsive>

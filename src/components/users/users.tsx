@@ -21,6 +21,7 @@ import { FaFileCsv, FaFileExport, FaFilePdf } from "react-icons/fa6";
 import { RiFileExcel2Line } from "react-icons/ri";
 import { getUsers } from "../../services/UserService";
 import UserList from "./UserList";
+import Footer from "../../footer";
 
 export default function Users() {
   const [showCreate, setshowCreate] = useState(false);
@@ -51,84 +52,98 @@ export default function Users() {
   }, []);
   return (
     <>
-      <div className="wrapper">
+      <div className="wrapper d-flex flex-column min-vh-100">
         <Header />
         <SearchSystem />
         <NavigationBar />
-        <Container fluid className="">
-          <Row className="mt-4">
-            <Col md={3}>
-              <h5 className="fs-4">User List</h5>
-            </Col>
-            <Col md={9} className="d-flex justify-content-end">
-              <Button
-                variant="primary"
-                size="lg"
-                onClick={handleUserTabs}
-                className=" d-flex align-items-center shadow"
-              >
-                <FaPlusCircle className="me-2" />
-                <span>Create New User</span>
-              </Button>
-            </Col>
-          </Row>
 
-          <Card className="mt-1">
-            <Card.Body>
-              <Row className="mt-4 justify-content-end">
-                <Col md={4} className="mb-3 mb-md-0 d-flex justify-content-end">
-                  <FilterInput placeholder="Search by name, email, company" />
-                </Col>
-                <Col
-                  md="auto"
-                  className="d-flex flex-row flex-wrap justify-content-end"
+        <Container
+          fluid
+          className="bg-body-secondary flex-grow-1 d-flex flex-column p-0"
+        >
+          <div className="p-4">
+            <Row className="mt-4">
+              <Col md={3}>
+                <h5 className="fs-4">User List</h5>
+              </Col>
+              <Col md={9} className="d-flex justify-content-end">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  onClick={handleUserTabs}
+                  className="d-flex align-items-center shadow"
                 >
-                  <Button
-                    variant="outline-danger"
-                    size="sm"
-                    className="m-1 shadow"
-                    onClick={(e) => e.preventDefault()}
+                  <FaPlusCircle className="me-2" />
+                  <span>Create New User</span>
+                </Button>
+              </Col>
+            </Row>
+
+            <Card className="mt-1">
+              <Card.Body>
+                <Row className="mt-4 justify-content-end">
+                  <Col
+                    md={4}
+                    className="mb-3 mb-md-0 d-flex justify-content-end"
                   >
-                    <FaSortAmountDown size={20} className="" />
-                  </Button>
-                  <div className="position-relative shadow">
+                    <FilterInput placeholder="Search by name, email, company" />
+                  </Col>
+                  <Col
+                    md="auto"
+                    className="d-flex flex-row flex-wrap justify-content-end"
+                  >
                     <Button
                       variant="outline-danger"
                       size="sm"
-                      className="m-1"
-                      onClick={() => handleExport()}
+                      className="m-1 shadow"
+                      onClick={(e) => e.preventDefault()}
                     >
-                      <FaFileExport size={20} />
-                      Export
+                      <FaSortAmountDown size={20} className="" />
                     </Button>
-                    {showExport && (
-                      <ListGroup
-                        className="position-absolute top-100 start-0 mt-1 rounded text-bg-secondary shadow"
-                        style={{ zIndex: 1000, minWidth: "100px" }}
+                    <div className="position-relative shadow">
+                      <Button
+                        variant="outline-danger"
+                        size="sm"
+                        className="m-1"
+                        onClick={() => handleExport()}
                       >
-                        <ListGroup.Item className="list-group-item-action d-flex justify-content-center">
-                          <FaFilePdf size={20} />
-                          PDF
-                        </ListGroup.Item>
-                        <ListGroup.Item className="list-group-item-action d-flex justify-content-center">
-                          <RiFileExcel2Line size={20} />
-                          Excel
-                        </ListGroup.Item>
-                        <ListGroup.Item className="list-group-item-action d-flex justify-content-center">
-                          <FaFileCsv size={20} />
-                          Csv
-                        </ListGroup.Item>
-                      </ListGroup>
-                    )}
-                  </div>
-                </Col>
-              </Row>
-            </Card.Body>
-          </Card>
-          <UserList users={users} loading={loading} />
+                        <FaFileExport size={20} />
+                        Export
+                      </Button>
+                      {showExport && (
+                        <ListGroup
+                          className="position-absolute top-100 start-0 mt-1 rounded text-bg-secondary shadow"
+                          style={{ zIndex: 1000, minWidth: "100px" }}
+                        >
+                          <ListGroup.Item className="list-group-item-action d-flex justify-content-center">
+                            <FaFilePdf size={20} />
+                            PDF
+                          </ListGroup.Item>
+                          <ListGroup.Item className="list-group-item-action d-flex justify-content-center">
+                            <RiFileExcel2Line size={20} />
+                            Excel
+                          </ListGroup.Item>
+                          <ListGroup.Item className="list-group-item-action d-flex justify-content-center">
+                            <FaFileCsv size={20} />
+                            Csv
+                          </ListGroup.Item>
+                        </ListGroup>
+                      )}
+                    </div>
+                  </Col>
+                </Row>
+              </Card.Body>
+            </Card>
+          </div>
+
+          <div className="flex-grow-1 overflow-auto p-4">
+            <UserList users={users} loading={loading} />
+          </div>
 
           <UserTabs show={showCreate} handleClose={handleUserTabs} />
         </Container>
+
+        <Footer />
       </div>
     </>
   );
