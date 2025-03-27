@@ -32,6 +32,23 @@ const Monitoring = () => {
     console.log("Filtering by:", filterValue);
     // Implement your filtering logic here
   };
+  const vehicles = [
+    { id: 1, name: "Vehicle 1", location: "Location 1" },
+    { id: 2, name: "Vehicle 2", location: "Location 2" },
+    { id: 3, name: "Vehicle 3", location: "Location 3" },
+    { id: 4, name: "Vehicle 4", location: "Location 4" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+    { id: 5, name: "Vehicle 5", location: "Location 5" },
+  ];
   return (
     <>
       <div className="wrapper d-flex flex-column min-vh-100">
@@ -79,80 +96,46 @@ const Monitoring = () => {
               <Col></Col>
               <Row>
                 <Col>
-                  <Card>
-                    <Card.Body>
-                      <Card.Title>
-                        <h4>Veichles</h4>
+                  <Card className="h-100">
+                    <Card.Body className="d-flex flex-column h-100 p-0">
+                      <Card.Title className="p-3">
+                        <h4 className="mb-0">Vehicles</h4>
                       </Card.Title>
-                      <ListGroup>
-                        <ListGroup.Item>
-                          <div className="d-flex justify-content-between">
-                            <div>
-                              <i className="ti ti-caravan fs-18 me-2"></i>
-                              <span>Vehicle 1</span>
-                            </div>
-                            <div>
-                              <i className="ti ti-map-pin-question fs-18 me-2"></i>
-                              <span>Location</span>
-                            </div>
-                          </div>
-                        </ListGroup.Item>
-                        <ListGroup.Item>
-                          <div className="d-flex justify-content-between">
-                            <div>
-                              <i className="ti ti-caravan fs-18 me-2"></i>
-                              <span>Vehicle 1</span>
-                            </div>
-                            <div>
-                              <i className="ti ti-map-pin-question fs-18 me-2"></i>
-                              <span>Location</span>
-                            </div>
-                          </div>
-                        </ListGroup.Item>
-                        <ListGroup.Item>
-                          <div className="d-flex justify-content-between">
-                            <div>
-                              <i className="ti ti-caravan fs-18 me-2"></i>
-                              <span>Vehicle 1</span>
-                            </div>
-                            <div>
-                              <i className="ti ti-map-pin-question fs-18 me-2"></i>
-                              <span>Location</span>
-                            </div>
-                          </div>
-                        </ListGroup.Item>
-                        <ListGroup.Item>
-                          <div className="d-flex justify-content-between">
-                            <div>
-                              <i className="ti ti-caravan fs-18 me-2"></i>
-                              <span>Vehicle 1</span>
-                            </div>
-                            <div>
-                              <i className="ti ti-map-pin-question fs-18 me-2"></i>
-                              <span>Location</span>
-                            </div>
-                          </div>
-                        </ListGroup.Item>
-                        <ListGroup.Item>
-                          <div className="d-flex justify-content-between">
-                            <div>
-                              <i className="ti ti-caravan fs-18 me-2"></i>
-                              <span>Vehicle 1</span>
-                            </div>
-                            <div>
-                              <i className="ti ti-map-pin-question fs-18 me-2"></i>
-                              <span>Location</span>
-                            </div>
-                          </div>
-                        </ListGroup.Item>
-                      </ListGroup>
+
+                      <div
+                        className="flex-grow-1"
+                        style={{ maxHeight: '400px', overflowY: 'auto' }}
+                      >
+                        <ListGroup className="h-100 overflow-auto">
+                          {vehicles.map((vehicle) => (
+                            <ListGroup.Item
+                              key={vehicle.id}
+                              className="border-0 border-bottom rounded-0 px-3 py-2"
+                            >
+                              <div className="d-flex justify-content-between align-items-center">
+                                <div className="d-flex align-items-center">
+                                  <FaCaravan className="fs-18 me-2" />
+                                  <span>{vehicle.name}</span>
+                                </div>
+                                <div className="d-flex align-items-center">
+                                  <div className="d-flex align-items-center">
+                                    <FaMapMarkerAlt className="fs-18 me-1" />
+                                    <FaQuestionCircle className="fs-18 me-2" />
+                                  </div>
+                                  <span>{vehicle.location}</span>
+                                </div>
+                              </div>
+                            </ListGroup.Item>
+                          ))}
+                        </ListGroup>
+                      </div>
                     </Card.Body>
                   </Card>
                 </Col>
               </Row>
             </Col>
-            <Col md={8}>
-              <Card>
+            <Col md={8} className="h-100">
+              <Card className="">
                 <Card.Body>
                   <TheMap />
                 </Card.Body>
