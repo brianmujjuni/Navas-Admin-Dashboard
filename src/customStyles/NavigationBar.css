@@ -11,7 +11,7 @@
     transform: translateX(-50%);
     width: 90%;
     height: 3px;
-    background-color: orange;
+    background-color: #87CEEB;
     border-radius: 3px;
   }
   
@@ -26,7 +26,7 @@
     left: 15px;
     width: 30%;
     height: 4px;
-    background-color: orange;
+    background-color: #87CEEB;
     border-radius: 2px;
   }
   
