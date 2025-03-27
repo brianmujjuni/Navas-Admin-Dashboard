@@ -64,3 +64,37 @@ footer a:hover {
     border-color: #B0C4DE !important;
 }
 
+/* Customizing form elements */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border: 1px solid #87CEEB !important; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the input */
+    width: 100%; /* Full width */
+    box-sizing: border-box; /* Include padding and border in element's total width and height */
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+    border-color: #6CB4D8 !important; /* Darker border on focus */
+    outline: none; /* Remove default outline */
+}
+/* Customizing select elements */
+select {
+    background-color: #191970 !important; /* Dark background */
+    color: #B0C4DE !important; /* Light text color */
+    border: 1px solid #87CEEB !important; /* Border color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the select */
+    width: 100%; /* Full width */
+    box-sizing: border-box; /* Include padding and border in element's total width and height */
+}
+select:focus {
+    border-color: #6CB4D8 !important; /* Darker border on focus */
+    outline: none; /* Remove default outline */
+}
