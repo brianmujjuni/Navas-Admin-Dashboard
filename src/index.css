@@ -82,7 +82,8 @@ input[type="email"]:focus,
 input[type="password"]:focus,
 textarea:focus {
     border-color: #6CB4D8 !important; /* Darker border on focus */
-    outline: none; /* Remove default outline */
+    outline: none;
+     /* Remove default outline */
 }
 /* Customizing select elements */
 select {
@@ -98,3 +99,17 @@ select:focus {
     border-color: #6CB4D8 !important; /* Darker border on focus */
     outline: none; /* Remove default outline */
 }
+
+/* Change all input placeholders */
+::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+    color: #B0C4DE !important;
+    opacity: 0; /* Firefox */
+  }
+  
+  :-ms-input-placeholder { /* Internet Explorer 10-11 */
+    color: #B0C4DE !important;
+  }
+  
+  ::-ms-input-placeholder { /* Microsoft Edge */
+    color: #B0C4DE !important;
+  }

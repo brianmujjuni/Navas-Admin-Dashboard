@@ -104,7 +104,7 @@ const Monitoring = () => {
 
                       <div
                         className="flex-grow-1"
-                        style={{ maxHeight: '400px', overflowY: 'auto' }}
+                        style={{ maxHeight: "400px", overflowY: "auto" }}
                       >
                         <ListGroup className="h-100 overflow-auto">
                           {vehicles.map((vehicle) => (
