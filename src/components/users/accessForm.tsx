@@ -114,7 +114,7 @@ export default function AccessForm() {
     } catch (error) {
       Swal.fire({
         title: "Error",
-        text: "An error occurred while creating the user",
+        text: `${(error as Error).message || "An unknown error occurred"}`,
         icon: "error",
       });
     }
