@@ -57,6 +57,25 @@ export async function getUsers() {
   }
 }
 
+export async function blockAccount(userId: any){
+  const accountData = {
+    "data":{
+      "action": "locked",
+      "account_uid": userId
+    }
+  }
+  try {
+    const response = await axios.post("https://narvas.3dservices.co.ug//users/action",accountData)
+    if(response?.data.ok || response?.data){
+      return response
+    }else{
+      throw Error("Failed to block user");
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+
 export const getInitials = (name: string) => {
   if (!name) return "";
   const words = name.split(" ");
