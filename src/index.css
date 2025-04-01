@@ -1,5 +1,5 @@
 body {
-    background-color: #191970 !important;
+    /* background-color:#4285F4 !important; */
     color: #B0C4DE !important;
     min-height: 100vh; /* Ensures full page coverage */
     /* margin: 0; */
@@ -68,6 +68,9 @@ footer a:hover {
 input[type="text"],
 input[type="email"],
 input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
 textarea {
     background-color: #191970 !important; /* Dark background */
     color: #B0C4DE !important; /* Light text color */
@@ -80,6 +83,9 @@ textarea {
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
 textarea:focus {
     border-color: #6CB4D8 !important; /* Darker border on focus */
     outline: none;

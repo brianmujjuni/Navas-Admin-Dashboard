@@ -1,5 +1,6 @@
 import axios from "axios";
 import customAxios from "../custom-axios";
+
 export async function createUser(
   account_name: string,
   username: string,
@@ -25,7 +26,8 @@ export async function createUser(
     },
   };
   try {
-    // const response = await customAxios.post("users/create", userData);
+  // const response = await customAxios.post("users/create", userData);
+
     const response = await axios.post("https://narvas.3dservices.co.ug/users/create",userData)
     if (response) {
       console.log('......',response)
@@ -35,12 +37,16 @@ export async function createUser(
     }
   } catch (error) {
     throw Error(`err: ${(error as any).message}`);
+
   }
+
 }
 
 export async function getUsers() {
   try {
-    const response = await axios.get("https://narvas.3dservices.co.ug/users/allx");
+    const response = await axios.get(
+      "https://narvas.3dservices.co.ug/users/allx"
+    );
     if (response) {
       return response.data.data;
     } else {
@@ -49,7 +55,6 @@ export async function getUsers() {
   } catch (error) {
     throw Error(`err: ${(error as any).message}`);
   }
-  
 }
 
 export const getInitials = (name: string) => {
@@ -62,21 +67,9 @@ export const getInitials = (name: string) => {
 
   return initials.toUpperCase();
 };
-// export async function getMeals() {
-//     try {
-//       const response = await axios.get(
-//         " https://www.themealdb.com/api/json/v1/1/search.php?f=b"
-//       );
 
-//       const data = response.data.meals;
-
-//       if (response?.data) {
-//         const meals = data;
-//         return meals;
-//       } else {
-//         throw Error("No meal found.");
-//       }
-//     } catch (error) {
-//       throw Error("err:", error);
-//     }
-//   }
+export const getCookie = (name: string) => {
+  const cookies = document.cookie.split("; ");
+  const cookie = cookies.find((row) => row.startsWith(`${name}=`));
+  return cookie ? cookie.substring(name.length + 1) : null;
+};

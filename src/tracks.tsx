@@ -17,10 +17,11 @@ const Tracks = () => {
         <NavigationBar />
         <Container fluid className="mt-2">
           <Row>
-            <div className="col-md-4 ">
+          
+          <div className="col-md-4 ">
               <div className="card">
                 <div className="card-body">
-                  <div className="row">
+                  {/* <div className="row">
                     <div className="col-md-5">
                       <h5>
                         <b>Client</b>
@@ -32,8 +33,8 @@ const Tracks = () => {
                       </select>
                     </div>
                   </div>
-                  <br />
-                  <div className="row">
+                  <br /> */}
+                  {/* <div className="row">
                     <div className="col-md-5">
                       <h5>
                         <b>Unit</b>
@@ -45,8 +46,8 @@ const Tracks = () => {
                       </select>
                     </div>
                   </div>
-                  <br />
-                  <div className="row">
+                  <br /> */}
+                  {/* <div className="row">
                     <div className="col-md-5">
                       <h5>
                         <b>Start Date</b>
@@ -60,8 +61,8 @@ const Tracks = () => {
                         required
                       />
                     </div>
-                  </div>
-                  <br />
+                  </div> */}
+                  {/* <br />
                   <div className="row">
                     <div className="col-md-5">
                       <h5>
@@ -76,22 +77,21 @@ const Tracks = () => {
                         required
                       />
                     </div>
-                  </div>
+                  </div> */}
 
-                  <button
+                  {/* <button
                     type="submit"
                     className="btn btn-primary"
                     style={{ float: "right" }}
                   >
                     Show Track
-                  </button>
+                  </button> */}
 
                   {/* Add more buttons or elements as needed */}
                 </div>
               </div>
             </div>
-
-            <div className="col-md-8">
+            <div className="col-md-12">
               <div className="card">
                 <div className="card-body">
                   <TheMap />
