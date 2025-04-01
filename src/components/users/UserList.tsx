@@ -1,14 +1,15 @@
-
 import { Badge, Card, Image, Row, Table } from "react-bootstrap";
 import { blockAccount, getInitials } from "../../services/UserService";
 import UserListSkeleton from "./UserListSkeleton";
+import { useState } from "react";
+import UserDetails from "./UserDetails";
 
 interface User {
   account_uid: string;
   avatar?: string;
   account_name: string;
   username: string;
-  email: string,
+  email: string;
   account_role: string;
   account_type: string;
   access_status: "active" | "Inactive" | "Pending" | "Suspended";
@@ -28,14 +29,17 @@ export default function UserList({
   loading,
   onUserClick,
 }: UserListProps) {
+  const [modalShow, setModalShow] = useState(false);
   if (loading) {
     return <UserListSkeleton />;
   }
   const blockUser = async (userId: any) => {
+    loading = true;
     try {
       const res = await blockAccount(userId);
       if (res) {
       }
+      loading = false;
     } catch (error) {}
   };
   return (
@@ -55,7 +59,6 @@ export default function UserList({
                 <th>Account Creator</th>
                 <th>Date Created</th>
                 <th>Actions</th>
-                
               </tr>
             </thead>
             <tbody>
@@ -80,7 +83,7 @@ export default function UserList({
                       </div>
                     )}
                   </td>
-                  
+
                   <td>{user.account_name}</td>
                   <td>{user.username}</td>
                   <td>{user.email}</td>
@@ -98,35 +101,37 @@ export default function UserList({
                     </Badge>
                   </td>
                   <td>{user.account_creator}</td>
-                 
+
                   <td>{user.date_created}</td>
                   <td>
                     {/* Placeholder for action buttons */}
                     <div className="d-flex gap-2">
                       <button
                         className="btn btn-sm btn-outline-primary"
-                        onClick={(e) => {
-                          console.log(user.account_uid);
-                        }}
+                        onClick={(e) => setModalShow(true)}
                       >
                         Edit
                       </button>
+                      <UserDetails
+                        show={modalShow}
+                        onHide={() => setModalShow(false)}
+                      />
                       {user.access_status === "active" ? (
                         <button
                           className="btn btn-sm btn-outline-primary"
-                          onClick={() => blockAccount(user.account_uid)}
+                          onClick={() => blockUser(user.account_uid)}
                         >
                           Block
                         </button>
                       ) : (
                         <button
                           className="btn btn-sm btn-outline-primary"
-                          onClick={() => blockAccount(user.account_uid)}
+                          onClick={() => blockUser(user.account_uid)}
                         >
                           Unlock
                         </button>
                       )}
-                      
+
                       <button
                         className="btn btn-sm btn-outline-primary"
                         onClick={(e) => {}}

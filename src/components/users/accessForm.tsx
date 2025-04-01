@@ -75,8 +75,29 @@ export default function AccessForm() {
     mode: "onChange",
   });
 
+  const promptUserCreation = async (data: FormData)=>{
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#fcba03",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        Swal.fire({
+          title: "Added",
+          text: "User has been created.",
+          icon: "success",
+        });
+        await onSubmit(data);
+      }
+    });
+  }
   const onSubmit = async (data: FormData) => {
     try {
+      
       const response = await createUser(
         data.accountName,
         data.userName,
@@ -89,23 +110,7 @@ export default function AccessForm() {
         data.billingType
       );
 
-      Swal.fire({
-        title: "Are you sure?",
-        text: "You won't be able to revert this!",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#fcba03",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Yes, Continue creating account!",
-      }).then((result) => {
-        if (result.isConfirmed) {
-          Swal.fire({
-            title: "Added",
-            text: "User has been created.",
-            icon: "success",
-          });
-        }
-      });
+      
     } catch (error) {
       Swal.fire({
         title: "Error",
@@ -117,7 +122,7 @@ export default function AccessForm() {
 
  
   return (
-    <Form noValidate onSubmit={handleSubmit(onSubmit)}>
+    <Form noValidate onSubmit={(e) => { e.preventDefault(); handleSubmit((data) => promptUserCreation(data))(e); }}>
       <Row className="mb-3">
         <Col>
           <FloatingLabel controlId="floatingInput" label="Email address" className="mb-1">
