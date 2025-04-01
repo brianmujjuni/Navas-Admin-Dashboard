@@ -8,9 +8,10 @@ import Reports from "./Reports";
 import Geofence from "./components/geofence/geofence";
 import Drivers from "./components/drivers/drivers";
 import Users from "./components/users/users"
-
+import { ToastContainer } from 'react-toastify';
 function App() {
   return (
+    <>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Login />} />
@@ -24,6 +25,8 @@ function App() {
         <Route path="/user-management" element={<Users/>}/>
       </Routes>
     </BrowserRouter>
+    <ToastContainer/>
+    </>
   );
 }
 

@@ -12,6 +12,7 @@ import withReactContent from "sweetalert2-react-content";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 
 const AccountType = {
   CLIENT: "client",
@@ -109,8 +110,8 @@ export default function AccessForm() {
         data.author,
         data.billingType
       );
-
-      
+      toast("successfuly created user", { type: "success" })
+      clearForm(data)
     } catch (error) {
       Swal.fire({
         title: "Error",
@@ -120,6 +121,17 @@ export default function AccessForm() {
     }
   };
 
+  const clearForm = (data: any)=>{
+    data.accountName ="",
+        data.userName ="",
+        data.accountType ="",
+        data.assignedRole ="",
+        data.email = "",
+        data.confirmPassword = "",
+        data.rootAccount ="",
+        data.author = "",
+        data.billingType = ""
+  }
  
   return (
     <Form noValidate onSubmit={(e) => { e.preventDefault(); handleSubmit((data) => promptUserCreation(data))(e); }}>
