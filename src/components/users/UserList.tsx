@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import { Badge, Card, Image, Row, Table } from "react-bootstrap";
-import { getInitials } from "../../services/UserService";
+import { blockAccount, getInitials } from "../../services/UserService";
 import UserListSkeleton from "./UserListSkeleton";
 import { RiFileExcel2Line } from "react-icons/ri";
-
+import { FaFileCsv, FaFileExport, FaFilePdf } from "react-icons/fa6";
+import { Button, ListGroup } from "react-bootstrap";
 interface User {
   account_uid: string;
   avatar?: string;
@@ -31,6 +32,13 @@ export default function UserList({
   if (loading) {
     return <UserListSkeleton />;
   }
+  const blockUser = async (userId: any) => {
+    try {
+      const res = await blockAccount(userId);
+      if (res) {
+      }
+    } catch (error) {}
+  };
   return (
     <Card className="shadow-lg rounded-md ">
       <Card.Body>
@@ -93,7 +101,25 @@ export default function UserList({
                   <td>
                     {/* Placeholder for action buttons */}
                     <div className="d-flex gap-2">
-                      <button className="btn btn-sm btn-outline-primary">
+                      <button
+                        className="btn btn-sm btn-outline-primary"
+                        onClick={(e) => {
+                          console.log(user.account_uid);
+                        }}
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        className="btn btn-sm btn-outline-primary"
+                        onClick={() => blockAccount(user.account_uid)}
+                      >
+                        Block
+                      </button>
+                      <button
+                        className="btn btn-sm btn-outline-primary"
+                        onClick={(e) => {}}
+                      >
                         Edit
                       </button>
                     </div>

@@ -4,14 +4,14 @@ import SearchSystem from "../../search_system";
 import NavigationBar from "../../navbar";
 
 import {
-  Badge,
+
   Button,
   Card,
   Col,
   Container,
-  Image,
+
   Row,
-  Table,
+
   ListGroup,
 } from "react-bootstrap";
 import UserTabs from "./userTabs";
