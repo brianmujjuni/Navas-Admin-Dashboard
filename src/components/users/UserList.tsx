@@ -1,15 +1,14 @@
-import React, { useState } from "react";
+
 import { Badge, Card, Image, Row, Table } from "react-bootstrap";
 import { blockAccount, getInitials } from "../../services/UserService";
 import UserListSkeleton from "./UserListSkeleton";
-import { RiFileExcel2Line } from "react-icons/ri";
-import { FaFileCsv, FaFileExport, FaFilePdf } from "react-icons/fa6";
-import { Button, ListGroup } from "react-bootstrap";
+
 interface User {
   account_uid: string;
   avatar?: string;
   account_name: string;
   username: string;
+  email: string,
   account_role: string;
   account_type: string;
   access_status: "active" | "Inactive" | "Pending" | "Suspended";
@@ -56,6 +55,7 @@ export default function UserList({
                 <th>Account Creator</th>
                 <th>Date Created</th>
                 <th>Actions</th>
+                
               </tr>
             </thead>
             <tbody>
@@ -80,12 +80,12 @@ export default function UserList({
                       </div>
                     )}
                   </td>
+                  
                   <td>{user.account_name}</td>
                   <td>{user.username}</td>
+                  <td>{user.email}</td>
                   <td>{user.account_role}</td>
                   <td>{user.account_type}</td>
-                  <td>{user.access_status}</td>
-                  <td>{user.account_creator}</td>
                   <td>
                     <Badge
                       bg={
@@ -97,6 +97,8 @@ export default function UserList({
                       {user.access_status}
                     </Badge>
                   </td>
+                  <td>{user.account_creator}</td>
+                 
                   <td>{user.date_created}</td>
                   <td>
                     {/* Placeholder for action buttons */}
