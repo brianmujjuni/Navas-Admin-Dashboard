@@ -12,7 +12,7 @@ interface User {
   username: string;
   account_role: string;
   account_type: string;
-  access_status: "Active" | "Inactive" | "Pending" | "Suspended";
+  access_status: "active" | "Inactive" | "Pending" | "Suspended";
   account_creator: string;
   date_created: string;
 }
@@ -89,7 +89,7 @@ export default function UserList({
                   <td>
                     <Badge
                       bg={
-                        user.access_status === "Active"
+                        user.access_status === "active"
                           ? "success"
                           : "secondary"
                       }
@@ -109,13 +109,22 @@ export default function UserList({
                       >
                         Edit
                       </button>
-
-                      <button
-                        className="btn btn-sm btn-outline-primary"
-                        onClick={() => blockAccount(user.account_uid)}
-                      >
-                        Block
-                      </button>
+                      {user.access_status === "active" ? (
+                        <button
+                          className="btn btn-sm btn-outline-primary"
+                          onClick={() => blockAccount(user.account_uid)}
+                        >
+                          Block
+                        </button>
+                      ) : (
+                        <button
+                          className="btn btn-sm btn-outline-primary"
+                          onClick={() => blockAccount(user.account_uid)}
+                        >
+                          Unlock
+                        </button>
+                      )}
+                      
                       <button
                         className="btn btn-sm btn-outline-primary"
                         onClick={(e) => {}}

@@ -67,6 +67,7 @@ export async function blockAccount(userId: any){
   try {
     const response = await axios.post("https://narvas.3dservices.co.ug//users/action",accountData)
     if(response?.data.ok || response?.data){
+      await getUsers()
       return response
     }else{
       throw Error("Failed to block user");
