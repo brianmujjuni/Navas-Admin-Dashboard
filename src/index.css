@@ -58,3 +58,45 @@ header a {
 header a:hover {
     text-decoration: none; /* Underline on hover */
 }
+/* Add any additional styles here */
+/* Example for a card component */
+.card {
+    background-color: #f5f5f5 !important; /* Card background */
+    border: 1px solid #4b98a0 !important; /* Card border */
+    /* Rounded corners */
+     /* Padding inside the card */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+.card-header {
+    background-color: #4b98a0 !important; /* Header background */
+    color: #f5f5f5 !important; /* Header text color */
+    font-weight: bold; /* Bold text */
+}
+.card-body {
+    padding: 20px; /* Padding inside the card body */
+}
+/* Example for a form input */
+.form-control {
+    border: 1px solid #4b98a0 !important; /* Input border */
+    border-radius: 5px; /* Rounded corners */
+    padding: 10px; /* Padding inside the input */
+}
+.form-control:focus {
+    border-color: #4b98a0 !important; /* Border color on focus */
+    box-shadow: 0 0 5px rgba(75, 152, 160, 0.5); /* Subtle shadow on focus */
+}
+
+/* Example for a dropdown */
+.dropdown-menu {
+    background-color: #f5f5f5 !important; /* Dropdown background */
+    border: 1px solid #4b98a0 !important; /* Dropdown border */
+    border-radius: 5px; /* Rounded corners */
+}
+.dropdown-item {
+    color: #4b98a0 !important; /* Dropdown item text color */
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #4b98a0 !important; /* Dropdown item hover background */
+    color: #f5f5f5 !important; /* Dropdown item hover text color */
+}

@@ -3,6 +3,7 @@ import { blockAccount, getInitials } from "../../services/UserService";
 import UserListSkeleton from "./UserListSkeleton";
 import { useState } from "react";
 import UserDetails from "./UserDetails";
+import { toast } from "react-toastify";
 
 interface User {
   account_uid: string;
@@ -30,16 +31,27 @@ export default function UserList({
   onUserClick,
 }: UserListProps) {
   const [modalShow, setModalShow] = useState(false);
+  const [isBlocking,setIsBlocking] = useState(false);
   if (loading) {
     return <UserListSkeleton />;
   }
   const blockUser = async (userId: any) => {
-    loading = true;
+    setIsBlocking(true);
     try {
       const res = await blockAccount(userId);
       if (res) {
+        console.log(res);
+        toast("Successfully blocked user", {
+          type: "success",
+          position: "top-right",
+          autoClose: 2000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+        });
       }
-      loading = false;
+      setIsBlocking(false);
     } catch (error) {}
   };
   return (
@@ -121,14 +133,14 @@ export default function UserList({
                           className="btn btn-sm btn-outline-primary"
                           onClick={() => blockUser(user.account_uid)}
                         >
-                          Block
+                         {isBlocking ? 'Blocking...': 'Block'} 
                         </button>
                       ) : (
                         <button
                           className="btn btn-sm btn-outline-primary"
                           onClick={() => blockUser(user.account_uid)}
                         >
-                          Unlock
+                         {isBlocking ? 'Unlocking...': 'Unblock'} 
                         </button>
                       )}
 

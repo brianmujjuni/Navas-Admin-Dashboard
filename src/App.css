@@ -427,3 +427,243 @@ tr:hover {
     border-color: #87CEEB !important; /* Spinner color */
 }
 
+
+
+
+
+
+/* Example for a table */
+.table {
+    background-color: #f5f5f5 !important; /* Table background */
+    border: 1px solid #4b98a0 !important; /* Table border */
+    width: 100%; /* Full width */
+    border-radius: 5px; /* Rounded corners */
+}
+.table th {
+    background-color: #4b98a0 !important; /* Header background */
+    color: #f5f5f5 !important; /* Header text color */
+    font-weight: bold; /* Bold text */
+}
+.table td {
+    padding: 10px; /* Padding inside table cells */
+}
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #e0f7fa !important; /* Striped rows */
+}
+/* Example for a modal */
+.modal-content {
+    background-color: #f5f5f5 !important; /* Modal background */
+    border-radius: 5px; /* Rounded corners */
+    padding: 20px; /* Padding inside the modal */
+}
+.modal-header {
+    background-color: #4b98a0 !important; /* Header background */
+    color: #f5f5f5 !important; /* Header text color */
+    font-weight: bold; /* Bold text */
+}
+.modal-footer {
+    background-color: #f5f5f5 !important; /* Footer background */
+    border-top: 1px solid #4b98a0 !important; /* Footer border */
+}
+.modal-footer .btn-primary {
+    background-color: #4b98a0 !important; /* Button background */
+    border-color: #4b98a0 !important; /* Button border */
+}
+.modal-footer .btn-primary:hover,
+.modal-footer .btn-primary:focus,
+.modal-footer .btn-primary:active {
+    background-color: #4b98a0 !important; /* Button hover background */
+    border-color: #4b98a0 !important; /* Button hover border */
+}
+/* Example for a tooltip */
+.tooltip-inner {
+    background-color: #4b98a0 !important; /* Tooltip background */
+    color: #f5f5f5 !important; /* Tooltip text color */
+    border-radius: 5px; /* Rounded corners */
+}
+.tooltip-arrow {
+    border-top-color: #4b98a0 !important; /* Tooltip arrow color */
+}
+/* Example for a dropdown */
+.dropdown-menu {
+    background-color: #f5f5f5 !important; /* Dropdown background */
+    border: 1px solid #4b98a0 !important; /* Dropdown border */
+    border-radius: 5px; /* Rounded corners */
+}
+.dropdown-item {
+    color: #4b98a0 !important; /* Dropdown item text color */
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #4b98a0 !important; /* Dropdown item hover background */
+    color: #f5f5f5 !important; /* Dropdown item hover text color */
+}
+/* Example for a badge */
+.badge {
+    background-color: #4b98a0 !important; /* Badge background */
+    color: #f5f5f5 !important; /* Badge text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 5px 10px; /* Padding inside the badge */
+}
+/* Example for a progress bar */
+.progress {
+    background-color: #f5f5f5 !important; /* Progress bar background */
+    border-radius: 5px; /* Rounded corners */
+}
+.progress-bar {
+    background-color: #4b98a0 !important; /* Progress bar fill color */
+    border-radius: 5px; /* Rounded corners */
+}
+/* Example for a pagination */
+.pagination {
+    background-color: #f5f5f5 !important; /* Pagination background */
+    border-radius: 5px; /* Rounded corners */
+}
+.pagination .page-item {
+    margin: 0 5px; /* Margin between pagination items */
+}
+.pagination .page-link {
+    background-color: #4b98a0 !important; /* Pagination item background */
+    color: #f5f5f5 !important; /* Pagination item text color */
+    border-radius: 5px; /* Rounded corners */
+}
+.pagination .page-link:hover,
+.pagination .page-link:focus {
+    background-color: #4b98a0 !important; /* Pagination item hover background */
+    color: #f5f5f5 !important; /* Pagination item hover text color */
+}
+/* Example for a card footer */
+.card-footer {
+    background-color: #f5f5f5 !important; /* Card footer background */
+    border-top: 1px solid #4b98a0 !important; /* Card footer border */
+    padding: 10px; /* Padding inside the card footer */
+}
+/* Example for a list group */
+.list-group {
+    background-color: #f5f5f5 !important; /* List group background */
+    border-radius: 5px; /* Rounded corners */
+}
+.list-group-item {
+    background-color: #f5f5f5 !important; /* List group item background */
+    color: #4b98a0 !important; /* List group item text color */
+    border: 1px solid #4b98a0 !important; /* List group item border */
+    border-radius: 5px; /* Rounded corners */
+}
+.list-group-item:hover,
+.list-group-item:focus {
+    background-color: #4b98a0 !important; /* List group item hover background */
+    color: #f5f5f5 !important; /* List group item hover text color */
+}
+/* Example for a toast */
+.toast {
+    background-color: #f5f5f5 !important; /* Toast background */
+    border-radius: 5px; /* Rounded corners */
+    padding: 20px; /* Padding inside the toast */
+}
+.toast-header {
+    background-color: #4b98a0 !important; /* Header background */
+    color: #f5f5f5 !important; /* Header text color */
+    font-weight: bold; /* Bold text */
+}
+.toast-body {
+    padding: 10px; /* Padding inside the toast body */
+}
+/* Example for a spinner */
+.spinner-border {
+    border-color: #4b98a0 !important; /* Spinner border color */
+}
+.spinner-border-sm {
+    width: 1rem; /* Small spinner size */
+    height: 1rem; /* Small spinner size */
+}
+.spinner-border-lg {
+    width: 3rem; /* Large spinner size */
+    height: 3rem; /* Large spinner size */
+}
+/* Example for a badge */       
+.badge {
+    background-color: #4b98a0 !important; /* Badge background */
+    color: #f5f5f5 !important; /* Badge text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 5px 10px; /* Padding inside the badge */
+}
+/* Example for a tooltip */
+.tooltip-inner {
+    background-color: #4b98a0 !important; /* Tooltip background */
+    color: #f5f5f5 !important; /* Tooltip text color */
+    border-radius: 5px; /* Rounded corners */
+}
+.tooltip-arrow {
+    border-top-color: #4b98a0 !important; /* Tooltip arrow color */
+}
+/* Example for a dropdown */
+.dropdown-menu {
+    background-color: #f5f5f5 !important; /* Dropdown background */
+    border: 1px solid #4b98a0 !important; /* Dropdown border */
+    border-radius: 5px; /* Rounded corners */
+}
+.dropdown-item {
+    color: #4b98a0 !important; /* Dropdown item text color */
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #4b98a0 !important; /* Dropdown item hover background */
+    color: #f5f5f5 !important; /* Dropdown item hover text color */
+}
+/* Example for a badge */
+.badge {
+    background-color: #4b98a0 !important; /* Badge background */
+    color: #f5f5f5 !important; /* Badge text color */
+    border-radius: 5px; /* Rounded corners */
+    padding: 5px 10px; /* Padding inside the badge */
+}
+/* Example for a progress bar */
+.progress {
+    background-color: #f5f5f5 !important; /* Progress bar background */
+    border-radius: 5px; /* Rounded corners */
+}
+.progress-bar {
+    background-color: #4b98a0 !important; /* Progress bar fill color */
+    border-radius: 5px; /* Rounded corners */
+}
+/* Example for a pagination */
+.pagination {
+    background-color: #f5f5f5 !important; /* Pagination background */
+    border-radius: 5px; /* Rounded corners */
+}
+.pagination .page-item {
+    margin: 0 5px; /* Margin between pagination items */
+}
+.pagination .page-link {
+    background-color: #4b98a0 !important; /* Pagination item background */
+    color: #f5f5f5 !important; /* Pagination item text color */
+    border-radius: 5px; /* Rounded corners */
+}
+.pagination .page-link:hover,
+.pagination .page-link:focus {
+    background-color: #4b98a0 !important; /* Pagination item hover background */
+    color: #f5f5f5 !important; /* Pagination item hover text color */
+}
+/* Example for a card footer */
+.card-footer {
+    background-color: #f5f5f5 !important; /* Card footer background */
+    border-top: 1px solid #4b98a0 !important; /* Card footer border */
+    padding: 10px; /* Padding inside the card footer */
+}
+/* Example for a list group */
+.list-group {
+    background-color: #f5f5f5 !important; /* List group background */
+    border-radius: 5px; /* Rounded corners */
+}
+.list-group-item {
+    background-color: #f5f5f5 !important; /* List group item background */
+    color: #4b98a0 !important; /* List group item text color */
+    border: 1px solid #4b98a0 !important; /* List group item border */
+    border-radius: 5px; /* Rounded corners */
+}
+.list-group-item:hover,
+.list-group-item:focus {
+    background-color: #4b98a0 !important; /* List group item hover background */
+    color: #f5f5f5 !important; /* List group item hover text color */
+}
+
