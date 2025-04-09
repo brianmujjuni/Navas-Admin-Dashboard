@@ -31,10 +31,18 @@ export default function UserList({
   onUserClick,
 }: UserListProps) {
   const [modalShow, setModalShow] = useState(false);
-  const [isBlocking,setIsBlocking] = useState(false);
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null); // Track which user is being edited
+  const [isBlocking, setIsBlocking] = useState(false);
+
   if (loading) {
     return <UserListSkeleton />;
   }
+
+  const handleEditClick = (userId: string) => {
+    setCurrentUserId(userId);
+    setModalShow(true);
+  };
+
   const blockUser = async (userId: any) => {
     setIsBlocking(true);
     try {
@@ -54,6 +62,7 @@ export default function UserList({
       setIsBlocking(false);
     } catch (error) {}
   };
+
   return (
     <Card className="shadow-lg rounded-md ">
       <Card.Body>
@@ -116,40 +125,38 @@ export default function UserList({
 
                   <td>{user.date_created}</td>
                   <td>
-                    {/* Placeholder for action buttons */}
                     <div className="d-flex gap-2">
                       <button
                         className="btn btn-sm btn-outline-primary"
-                        onClick={(e) => setModalShow(true)}
+                        onClick={() => handleEditClick(user.account_uid)}
                       >
                         Edit
                       </button>
-                      <UserDetails
-                        show={modalShow}
-                        onHide={() => setModalShow(false)}
-                      />
+                      {currentUserId && (
+                        <UserDetails
+                          show={modalShow}
+                          userId={currentUserId}
+                          onHide={() => {
+                            setModalShow(false);
+                            setCurrentUserId(null);
+                          }}
+                        />
+                      )}
                       {user.access_status === "active" ? (
                         <button
                           className="btn btn-sm btn-outline-primary"
                           onClick={() => blockUser(user.account_uid)}
                         >
-                         {isBlocking ? 'Blocking...': 'Block'} 
+                          {isBlocking ? "Blocking..." : "Block"}
                         </button>
                       ) : (
                         <button
                           className="btn btn-sm btn-outline-primary"
                           onClick={() => blockUser(user.account_uid)}
                         >
-                         {isBlocking ? 'Unlocking...': 'Unblock'} 
+                          {isBlocking ? "Unlocking..." : "Unblock"}
                         </button>
                       )}
-
-                      <button
-                        className="btn btn-sm btn-outline-primary"
-                        onClick={(e) => {}}
-                      >
-                        Edit
-                      </button>
                     </div>
                   </td>
                 </tr>

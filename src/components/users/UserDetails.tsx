@@ -4,11 +4,13 @@ import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Button from "react-bootstrap/Button";
+
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import Swal from "sweetalert2";
+import { updateUserPassword } from "../../services/UserService";
 
 const formSchema = z
   .object({
@@ -48,8 +50,38 @@ export default function UserDetails(props: any) {
           text: "User has been created.",
           icon: "success",
         });
+        await handlePasswordUpdate(data);
       }
+      if (result.isDismissed) {
+        Swal.fire({
+          title: "Cancelled",
+          text: "User creation has been cancelled.",
+          icon: "error",
+        });
+      }
+      
     });
+  };
+  const handlePasswordUpdate = async (data: FormData) => {
+    try {
+      const response = await updateUserPassword(
+        props.account_uid,
+        data.confirmPassword
+      );
+      if (response) {
+        Swal.fire({
+          title: "Success",
+          text: "Password updated successfully",
+          icon: "success",
+        });
+      }
+    } catch (error) {
+      Swal.fire({
+        title: "Error",
+        text: `${(error as Error).message}`,
+        icon: "error",
+      });
+    }
   };
   return (
     <Modal
@@ -60,7 +92,7 @@ export default function UserDetails(props: any) {
     >
       <Modal.Header closeButton>
         <Modal.Title id="contained-modal-title-vcenter">
-          Modal heading
+          User Details
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -81,6 +113,7 @@ export default function UserDetails(props: any) {
                 <Form.Control
                   placeholder="Email Address"
                   type="email"
+                  value={props.userId}
                   disabled
                 />
               </FloatingLabel>
@@ -218,19 +251,14 @@ export default function UserDetails(props: any) {
             </Col>
           </Row>
 
-          <Row>
-            <Col className="d-flex justify-content-end">
-              <Button type="submit" className="m-2 p-2" disabled>
-                Submit
-              </Button>
-              <Button className="m-2 p-2">Close</Button>
-            </Col>
-          </Row>
+          <Modal.Footer>
+            <Button type="submit" disabled={!isValid}>
+              Save
+            </Button>
+            <Button onClick={props.onHide}>Close</Button>
+          </Modal.Footer>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
-        <Button onClick={props.onHide}>Close</Button>
-      </Modal.Footer>
     </Modal>
   );
 }

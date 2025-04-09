@@ -26,20 +26,21 @@ export async function createUser(
     },
   };
   try {
-  // const response = await customAxios.post("users/create", userData);
+    // const response = await customAxios.post("users/create", userData);
 
-    const response = await axios.post("https://narvas.3dservices.co.ug/users/create",userData)
+    const response = await axios.post(
+      "https://narvas.3dservices.co.ug/users/create",
+      userData
+    );
     if (response) {
-      console.log('......',response)
+      console.log("......", response);
       return response;
     } else {
       throw Error("Failed to create user");
     }
   } catch (error) {
     throw Error(`err: ${(error as any).message}`);
-
   }
-
 }
 
 export async function getUsers() {
@@ -57,19 +58,22 @@ export async function getUsers() {
   }
 }
 
-export async function blockAccount(userId: any){
+export async function blockAccount(userId: any) {
   const accountData = {
-    "data":{
-      "action": "locked",
-      "account_uid": userId
-    }
-  }
+    data: {
+      action: "locked",
+      account_uid: userId,
+    },
+  };
   try {
-    const response = await axios.post("https://narvas.3dservices.co.ug//users/action",accountData)
-    if(response?.data.ok || response?.data){
-      await getUsers()
-      return response
-    }else{
+    const response = await axios.post(
+      "https://narvas.3dservices.co.ug//users/action",
+      accountData
+    );
+    if (response?.data.ok || response?.data) {
+      await getUsers();
+      return response;
+    } else {
       throw Error("Failed to block user");
     }
   } catch (error) {
@@ -87,6 +91,29 @@ export const getInitials = (name: string) => {
 
   return initials.toUpperCase();
 };
+
+export async function updateUserPassword(account_uid: string, newPassword: string) {
+  // /users/NTI5NjAwODAxMTI2MjIyODA=/change-password
+  const data = {
+    data: {
+      new_password: newPassword,
+    },
+  };
+  try {
+    const response = await axios.put(
+      "https://narvas.3dservices.co.ug//users/" + account_uid + "/change-password",
+      data
+    );
+    if (response?.data.ok || response?.data) {
+      await getUsers();
+      return response;
+    } else {
+      throw Error("Failed to update user password");
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
 
 export const getCookie = (name: string) => {
   const cookies = document.cookie.split("; ");
