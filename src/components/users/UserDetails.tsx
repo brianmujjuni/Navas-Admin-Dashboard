@@ -8,8 +8,49 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
+import Swal from "sweetalert2";
+
+const formSchema = z
+  .object({
+    password: z.string().min(8, "Password must be at least 8 characters long"),
+    confirmPassword: z
+      .string()
+      .min(8, "Confirm Password must be at least 8 characters long"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+  });
+type FormData = z.infer<typeof formSchema>;
+
 export default function UserDetails(props: any) {
   const [enablePassword, setEnablePassword] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isValid },
+  } = useForm<FormData>({
+    resolver: zodResolver(formSchema),
+    mode: "onChange",
+  });
+  const promptPasswordUpdate = async (data: FormData) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#fcba03",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        Swal.fire({
+          title: "Added",
+          text: "User has been created.",
+          icon: "success",
+        });
+      }
+    });
+  };
   return (
     <Modal
       {...props}
@@ -27,6 +68,7 @@ export default function UserDetails(props: any) {
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
+            handleSubmit((data) => promptPasswordUpdate(data))(e);
           }}
         >
           <Row className="mb-3">
@@ -66,16 +108,15 @@ export default function UserDetails(props: any) {
           </Row>
           <Row className="mb-1">
             <Col md={12}>
-            <Form.Check // prettier-ignore
-              type="switch"
-              id="custom-switch"
-              label="Change Password"
-              onClick={() => {
-                setEnablePassword(!enablePassword);
-              }
-              }
-              checked={enablePassword}
-            />
+              <Form.Check // prettier-ignore
+                type="switch"
+                id="custom-switch"
+                label="Change Password"
+                onClick={() => {
+                  setEnablePassword(!enablePassword);
+                }}
+                checked={enablePassword}
+              />
             </Col>
           </Row>
           <Row className="mb-3">
@@ -87,7 +128,15 @@ export default function UserDetails(props: any) {
                     label="Password"
                     className="mb-1"
                   >
-                    <Form.Control type="password" placeholder="Password" />
+                    <Form.Control
+                      type="password"
+                      placeholder="Password"
+                      isInvalid={!!errors.password}
+                      {...register("password")}
+                    />
+                    <Form.Control.Feedback type="invalid">
+                      {errors.password?.message}
+                    </Form.Control.Feedback>
                   </FloatingLabel>
                 </Col>
                 <Col>
@@ -99,7 +148,12 @@ export default function UserDetails(props: any) {
                     <Form.Control
                       type="password"
                       placeholder="Confirm Password"
+                      isInvalid={!!errors.confirmPassword}
+                      {...register("confirmPassword")}
                     />
+                    <Form.Control.Feedback type="invalid">
+                      {errors.confirmPassword?.message}
+                    </Form.Control.Feedback>
                   </FloatingLabel>
                 </Col>
               </>
@@ -145,7 +199,7 @@ export default function UserDetails(props: any) {
 
             <Col>
               <FloatingLabel controlId="author" label="Author" className="mb-1">
-                <Form.Control placeholder="Author" type="text" />
+                <Form.Control placeholder="Author" type="text" disabled />
               </FloatingLabel>
             </Col>
             <Col>
