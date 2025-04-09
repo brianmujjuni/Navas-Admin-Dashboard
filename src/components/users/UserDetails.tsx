@@ -8,9 +8,15 @@ import Button from "react-bootstrap/Button";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
-import { updateUserPassword } from "../../services/UserService";
+import {
+  fetchSingleUser,
+  updateUserPassword,
+} from "../../services/UserService";
+import { toast } from "react-toastify";
+import UserDetailsSkeleton from "./UserDetailsSkeleton";
+import { Spinner } from "react-bootstrap";
 
 const formSchema = z
   .object({
@@ -26,6 +32,8 @@ type FormData = z.infer<typeof formSchema>;
 
 export default function UserDetails(props: any) {
   const [enablePassword, setEnablePassword] = useState(false);
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
   const {
     register,
     handleSubmit,
@@ -59,7 +67,6 @@ export default function UserDetails(props: any) {
           icon: "error",
         });
       }
-      
     });
   };
   const handlePasswordUpdate = async (data: FormData) => {
@@ -83,7 +90,29 @@ export default function UserDetails(props: any) {
       });
     }
   };
+  useEffect(() => {
+    const response = async () => {
+      try {
+        setLoading(true); //
+        const data = await fetchSingleUser(props?.userId);
+        if (data) {
+          setUser(data);
+        }
+      } catch (error) {
+        toast(`${(error as Error).message}`, {
+          type: "error",
+          position: "top-right",
+          autoClose: 2000,
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+    response();
+  }, [props.account_uid]);
+  
   return (
+    
     <Modal
       {...props}
       size="lg"
@@ -113,7 +142,7 @@ export default function UserDetails(props: any) {
                 <Form.Control
                   placeholder="Email Address"
                   type="email"
-                  value={props.userId}
+                  value={user?.email}
                   disabled
                 />
               </FloatingLabel>
@@ -126,7 +155,12 @@ export default function UserDetails(props: any) {
                 label="Account Name"
                 className="mb-1"
               >
-                <Form.Control type="text" placeholder="Account Name" disabled />
+                <Form.Control
+                  type="text"
+                  placeholder="Account Name"
+                  value={user?.account_name}
+                  disabled
+                />
               </FloatingLabel>
             </Col>
             <Col>
@@ -135,7 +169,12 @@ export default function UserDetails(props: any) {
                 label="User Name"
                 className="mb-1"
               >
-                <Form.Control type="text" placeholder="User Name" disabled />
+                <Form.Control
+                  type="text"
+                  placeholder="User Name"
+                  value={user?.username}
+                  disabled
+                />
               </FloatingLabel>
             </Col>
           </Row>
@@ -201,7 +240,12 @@ export default function UserDetails(props: any) {
                 label="Account Type"
                 className="mb-1"
               >
-                <Form.Control placeholder="Accont Type" type="text" disabled />
+                <Form.Control
+                  placeholder="Accont Type"
+                  type="text"
+                  value={user?.account_type}
+                  disabled
+                />
               </FloatingLabel>
             </Col>
 
@@ -214,6 +258,7 @@ export default function UserDetails(props: any) {
                 <Form.Control
                   placeholder="Assigned Role"
                   type="text"
+                  value={user?.account_role}
                   disabled
                 />
               </FloatingLabel>
@@ -226,13 +271,23 @@ export default function UserDetails(props: any) {
                 label="Root Account"
                 className="mb-1"
               >
-                <Form.Control placeholder="Root Account" type="text" disabled />
+                <Form.Control
+                  placeholder="Root Account"
+                  type="text"
+                  value={user?.primary_account}
+                  disabled
+                />
               </FloatingLabel>
             </Col>
 
             <Col>
               <FloatingLabel controlId="author" label="Author" className="mb-1">
-                <Form.Control placeholder="Author" type="text" disabled />
+                <Form.Control
+                  placeholder="Author"
+                  type="text"
+                  value={user?.account_creator}
+                  disabled
+                />
               </FloatingLabel>
             </Col>
             <Col>
@@ -244,7 +299,7 @@ export default function UserDetails(props: any) {
                 <Form.Control
                   placeholder="Author"
                   type="text"
-                  value=""
+                  value={user?.billing_type}
                   disabled
                 />
               </FloatingLabel>
@@ -252,9 +307,23 @@ export default function UserDetails(props: any) {
           </Row>
 
           <Modal.Footer>
-            <Button type="submit" disabled={!isValid}>
-              Save
+            {loading ? (
+              <Button variant="primary" disabled>
+              <Spinner
+                as="span"
+                animation="grow"
+                size="sm"
+                role="status"
+                aria-hidden="true"
+              />
+              Loading...
             </Button>
+            ) : (
+              <Button type="submit" disabled={!isValid}>
+                Save
+              </Button>
+            )}
+            
             <Button onClick={props.onHide}>Close</Button>
           </Modal.Footer>
         </Form>

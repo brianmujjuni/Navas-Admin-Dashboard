@@ -115,6 +115,21 @@ export async function updateUserPassword(account_uid: string, newPassword: strin
   }
 }
 
+export async function fetchSingleUser(userId: string) {
+  try {
+    const response = await axios.get(
+     
+      `https://narvas.3dservices.co.ug/users/${userId}/details`
+    );
+    if (response) {
+      return response.data.data;
+    } else {
+      throw Error("Failed to get user");
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
 export const getCookie = (name: string) => {
   const cookies = document.cookie.split("; ");
   const cookie = cookies.find((row) => row.startsWith(`${name}=`));
