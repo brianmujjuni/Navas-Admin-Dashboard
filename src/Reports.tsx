@@ -34,7 +34,7 @@ const Reports = () => {
         toast(`Error fetching clients: ${error}`, {
           type: "error",
           position: "top-right",
-          autoClose: 2000,
+          autoClose: 5000,
         });
       }
     };

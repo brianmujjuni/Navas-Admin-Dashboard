@@ -3,7 +3,7 @@ import customAxios from "../custom-axios";
 
 export async function getClients() {
   try {
-      const response = await customAxios.get("clients/all");
+      const response = await customAxios.get("clients/allsss");
       if (response.data) {
       return response.data;
       } else {
