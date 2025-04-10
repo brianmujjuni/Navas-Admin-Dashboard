@@ -13,10 +13,11 @@ interface User {
   email: string;
   account_role: string;
   account_type: string;
-  access_status: "active" | "Inactive" | "Pending" | "Suspended";
+  access_status: "active" | "Inactive" | "Pending" | "Suspended"| "locked";
   account_creator: string;
   date_created: string;
 }
+const actions = ['active','locked']
 
 interface UserListProps {
   users: User[];
@@ -43,10 +44,10 @@ export default function UserList({
     setModalShow(true);
   };
 
-  const blockUser = async (userId: any) => {
+  const blockUser = async (userId: any,action: string) => {
     setIsBlocking(true);
     try {
-      const res = await blockAccount(userId);
+      const res = await blockAccount(userId,action);
       if (res) {
         console.log(res);
         toast("Successfully blocked user", {
@@ -145,14 +146,14 @@ export default function UserList({
                       {user.access_status === "active" ? (
                         <button
                           className="btn btn-sm btn-outline-primary"
-                          onClick={() => blockUser(user.account_uid)}
+                          onClick={() => blockUser(user.account_uid,actions[1])}
                         >
                           {isBlocking ? "Blocking..." : "Block"}
                         </button>
                       ) : (
                         <button
                           className="btn btn-sm btn-outline-primary"
-                          onClick={() => blockUser(user.account_uid)}
+                          onClick={() => blockUser(user.account_uid,actions[0])}
                         >
                           {isBlocking ? "Unlocking..." : "Unblock"}
                         </button>

@@ -1,5 +1,5 @@
 
-import { blockAccount, createUser } from "../../services/UserService";
+import { blockAccount, createUser, getCookie } from "../../services/UserService";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
@@ -132,6 +132,7 @@ export default function AccessForm() {
         data.author = "",
         data.billingType = ""
   }
+
  
   return (
     <Form noValidate onSubmit={(e) => { e.preventDefault(); handleSubmit((data) => promptUserCreation(data))(e); }}>
@@ -252,6 +253,8 @@ export default function AccessForm() {
             <Form.Control
               placeholder="Root Account"
               type="text"
+              value={getCookie("_stl_ggl_ctp")}
+              disabled
               isInvalid={!!errors.rootAccount}
               {...register("rootAccount")}
             />
@@ -262,10 +265,14 @@ export default function AccessForm() {
         </Col>
 
         <Col>
+
           <FloatingLabel controlId="author" label="Author" className="mb-1">
             <Form.Control
               placeholder="Author"
               type="text"
+              hidden
+              value={getCookie("_stl_ggl_ctc")}
+              disabled
               isInvalid={!!errors.author}
               {...register("author")}
             />

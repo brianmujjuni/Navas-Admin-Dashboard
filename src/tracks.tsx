@@ -100,7 +100,7 @@ const Tracks = () => {
                 </Col>
               </Row>
             </Col>
-            <Col md={8} className="">
+            <Col md={8} className="min-vh-100">
               <Card className="">
                 <Card.Body>
                   <TheMap />

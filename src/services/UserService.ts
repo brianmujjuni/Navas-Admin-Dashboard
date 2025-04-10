@@ -1,5 +1,6 @@
 import axios from "axios";
 import customAxios from "../custom-axios";
+import { act } from "react";
 
 export async function createUser(
   account_name: string,
@@ -58,10 +59,10 @@ export async function getUsers() {
   }
 }
 
-export async function blockAccount(userId: any) {
+export async function blockAccount(userId: any,action: string) {
   const accountData = {
     data: {
-      action: "locked",
+      action: action,
       account_uid: userId,
     },
   };
