@@ -72,7 +72,7 @@ export default function UserDetails(props: any) {
   const handlePasswordUpdate = async (data: FormData) => {
     try {
       const response = await updateUserPassword(
-        props.account_uid,
+        props?.userId,
         data.confirmPassword
       );
       if (response) {
@@ -82,6 +82,7 @@ export default function UserDetails(props: any) {
           icon: "success",
         });
       }
+      props.onHide();
     } catch (error) {
       Swal.fire({
         title: "Error",
@@ -184,6 +185,7 @@ export default function UserDetails(props: any) {
                 type="switch"
                 id="custom-switch"
                 label="Change Password"
+                
                 onClick={() => {
                   setEnablePassword(!enablePassword);
                 }}
