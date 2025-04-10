@@ -3,14 +3,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Form, Dropdown, Badge, Button } from 'react-bootstrap';
 
-interface Option {
-  label: string;
-  value: string | number;
+interface SearchableMultiSelectProps {
+  options: { label: string; value: string }[];
+  selectedValues: string[];
+  onChange: (selected: string[]) => void;
+  placeholder?: string;
+  searchPlaceholder?: string;
 }
 
-const SearchableMultiSelect = ({
-  options = [] as Option[],
-  selectedValues = [] as Option['value'][],
+const SearchableMultiSelect: React.FC<SearchableMultiSelectProps> = ({
+  options = [],
+  selectedValues = [],
   onChange,
   placeholder = "Select options...",
   searchPlaceholder = "Search..."
@@ -96,9 +99,16 @@ const SearchableMultiSelect = ({
 };
 
 // Custom toggle component to show selected items as badges
-const CustomToggle = React.forwardRef<HTMLDivElement, any>(({ children, onClick, selectedValues, placeholder, getLabelByValue, removeSelected }, ref) => (
+const CustomToggle = React.forwardRef<HTMLDivElement, {
+  children?: React.ReactNode;
+  onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
+  selectedValues: string[];
+  placeholder: string;
+  getLabelByValue: (value: string) => string;
+  removeSelected: (value: string) => void;
+}>(({ children, onClick, selectedValues, placeholder, getLabelByValue, removeSelected }, ref) => (
   <div
-    ref={ref}
+    ref={ref as React.ForwardedRef<HTMLDivElement>}
     onClick={(e) => {
       e.preventDefault();
       onClick(e);
@@ -107,7 +117,7 @@ const CustomToggle = React.forwardRef<HTMLDivElement, any>(({ children, onClick,
     style={{ minHeight: '38px', cursor: 'pointer' }}
   >
     {selectedValues.length > 0 ? (
-      selectedValues.map((value: Option['value']) => (
+      selectedValues.map(value => (
         <Badge key={value} pill bg="primary" className="me-1 mb-1 d-flex align-items-center">
           {getLabelByValue(value)}
           <Button

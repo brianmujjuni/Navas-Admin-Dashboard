@@ -1,6 +1,5 @@
 import axios from "axios";
-import customAxios from "../custom-axios";
-import { act } from "react";
+
 
 export async function createUser(
   account_name: string,
