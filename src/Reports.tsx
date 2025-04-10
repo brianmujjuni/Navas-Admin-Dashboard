@@ -5,22 +5,42 @@ import Header from "./header";
 import PreviousReportsLog from "./Previous_Reports_Log";
 import Footer from "./footer";
 import SearchableMultiSelect from "./components/global/SearchableFilter";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getClients } from "./services/ReportsService";
+import { toast } from "react-toastify";
 const DefaultUnitChoice = "";
 const PdfFormart = "pdf";
 const ExcellFormart = "excel";
 
 const Reports = () => {
-  const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
-  const options = [
-    { value: "apple", label: "Apple" },
-    { value: "banana", label: "Banana" },
-    { value: "orange", label: "Orange" },
-    { value: "grape", label: "Grape" },
-    { value: "melon", label: "Melon" },
-    { value: "pear", label: "Pear" },
-    { value: "peach", label: "Peach" },
-  ];
+  const [selectedClients, setselectedClients] = useState<string[]>([]);
+  const [client, setClient] = useState([]);
+
+  useEffect(() => {
+    const fetchClients = async () => {
+      try {
+        const response = await getClients();
+        if (response) {
+          // console.log(response);
+          // Assuming response.data is an array of client objects
+          const data = response.map((client: any) => ({
+            value: client.client_uid,
+            label: client.client_name,
+          }));
+          // Set the options for the SearchableMultiSelect component
+          setClient(data);
+        }
+      } catch (error) {
+        toast(`Error fetching clients: ${error}`, {
+          type: "error",
+          position: "top-right",
+          autoClose: 2000,
+        });
+      }
+    };
+    fetchClients();
+  }, []);
+
   return (
     <>
       <div className="wrapper">
@@ -36,20 +56,14 @@ const Reports = () => {
                 <Card>
                   <Card.Body>
                     <Row className="mb-3">
-                      <Col md={5}>
-                        <h5>
-                          <b>Report Type</b>
-                        </h5>
-                      </Col>
-                      <Col md={7}>
+                      <Col md={12}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Select Fruits</Form.Label>
                           <SearchableMultiSelect
-                            options={options}
-                            selectedValues={selectedOptions}
-                            onChange={setSelectedOptions}
-                            placeholder="Select fruits..."
-                            searchPlaceholder="Search fruits..."
+                            options={client}
+                            selectedValues={selectedClients}
+                            onChange={setselectedClients}
+                            placeholder="Select Clients..."
+                            searchPlaceholder="Select Clients..."
                           />
                         </Form.Group>
 
