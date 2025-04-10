@@ -253,7 +253,7 @@ export default function AccessForm() {
             <Form.Control
               placeholder="Root Account"
               type="text"
-              value={getCookie("_stl_ggl_ctp")}
+              value={getCookie("_stl_ggl_ctp") || ""}
               disabled
               isInvalid={!!errors.rootAccount}
               {...register("rootAccount")}
@@ -271,7 +271,7 @@ export default function AccessForm() {
               placeholder="Author"
               type="text"
               hidden
-              value={getCookie("_stl_ggl_ctc")}
+              value={getCookie("_stl_ggl_ctc") || ""}
               disabled
               isInvalid={!!errors.author}
               {...register("author")}
