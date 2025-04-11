@@ -3,31 +3,32 @@ import customAxios from "../custom-axios";
 
 export async function getClients() {
   try {
-      const response = await customAxios.get("clients/allsss");
-      if (response.data) {
+    const response = await customAxios.get("clients/all");
+    if (response.data) {
       return response.data;
-      } else {
-      throw Error("Failed to get clients");
-      }
-  } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
-  }
- 
-}
-
-export async function getDevicesByClient(clientId: string) {
-  try {
-    const response = await customAxios.get(
-      `devices/configured/${clientId}/client`
-    );
-    if (response) {
-      return response;
     } else {
-      throw Error("Failed to get devices");
+      throw Error("Failed to get clients");
     }
   } catch (error) {
     throw Error(`err: ${(error as any).message}`);
   }
+}
+
+export async function getDevicesByClient(clientId: any) {
+//   if (clientId.length !== 0) {
+    try {
+      const response = await customAxios.get(
+        `devices/configured/${clientId}/client`
+      );
+      if (response) {
+        return response;
+      } else {
+        throw Error("Failed to get devices");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+//   }
 }
 
 export async function getReports(
