@@ -19,6 +19,8 @@ const Reports = () => {
   const [selectedReports, setselectedReports] = useState<string[]>([]);
   const [units, setUnits] = useState([]);
   const [selectedUnits, setselectedUnits] = useState<string[]>([]);
+  const [startDate, setStartDate] = useState<string | null>(null);
+  const [endDate, setEndDate] = useState<string | null>(null);
   const [client, setClient] = useState([]);
   const options = [
     { value: "pdf", label: "PDF" },
@@ -101,7 +103,6 @@ const Reports = () => {
           setUnits(data);
         }
       } catch (error) {
-        
         toast.error(`Error fetching devices: ${error}`, {
           position: "top-right",
           autoClose: 5000,
@@ -174,11 +175,6 @@ const Reports = () => {
                             searchPlaceholder="Select Units..."
                           />
                         </Form.Group>
-
-                        {/* <div className="mt-3">
-                          <strong>Selected values:</strong>
-                          <pre>{JSON.stringify(selectedOptions, null, 2)}</pre>
-                        </div> */}
                       </Col>
                     </Row>
 
@@ -206,11 +202,27 @@ const Reports = () => {
                         </h5>
                       </Col>
                       <Col md={7}>
-                        <Form.Control
-                          type="date"
-                          placeholder="YYYY-MM-DD"
-                          required
-                        />
+                        <Form.Group controlId="formStartDate">
+                          <Form.Control
+                            type="date"
+                            placeholder="YYYY-MM-DD"
+                            required
+                            value={startDate || ""}
+                            // min={new Date().toISOString().split("T")[0]} // Optional: set min date to today
+                            onChange={(e) => {
+                              const selectedDate = e.target.value;
+                              if (selectedDate) {
+                                setStartDate(selectedDate);
+                              } else {
+                                // Handle empty date if needed
+                                setStartDate(null);
+                              }
+                            }}
+                          />
+                          <Form.Text className="text-muted">
+                            Please select a valid date
+                          </Form.Text>
+                        </Form.Group>
                       </Col>
                     </Row>
                     <br />
@@ -221,11 +233,28 @@ const Reports = () => {
                         </h5>
                       </Col>
                       <Col md={7}>
-                        <Form.Control
-                          type="date"
-                          placeholder="YYYY-MM-DD"
-                          required
-                        />
+                        <Form.Group controlId="formEndtDate">
+                          <Form.Control
+                            type="date"
+                            placeholder="YYYY-MM-DD"
+                            required
+                            value={startDate || ""}
+                            min={new Date().toISOString().split("T")[0]} // Optional: set min date to today
+                            onChange={(e) => {
+                              const selectedDate = e.target.value;
+                              if (selectedDate) {
+                              console.log(selectedDate)
+                                setEndDate(selectedDate);
+                              } else {
+                                // Handle empty date if needed
+                                setStartDate(null);
+                              }
+                            }}
+                          />
+                          <Form.Text className="text-muted">
+                            Please select a valid date
+                          </Form.Text>
+                        </Form.Group>
                       </Col>
                     </Row>
                     <br />
