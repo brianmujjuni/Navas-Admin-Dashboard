@@ -8,6 +8,7 @@ import SearchableMultiSelect from "./components/global/SearchableFilter";
 import { useEffect, useState } from "react";
 import { getClients, getDevicesByClient } from "./services/ReportsService";
 import { toast } from "react-toastify";
+import { late } from "zod";
 
 const DefaultUnitChoice = "";
 const PdfFormart = "pdf";
@@ -81,27 +82,34 @@ const Reports = () => {
 
   useEffect(() => {
     const fetchDevices = async () => {
+      // Early return if selectedClients is empty
+      if (selectedClients.length === 0) {
+        setUnits([]); // Clear devices when no client is selected
+        return;
+      }
+
       try {
-        const response = await getDevicesByClient(
-          "4059196375948222288046452781a5fd1a"
-        );
-        if (response) {
+        // Use the first selected client (assuming selectedClients[0] is the accountId)
+        const accountId = selectedClients[0];
+        const response = await getDevicesByClient(accountId);
+
+        if (response?.data) {
           const data = response.data.map((device: any) => ({
             value: device.device_name,
             label: device.device_name,
           }));
-          console.log("Devices", data);
           setUnits(data);
-          // console.log(response.data);
         }
       } catch (error) {
-        toast(`Error fetching devices: ${error}`, {
-          type: "error",
+        
+        toast.error(`Error fetching devices: ${error}`, {
           position: "top-right",
           autoClose: 5000,
         });
+        setUnits([]); // Clear devices on error
       }
     };
+
     fetchDevices();
   }, [selectedClients]);
 
