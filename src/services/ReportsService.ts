@@ -47,7 +47,7 @@ export async function getTripsReports(
       origin_user: clientId,
     },
   };
-    //trips report
+  //trips report
   if (exportType === "ExcellFormart") {
     try {
       const response = await customAxios.post(
@@ -87,7 +87,7 @@ export async function getTripsReports(
       if (response) {
         return response.data;
       } else {
-        throw Error("Failed to get trips reports");
+        throw Error("Failed to get geozone reports");
       }
     } catch (error) {
       throw Error(`err: ${(error as any).message}`);
@@ -101,7 +101,127 @@ export async function getTripsReports(
       if (response) {
         return response.data;
       } else {
-        throw Error("Failed to get trips reports");
+        throw Error("Failed to get geozone reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  }
+  //overspeeding report
+  if (exportType === "ExcellFormart") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/overspeeding/excel",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get overspeeding reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  } else if (exportType === "PDFFormat") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/overspeeding/excel/pdf",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get overspeeding reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  }
+  //state report
+  if (exportType === "ExcellFormart") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/state/excel",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get state reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  } else if (exportType === "PDFFormat") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/state/pdf",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get state reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  }
+  //get fuel reports
+  if (exportType === "ExcellFormart") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/fuel/excel",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get state reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  } else if (exportType === "PDFFormat") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/fuel/pdf",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get state reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  }
+  //get nigthdriving report
+  if (exportType === "ExcellFormart") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/night-driving/excel",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get night driving reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  } else if (exportType === "PDFFormat") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/night-driving/pdf",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get night driving reports");
       }
     } catch (error) {
       throw Error(`err: ${(error as any).message}`);
