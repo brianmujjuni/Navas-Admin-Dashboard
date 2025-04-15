@@ -6,9 +6,12 @@ import PreviousReportsLog from "./Previous_Reports_Log";
 import Footer from "./footer";
 import SearchableMultiSelect from "./components/global/SearchableFilter";
 import { useEffect, useState } from "react";
-import { getClients, getDevicesByClient } from "./services/ReportsService";
+import {
+  getClients,
+  getDevicesByClient,
+  getDevicesReports,
+} from "./services/ReportsService";
 import { toast } from "react-toastify";
-import { late } from "zod";
 
 const DefaultUnitChoice = "";
 const PdfFormart = "pdf";
@@ -22,6 +25,7 @@ const Reports = () => {
   const [startDate, setStartDate] = useState<string | null>(null);
   const [endDate, setEndDate] = useState<string | null>(null);
   const [client, setClient] = useState([]);
+  const [exportType, setExportType] = useState<string | null>(null);
   const options = [
     { value: "pdf", label: "PDF" },
     { value: "excel", label: "Excel" },
@@ -114,6 +118,27 @@ const Reports = () => {
     fetchDevices();
   }, [selectedClients]);
 
+  const handleFilterReports = async () => {
+    try {
+      const response = await getDevicesReports(
+        selectedClients[0],
+        selectedUnits[0],
+        startDate || "",
+        endDate || "",
+        exportType || "",
+        selectedReports[0]
+      );
+      // console.log(selectedReports[0])
+      if (response) {
+        console.log(response);
+      }
+    } catch (error) {
+      toast.error(`Error fetching devices: ${error}`, {
+        position: "top-right",
+        autoClose: 5000,
+      });
+    }
+  };
   return (
     <>
       <div className="wrapper">
@@ -185,7 +210,9 @@ const Reports = () => {
                         </h5>
                       </Col>
                       <Col md={7}>
-                        <Form.Select>
+                        <Form.Select
+                          onChange={(e) => setExportType(e.target.value)}
+                        >
                           <option value={DefaultUnitChoice}>
                             Choose Format
                           </option>
@@ -243,7 +270,7 @@ const Reports = () => {
                             onChange={(e) => {
                               const selectedDate = e.target.value;
                               if (selectedDate) {
-                              console.log(selectedDate)
+                                console.log(selectedDate);
                                 setEndDate(selectedDate);
                               } else {
                                 // Handle empty date if needed
@@ -263,6 +290,7 @@ const Reports = () => {
                       variant="primary"
                       type="submit"
                       style={{ float: "right" }}
+                      onClick={handleFilterReports}
                     >
                       Generate Report
                     </Button>

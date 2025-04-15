@@ -31,7 +31,7 @@ export async function getDevicesByClient(clientId: any) {
   //   }
 }
 
-export async function getTripsReports(
+export async function getDevicesReports(
   clientId: string,
   devices: string,
   startDate: string,
@@ -39,6 +39,7 @@ export async function getTripsReports(
   exportType: string,
   reportType: string
 ) {
+  console.log('.....',exportType)
   const reportData = {
     data: {
       report_devices: devices,
@@ -47,8 +48,9 @@ export async function getTripsReports(
       origin_user: clientId,
     },
   };
+  
   //trips report
-  if (exportType === "ExcellFormart") {
+  if (exportType === "excel") {
     try {
       const response = await customAxios.post(
         "data-house/reports/trips/excel",
@@ -62,7 +64,7 @@ export async function getTripsReports(
     } catch (error) {
       throw Error(`err: ${(error as any).message}`);
     }
-  } else if (exportType === "PDFFormat") {
+  } else if (exportType === "pdf") {
     try {
       const response = await customAxios.post(
         "data-house/reports/trips/pdf",
@@ -78,7 +80,7 @@ export async function getTripsReports(
     }
   }
   //geozone
-  if (exportType === "ExcellFormart") {
+  if (exportType === "excel") {
     try {
       const response = await customAxios.post(
         "data-house/reports/geozone/excel",
@@ -92,7 +94,7 @@ export async function getTripsReports(
     } catch (error) {
       throw Error(`err: ${(error as any).message}`);
     }
-  } else if (exportType === "PDFFormat") {
+  } else if (exportType === "pdf") {
     try {
       const response = await customAxios.post(
         "data-house/reports/geozone/pdf",
@@ -108,7 +110,7 @@ export async function getTripsReports(
     }
   }
   //overspeeding report
-  if (exportType === "ExcellFormart") {
+  if (exportType === "excel") {
     try {
       const response = await customAxios.post(
         "data-house/reports/overspeeding/excel",
@@ -122,7 +124,7 @@ export async function getTripsReports(
     } catch (error) {
       throw Error(`err: ${(error as any).message}`);
     }
-  } else if (exportType === "PDFFormat") {
+  } else if (exportType === "pdf") {
     try {
       const response = await customAxios.post(
         "data-house/reports/overspeeding/excel/pdf",
@@ -138,7 +140,7 @@ export async function getTripsReports(
     }
   }
   //state report
-  if (exportType === "ExcellFormart") {
+  if (exportType === "excel") {
     try {
       const response = await customAxios.post(
         "data-house/reports/state/excel",
@@ -152,7 +154,7 @@ export async function getTripsReports(
     } catch (error) {
       throw Error(`err: ${(error as any).message}`);
     }
-  } else if (exportType === "PDFFormat") {
+  } else if (exportType === "pdf") {
     try {
       const response = await customAxios.post(
         "data-house/reports/state/pdf",
@@ -168,7 +170,7 @@ export async function getTripsReports(
     }
   }
   //get fuel reports
-  if (exportType === "ExcellFormart") {
+  if (exportType === "excel") {
     try {
       const response = await customAxios.post(
         "data-house/reports/fuel/excel",
@@ -182,7 +184,7 @@ export async function getTripsReports(
     } catch (error) {
       throw Error(`err: ${(error as any).message}`);
     }
-  } else if (exportType === "PDFFormat") {
+  } else if (exportType === "pdf") {
     try {
       const response = await customAxios.post(
         "data-house/reports/fuel/pdf",
@@ -198,33 +200,35 @@ export async function getTripsReports(
     }
   }
   //get nigthdriving report
-  if (exportType === "ExcellFormart") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/night-driving/excel",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get night driving reports");
+  if (reportType === "night_driving") {
+    if (exportType === "excel") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/night-driving/excel",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get night driving reports");
+        }
+      } catch (error) {
+        throw Error(`err: ${(error as any).message}`);
       }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
-    }
-  } else if (exportType === "PDFFormat") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/night-driving/pdf",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get night driving reports");
+    } else if (exportType === "pdf") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/night-driving/pdf",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get night driving reports");
+        }
+      } catch (error) {
+        throw Error(`err: ${(error as any).message}`);
       }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
     }
   }
 }
