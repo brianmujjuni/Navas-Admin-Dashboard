@@ -107,7 +107,7 @@ export default function Users() {
                         className="m-1"
                         onClick={() => handleExport()}
                       >
-                        <FaFileExport size={20} />
+                        <FaFileExport className="fs-18" size={20} />
                         Export
                       </Button>
                       {showExport && (
@@ -116,15 +116,15 @@ export default function Users() {
                           style={{ zIndex: 1000, minWidth: "100px" }}
                         >
                           <ListGroup.Item className="list-group-item-action d-flex justify-content-center">
-                            <FaFilePdf size={20} />
+                            <FaFilePdf className="fs-18" size={20} />
                             PDF
                           </ListGroup.Item>
                           <ListGroup.Item className="list-group-item-action d-flex justify-content-center">
-                            <RiFileExcel2Line size={20} />
+                            <RiFileExcel2Line className="fs-18" size={20} />
                             Excel
                           </ListGroup.Item>
                           <ListGroup.Item className="list-group-item-action d-flex justify-content-center">
-                            <FaFileCsv size={20} />
+                            <FaFileCsv className="fs-18" size={20} />
                             Csv
                           </ListGroup.Item>
                         </ListGroup>

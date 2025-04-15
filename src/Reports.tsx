@@ -8,7 +8,7 @@ import SearchableMultiSelect from "./components/global/SearchableFilter";
 import { useEffect, useState } from "react";
 import { getClients, getDevicesByClient } from "./services/ReportsService";
 import { toast } from "react-toastify";
-import { set } from "zod";
+
 const DefaultUnitChoice = "";
 const PdfFormart = "pdf";
 const ExcellFormart = "excel";
@@ -16,7 +16,7 @@ const ExcellFormart = "excel";
 const Reports = () => {
   const [selectedClients, setselectedClients] = useState<string[]>([]);
   const [selectedReports, setselectedReports] = useState<string[]>([]);
-  const [units,setUnits] = useState([]);
+  const [units, setUnits] = useState([]);
   const [selectedUnits, setselectedUnits] = useState<string[]>([]);
   const [client, setClient] = useState([]);
   const options = [
@@ -64,7 +64,7 @@ const Reports = () => {
             value: client.client_uid,
             label: client.client_name,
           }));
-          
+
           // Set the options for the SearchableMultiSelect component
           setClient(data);
         }
@@ -80,26 +80,28 @@ const Reports = () => {
   }, []);
 
   useEffect(() => {
-    const fetchDevices = async()=>{
-      try{
-        const response = await getDevicesByClient("4059196375948222288046452781a5fd1a");
-        if(response){
+    const fetchDevices = async () => {
+      try {
+        const response = await getDevicesByClient(
+          "4059196375948222288046452781a5fd1a"
+        );
+        if (response) {
           const data = response.data.map((device: any) => ({
             value: device.device_name,
             label: device.device_name,
           }));
-          console.log("Devices",data);
+          console.log("Devices", data);
           setUnits(data);
           // console.log(response.data);
         }
-      }catch(error){
+      } catch (error) {
         toast(`Error fetching devices: ${error}`, {
           type: "error",
           position: "top-right",
           autoClose: 5000,
         });
       }
-    }
+    };
     fetchDevices();
   }, [selectedClients]);
 
@@ -171,21 +173,7 @@ const Reports = () => {
                         </div> */}
                       </Col>
                     </Row>
-                   
-                   
-                    <Row>
-                      <Col md={5}>
-                        <h5>
-                          <b>Units</b>
-                        </h5>
-                      </Col>
-                      <Col md={7}>
-                        <Form.Select>
-                          <option value={DefaultUnitChoice}>Choose Unit</option>
-                        </Form.Select>
-                      </Col>
-                    </Row>
-                    <br />
+
                     <Row>
                       <Col md={5}>
                         <h5>

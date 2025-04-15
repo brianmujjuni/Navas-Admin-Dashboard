@@ -15,20 +15,98 @@ export async function getClients() {
 }
 
 export async function getDevicesByClient(clientId: any) {
-//   if (clientId.length !== 0) {
+  //   if (clientId.length !== 0) {
+  try {
+    const response = await customAxios.get(
+      `devices/configured/${clientId}/client`
+    );
+    if (response) {
+      return response;
+    } else {
+      throw Error("Failed to get devices");
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+  //   }
+}
+
+export async function getTripsReports(
+  clientId: string,
+  devices: string,
+  startDate: string,
+  endDate: string,
+  exportType: string,
+  reportType: string
+) {
+  const reportData = {
+    data: {
+      report_devices: devices,
+      start_date: startDate,
+      end_date: endDate,
+      origin_user: clientId,
+    },
+  };
+    //trips report
+  if (exportType === "ExcellFormart") {
     try {
-      const response = await customAxios.get(
-        `devices/configured/${clientId}/client`
+      const response = await customAxios.post(
+        "data-house/reports/trips/excel",
+        reportData
       );
       if (response) {
-        return response;
+        return response.data;
       } else {
-        throw Error("Failed to get devices");
+        throw Error("Failed to get trips reports");
       }
     } catch (error) {
       throw Error(`err: ${(error as any).message}`);
     }
-//   }
+  } else if (exportType === "PDFFormat") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/trips/pdf",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get trips reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  }
+  //geozone
+  if (exportType === "ExcellFormart") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/geozone/excel",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get trips reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  } else if (exportType === "PDFFormat") {
+    try {
+      const response = await customAxios.post(
+        "data-house/reports/geozone/pdf",
+        reportData
+      );
+      if (response) {
+        return response.data;
+      } else {
+        throw Error("Failed to get trips reports");
+      }
+    } catch (error) {
+      throw Error(`err: ${(error as any).message}`);
+    }
+  }
 }
 
 export async function getReports(
