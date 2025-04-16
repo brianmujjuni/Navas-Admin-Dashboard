@@ -132,12 +132,13 @@ export default function Users() {
                     </div>
                   </Col>
                 </Row>
+                <Row md={10} className="mt-2">
+                  <Col>
+                  <UserList users={users} loading={loading} />
+                  </Col>
+                </Row>
               </Card.Body>
             </Card>
-          </div>
-
-          <div className="flex-grow-1 overflow-auto p-4">
-            <UserList users={users} loading={loading} />
           </div>
 
           <UserTabs show={showCreate} handleClose={handleUserTabs} />
