@@ -141,176 +141,170 @@ const Reports = () => {
   };
   return (
     <>
-      <div className="wrapper">
+      <div className="wrapper d-flex flex-column min-vh-100">
         <Header />
         <SearchSystem />
         <NavigationBar />
 
-        <Container className="page-content">
-          <div className="page-container">
-            <br />
-            <Row>
-              <Col md={4}>
-                <Card>
-                  <Card.Body>
-                    <Row className="">
-                      <Col md={12}>
-                        <Form.Group className="mb-3">
-                          <SearchableMultiSelect
-                            options={reportOptions}
-                            selectedValues={selectedReports}
-                            onChange={setselectedReports}
-                            placeholder="Select Report options..."
-                            searchPlaceholder="Select Report options..."
-                          />
-                        </Form.Group>
+        <Container fluid>
+          <Row md={12} className="justify-content-center mt-2">
+            <Col md={4}>
+              <Card>
+                <Card.Body>
+                  <Row className="">
+                    <Col md={12}>
+                      <Form.Group className="mb-3">
+                        <SearchableMultiSelect
+                          options={reportOptions}
+                          selectedValues={selectedReports}
+                          onChange={setselectedReports}
+                          placeholder="Select Report options..."
+                          searchPlaceholder="Select Report options..."
+                        />
+                      </Form.Group>
 
-                        {/* <div className="mt-3">
+                      {/* <div className="mt-3">
                           <strong>Selected values:</strong>
                           <pre>{JSON.stringify(selectedOptions, null, 2)}</pre>
                         </div> */}
-                      </Col>
-                    </Row>
-                    <Row className="">
-                      <Col md={12}>
-                        <Form.Group className="mb-3">
-                          <SearchableMultiSelect
-                            options={client}
-                            selectedValues={selectedClients}
-                            onChange={setselectedClients}
-                            placeholder="Select Clients..."
-                            searchPlaceholder="Select Clients..."
-                          />
-                        </Form.Group>
+                    </Col>
+                  </Row>
+                  <Row className="">
+                    <Col md={12}>
+                      <Form.Group className="mb-3">
+                        <SearchableMultiSelect
+                          options={client}
+                          selectedValues={selectedClients}
+                          onChange={setselectedClients}
+                          placeholder="Select Clients..."
+                          searchPlaceholder="Select Clients..."
+                        />
+                      </Form.Group>
 
-                        {/* <div className="mt-3">
+                      {/* <div className="mt-3">
                           <strong>Selected values:</strong>
                           <pre>{JSON.stringify(selectedOptions, null, 2)}</pre>
                         </div> */}
-                      </Col>
-                    </Row>
-                    <Row className="">
-                      <Col md={12}>
-                        <Form.Group className="mb-3">
-                          <SearchableMultiSelect
-                            options={units}
-                            selectedValues={selectedUnits}
-                            onChange={setselectedUnits}
-                            placeholder="Select Units..."
-                            searchPlaceholder="Select Units..."
-                          />
-                        </Form.Group>
-                      </Col>
-                    </Row>
+                    </Col>
+                  </Row>
+                  <Row className="">
+                    <Col md={12}>
+                      <Form.Group className="mb-3">
+                        <SearchableMultiSelect
+                          options={units}
+                          selectedValues={selectedUnits}
+                          onChange={setselectedUnits}
+                          placeholder="Select Units..."
+                          searchPlaceholder="Select Units..."
+                        />
+                      </Form.Group>
+                    </Col>
+                  </Row>
 
-                    <Row>
-                      <Col md={5}>
-                        <h5>
-                          <b>Export Format</b>
-                        </h5>
-                      </Col>
-                      <Col md={7}>
-                        <Form.Select
-                          onChange={(e) => setExportType(e.target.value)}
-                        >
-                          <option value={DefaultUnitChoice}>
-                            Choose Format
-                          </option>
-                          <option value={PdfFormart}>PDF Format</option>
-                          <option value={ExcellFormart}>Excell Format</option>
-                        </Form.Select>
-                      </Col>
-                    </Row>
-                    <br />
-                    <Row>
-                      <Col md={5}>
-                        <h5>
-                          <b>Start Date</b>
-                        </h5>
-                      </Col>
-                      <Col md={7}>
-                        <Form.Group controlId="formStartDate">
-                          <Form.Control
-                            type="date"
-                            placeholder="YYYY-MM-DD"
-                            required
-                            value={startDate || ""}
-                            // min={new Date().toISOString().split("T")[0]} // Optional: set min date to today
-                            onChange={(e) => {
-                              const selectedDate = e.target.value;
-                              if (selectedDate) {
-                                setStartDate(selectedDate);
-                              } else {
-                                // Handle empty date if needed
-                                setStartDate(null);
-                              }
-                            }}
-                          />
-                          <Form.Text className="text-muted">
-                            Please select a valid date
-                          </Form.Text>
-                        </Form.Group>
-                      </Col>
-                    </Row>
-                    <br />
-                    <Row>
-                      <Col md={5}>
-                        <h5>
-                          <b>End Date</b>
-                        </h5>
-                      </Col>
-                      <Col md={7}>
-                        <Form.Group controlId="formEndtDate">
-                          <Form.Control
-                            type="date"
-                            placeholder="YYYY-MM-DD"
-                            required
-                            value={startDate || ""}
-                            min={new Date().toISOString().split("T")[0]} // Optional: set min date to today
-                            onChange={(e) => {
-                              const selectedDate = e.target.value;
-                              if (selectedDate) {
-                                console.log(selectedDate);
-                                setEndDate(selectedDate);
-                              } else {
-                                // Handle empty date if needed
-                                setStartDate(null);
-                              }
-                            }}
-                          />
-                          <Form.Text className="text-muted">
-                            Please select a valid date
-                          </Form.Text>
-                        </Form.Group>
-                      </Col>
-                    </Row>
-                    <br />
+                  <Row>
+                    <Col md={3}>
+                      <h5>
+                        <b>Export Format</b>
+                      </h5>
+                    </Col>
+                    <Col md={9}>
+                      <Form.Select
+                        onChange={(e) => setExportType(e.target.value)}
+                      >
+                        <option value={DefaultUnitChoice}>Choose Format</option>
+                        <option value={PdfFormart}>PDF Format</option>
+                        <option value={ExcellFormart}>Excell Format</option>
+                      </Form.Select>
+                    </Col>
+                  </Row>
+                  <br />
+                  <Row>
+                    <Col md={3}>
+                      <h5>
+                        <b>Start Date</b>
+                      </h5>
+                    </Col>
+                    <Col md={9}>
+                      <Form.Group controlId="formStartDate">
+                        <Form.Control
+                          type="date"
+                          placeholder="YYYY-MM-DD"
+                          required
+                          value={startDate || ""}
+                          // min={new Date().toISOString().split("T")[0]} // Optional: set min date to today
+                          onChange={(e) => {
+                            const selectedDate = e.target.value;
+                            if (selectedDate) {
+                              setStartDate(selectedDate);
+                            } else {
+                              // Handle empty date if needed
+                              setStartDate(null);
+                            }
+                          }}
+                        />
+                        <Form.Text className="text-muted">
+                          Please select a valid date
+                        </Form.Text>
+                      </Form.Group>
+                    </Col>
+                  </Row>
+                  <br />
+                  <Row md={12}>
+                    <Col md={3}>
+                      <h5>
+                        <b>End Date</b>
+                      </h5>
+                    </Col>
+                    <Col md={9}>
+                      <Form.Group controlId="formEndtDate">
+                        <Form.Control
+                          type="date"
+                          placeholder="YYYY-MM-DD"
+                          required
+                          value={startDate || ""}
+                          min={new Date().toISOString().split("T")[0]} // Optional: set min date to today
+                          onChange={(e) => {
+                            const selectedDate = e.target.value;
+                            if (selectedDate) {
+                              console.log(selectedDate);
+                              setEndDate(selectedDate);
+                            } else {
+                              // Handle empty date if needed
+                              setStartDate(null);
+                            }
+                          }}
+                        />
+                        <Form.Text className="text-muted">
+                          Please select a valid date
+                        </Form.Text>
+                      </Form.Group>
+                    </Col>
+                  </Row>
+                  
 
-                    <Button
-                      variant="primary"
-                      type="submit"
-                      style={{ float: "right" }}
-                      onClick={handleFilterReports}
-                    >
-                      Generate Report
-                    </Button>
-                    <br />
-                  </Card.Body>
-                </Card>
-              </Col>
+                  <Button
+                    variant="primary"
+                    type="submit"
+                    style={{ float: "right" }}
+                    onClick={handleFilterReports}
+                  >
+                    Generate Report
+                  </Button>
+                  <br />
+                </Card.Body>
+              </Card>
+            </Col>
 
-              <Col md={8}>
-                <Card>
-                  <Card.Body>
-                    <PreviousReportsLog />
-                  </Card.Body>
-                </Card>
-              </Col>
-            </Row>
-          </div>
-
-          <Footer />
+            <Col md={8}>
+              <Card>
+                <Card.Body>
+                  <PreviousReportsLog />
+                </Card.Body>
+              </Card>
+            </Col>
+          </Row>
         </Container>
+        <Footer />
       </div>
     </>
   );
