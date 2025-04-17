@@ -2,7 +2,7 @@ import { Container, Row, Col, Card, Form, Button } from "react-bootstrap";
 import SearchSystem from "./search_system";
 import NavigationBar from "./navbar";
 import Header from "./header";
-import PreviousReportsLog from "./Previous_Reports_Log";
+
 import Footer from "./footer";
 import SearchableMultiSelect from "./components/global/SearchableFilter";
 import { useEffect, useState } from "react";
@@ -12,6 +12,8 @@ import {
   getDevicesReports,
 } from "./services/ReportsService";
 import { toast } from "react-toastify";
+
+import PDFExportComponent from "./components/global/PdfViewer";
 
 const DefaultUnitChoice = "";
 const PdfFormart = "pdf";
@@ -26,6 +28,7 @@ const Reports = () => {
   const [endDate, setEndDate] = useState<string | null>(null);
   const [client, setClient] = useState([]);
   const [exportType, setExportType] = useState<string | null>(null);
+  const [fileUrl, setFileUrl] = useState("");
   const options = [
     { value: "pdf", label: "PDF" },
     { value: "excel", label: "Excel" },
@@ -101,7 +104,7 @@ const Reports = () => {
 
         if (response?.data) {
           const data = response.data.map((device: any) => ({
-            value: device.device_name,
+            value: device.device_imei,
             label: device.device_name,
           }));
           setUnits(data);
@@ -122,7 +125,7 @@ const Reports = () => {
     try {
       const response = await getDevicesReports(
         selectedClients[0],
-        selectedUnits[0],
+        selectedUnits,
         startDate || "",
         endDate || "",
         exportType || "",
@@ -130,7 +133,9 @@ const Reports = () => {
       );
       // console.log(selectedReports[0])
       if (response) {
-        console.log(response);
+        // console.log(response.file_url)
+        setFileUrl(response.file_url);
+        // console.log(response?.data?.data.file_url);
       }
     } catch (error) {
       toast.error(`Error fetching devices: ${error}`, {
@@ -261,16 +266,15 @@ const Reports = () => {
                           type="date"
                           placeholder="YYYY-MM-DD"
                           required
-                          value={startDate || ""}
+                          value={endDate || ""}
                           min={new Date().toISOString().split("T")[0]} // Optional: set min date to today
                           onChange={(e) => {
                             const selectedDate = e.target.value;
                             if (selectedDate) {
-                              console.log(selectedDate);
                               setEndDate(selectedDate);
                             } else {
                               // Handle empty date if needed
-                              setStartDate(null);
+                              setEndDate(null);
                             }
                           }}
                         />
@@ -280,7 +284,6 @@ const Reports = () => {
                       </Form.Group>
                     </Col>
                   </Row>
-                  
 
                   <Button
                     variant="primary"
@@ -290,6 +293,7 @@ const Reports = () => {
                   >
                     Generate Report
                   </Button>
+
                   <br />
                 </Card.Body>
               </Card>
@@ -298,7 +302,9 @@ const Reports = () => {
             <Col md={8}>
               <Card>
                 <Card.Body>
-                  <PreviousReportsLog />
+                  {fileUrl}
+                  {/* <PreviousReportsLog /> */}
+                  {fileUrl && <PDFExportComponent pdfUrl={fileUrl} />}
                 </Card.Body>
               </Card>
             </Col>

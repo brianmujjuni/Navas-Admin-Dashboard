@@ -33,13 +33,13 @@ export async function getDevicesByClient(clientId: any) {
 
 export async function getDevicesReports(
   clientId: string,
-  devices: string,
+  devices: Array<any>,
   startDate: string,
   endDate: string,
   exportType: string,
   reportType: string
 ) {
-  console.log('.....',exportType)
+ 
   const reportData = {
     data: {
       report_devices: devices,
@@ -222,7 +222,9 @@ export async function getDevicesReports(
           reportData
         );
         if (response) {
-          return response.data;
+          console.log('.....',response)
+          return response;
+          
         } else {
           throw Error("Failed to get night driving reports");
         }
