@@ -27,6 +27,7 @@ import { toast } from "react-toastify";
 import PDFExportComponent from "./components/global/PdfViewer";
 import { set } from "zod";
 import { FaFileDownload } from "react-icons/fa";
+import ExportModal from "./components/global/ExportModal";
 
 const DefaultUnitChoice = "";
 const PdfFormart = "pdf";
@@ -44,6 +45,7 @@ const Reports = () => {
   const [isFetching, setIsFetching] = useState(false);
   const [fileUrl, setFileUrl] = useState("");
   const [downloadableReports, setDownloadableReports] = useState([]);
+  const [modalShow, setModalShow] = useState(false);
   const options = [
     { value: "pdf", label: "PDF" },
     { value: "excel", label: "Excel" },
@@ -178,6 +180,11 @@ const Reports = () => {
       });
     }
     setIsFetching(false);
+  };
+  const handleDowloadableReports = (reportUrl: string) => {
+    console.log(reportUrl);
+    setFileUrl(reportUrl);
+    setModalShow(true);
   };
   return (
     <>
@@ -351,7 +358,7 @@ const Reports = () => {
                 <Card.Body>
                   {/* user downloadable reports */}
                   <Table striped bordered hover responsive>
-                    <thead>
+                    <thead className="">
                       <tr>
                         <th>Report Type</th>
                         <th>Filter Stamp</th>
@@ -382,15 +389,17 @@ const Reports = () => {
                                 width: "50px",
                                 height: "50px",
                                 backgroundColor: "rgba(10, 141, 167, 0.1)",
-                                
                               }}
                             >
                               <FaFileDownload
                                 size={20}
-                                onClick={() => {
-                                  setFileUrl(report.file_url);
-                                }}
+                                onClick={() => handleDowloadableReports(report?.file_link)}
                                 style={{ cursor: "pointer" }}
+                              />
+                              <ExportModal
+                                show={modalShow}
+                                onHide={() => setModalShow(false)}
+                                fileUrl={fileUrl}
                               />
                             </div>
                           </td>
@@ -398,8 +407,9 @@ const Reports = () => {
                       ))}
                     </tbody>
                   </Table>
+
                   {/* <PreviousReportsLog /> */}
-                  {fileUrl && <PDFExportComponent pdfUrl={fileUrl} />}
+                  {/* {fileUrl && <PDFExportComponent pdfUrl={fileUrl} />} */}
                 </Card.Body>
               </Card>
             </Col>

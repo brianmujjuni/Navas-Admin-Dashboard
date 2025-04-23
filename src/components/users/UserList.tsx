@@ -29,7 +29,7 @@ interface UserListProps {
 export default function UserList({
   users,
   loading,
-  onUserClick,
+  
 }: UserListProps) {
   const [modalShow, setModalShow] = useState(false);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null); // Track which user is being edited
