@@ -1,5 +1,6 @@
 import axios from "axios";
 import customAxios from "../custom-axios";
+import { getCookie } from "./UserService";
 
 export async function getClients() {
   try {
@@ -39,7 +40,6 @@ export async function getDevicesReports(
   exportType: string,
   reportType: string
 ) {
- 
   const reportData = {
     data: {
       report_devices: devices,
@@ -48,7 +48,7 @@ export async function getDevicesReports(
       origin_user: clientId,
     },
   };
-  
+
   //trips report
   if (exportType === "excel") {
     try {
@@ -110,35 +110,38 @@ export async function getDevicesReports(
     }
   }
   //overspeeding report
-  if (exportType === "excel") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/overspeeding/excel",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get overspeeding reports");
+  if (reportType === "overspeeding") {
+    if (exportType === "excel") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/overspeeding/excel",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get overspeeding reports");
+        }
+      } catch (error) {
+        throw Error(`err: ${(error as any).message}`);
       }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
-    }
-  } else if (exportType === "pdf") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/overspeeding/excel/pdf",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get overspeeding reports");
+    } else if (exportType === "pdf") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/overspeeding/excel/pdf",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get overspeeding reports");
+        }
+      } catch (error) {
+        throw Error(`err: ${(error as any).message}`);
       }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
     }
   }
+
   //state report
   if (exportType === "excel") {
     try {
@@ -170,35 +173,38 @@ export async function getDevicesReports(
     }
   }
   //get fuel reports
-  if (exportType === "excel") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/fuel/excel",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get state reports");
+  if (reportType === "fuel_consumption") {
+    if (exportType === "excel") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/fuel/excel",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get state reports");
+        }
+      } catch (error) {
+        throw Error(`err: ${(error as any).message}`);
       }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
-    }
-  } else if (exportType === "pdf") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/fuel/pdf",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get state reports");
+    } else if (exportType === "pdf") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/fuel/pdf",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get state reports");
+        }
+      } catch (error) {
+        throw Error(`err: ${(error as any).message}`);
       }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
     }
   }
+
   //get nigthdriving report
   if (reportType === "night_driving") {
     if (exportType === "excel") {
@@ -222,9 +228,8 @@ export async function getDevicesReports(
           reportData
         );
         if (response) {
-          console.log('.....',response)
+          console.log(".....", response);
           return response;
-          
         } else {
           throw Error("Failed to get night driving reports");
         }
@@ -235,18 +240,15 @@ export async function getDevicesReports(
   }
 }
 
-export async function getReports(
-  clientId: string,
-  deviceId: string,
-  startDate: string,
-  endDate: string
-) {
+export async function getUserDownloadableReports() {
+  const clientId = getCookie("_stl_ggl_ctc");
+  const reportType = "trips";
   try {
     const response = await customAxios.get(
-      `reports/${clientId}/${deviceId}/${startDate}/${endDate}`
+      `data-stream/reports/${clientId}/${reportType}/list`
     );
     if (response) {
-      return response.data.data;
+      return response.data;
     } else {
       throw Error("Failed to get reports");
     }

@@ -1,4 +1,14 @@
-import { Container, Row, Col, Card, Form, Button } from "react-bootstrap";
+import {
+  Container,
+  Row,
+  Col,
+  Card,
+  Form,
+  Button,
+  Table,
+  Spinner,
+  Badge,
+} from "react-bootstrap";
 import SearchSystem from "./search_system";
 import NavigationBar from "./navbar";
 import Header from "./header";
@@ -10,10 +20,13 @@ import {
   getClients,
   getDevicesByClient,
   getDevicesReports,
+  getUserDownloadableReports,
 } from "./services/ReportsService";
 import { toast } from "react-toastify";
 
 import PDFExportComponent from "./components/global/PdfViewer";
+import { set } from "zod";
+import { FaFileDownload } from "react-icons/fa";
 
 const DefaultUnitChoice = "";
 const PdfFormart = "pdf";
@@ -28,7 +41,9 @@ const Reports = () => {
   const [endDate, setEndDate] = useState<string | null>(null);
   const [client, setClient] = useState([]);
   const [exportType, setExportType] = useState<string | null>(null);
+  const [isFetching, setIsFetching] = useState(false);
   const [fileUrl, setFileUrl] = useState("");
+  const [downloadableReports, setDownloadableReports] = useState([]);
   const options = [
     { value: "pdf", label: "PDF" },
     { value: "excel", label: "Excel" },
@@ -121,7 +136,27 @@ const Reports = () => {
     fetchDevices();
   }, [selectedClients]);
 
+  useEffect(() => {
+    const fetchAllDownloadableReports = async () => {
+      try {
+        const response = await getUserDownloadableReports();
+        if (response) {
+          // console.log('hello',response);
+          setDownloadableReports(response);
+        }
+      } catch (error) {
+        toast.error(`Error fetching devices: ${error}`, {
+          position: "top-right",
+          autoClose: 5000,
+        });
+      }
+    };
+
+    fetchAllDownloadableReports();
+  }, []);
+
   const handleFilterReports = async () => {
+    setIsFetching(true);
     try {
       const response = await getDevicesReports(
         selectedClients[0],
@@ -131,11 +166,10 @@ const Reports = () => {
         exportType || "",
         selectedReports[0]
       );
-      // console.log(selectedReports[0])
+
       if (response) {
-        // console.log(response.file_url)
+        toast("Report successfully generated", { type: "success" });
         setFileUrl(response.file_url);
-        // console.log(response?.data?.data.file_url);
       }
     } catch (error) {
       toast.error(`Error fetching devices: ${error}`, {
@@ -143,6 +177,7 @@ const Reports = () => {
         autoClose: 5000,
       });
     }
+    setIsFetching(false);
   };
   return (
     <>
@@ -284,16 +319,28 @@ const Reports = () => {
                       </Form.Group>
                     </Col>
                   </Row>
-
-                  <Button
-                    variant="primary"
-                    type="submit"
-                    style={{ float: "right" }}
-                    onClick={handleFilterReports}
-                  >
-                    Generate Report
-                  </Button>
-
+                  {isFetching ? (
+                    <Button variant="primary" disabled>
+                      <Spinner
+                        as="span"
+                        animation="grow"
+                        size="sm"
+                        role="status"
+                        aria-label="Generating report"
+                      />
+                      Generating Report...
+                    </Button>
+                  ) : (
+                    <Button
+                      variant="primary"
+                      type="submit"
+                      style={{ float: "right" }}
+                      onClick={handleFilterReports}
+                      disabled={isFetching} // Optional: in case state changes during click
+                    >
+                      Generate Report
+                    </Button>
+                  )}
                   <br />
                 </Card.Body>
               </Card>
@@ -302,7 +349,55 @@ const Reports = () => {
             <Col md={8}>
               <Card>
                 <Card.Body>
-                  {fileUrl}
+                  {/* user downloadable reports */}
+                  <Table striped bordered hover responsive>
+                    <thead>
+                      <tr>
+                        <th>Report Type</th>
+                        <th>Filter Stamp</th>
+                        <th>Report Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {downloadableReports.map((report: any) => (
+                        <tr key={report.report_id}>
+                          <td>{report.report_type}</td>
+                          <td>{report.file_datestamp}</td>
+                          <td>
+                            <Badge
+                              bg={
+                                report.file_progress === "completed"
+                                  ? "success"
+                                  : "warning"
+                              }
+                            >
+                              {report.file_progress}
+                            </Badge>{" "}
+                          </td>
+                          <td>
+                            <div
+                              className="fs-18 rounded-circle shadow p-2 d-inline-flex align-items-center justify-content-center"
+                              style={{
+                                width: "50px",
+                                height: "50px",
+                                backgroundColor: "rgba(10, 141, 167, 0.1)",
+                                
+                              }}
+                            >
+                              <FaFileDownload
+                                size={20}
+                                onClick={() => {
+                                  setFileUrl(report.file_url);
+                                }}
+                                style={{ cursor: "pointer" }}
+                              />
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </Table>
                   {/* <PreviousReportsLog /> */}
                   {fileUrl && <PDFExportComponent pdfUrl={fileUrl} />}
                 </Card.Body>
