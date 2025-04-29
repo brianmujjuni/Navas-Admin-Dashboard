@@ -23,11 +23,10 @@ import {
   getUserDownloadableReports,
 } from "./services/ReportsService";
 import { toast } from "react-toastify";
-
-import PDFExportComponent from "./components/global/PdfViewer";
-import { set } from "zod";
 import { FaFileDownload } from "react-icons/fa";
 import ExportModal from "./components/global/ExportModal";
+import { FaFilePdf } from "react-icons/fa6";
+import { getCookie } from "./services/UserService";
 
 const DefaultUnitChoice = "";
 const PdfFormart = "pdf";
@@ -79,7 +78,7 @@ const Reports = () => {
     { value: "device_acceleration", label: "Device Acceleration Report" },
     { value: "device_breaking", label: "Device Breaking Report" },
   ];
-
+  
   useEffect(() => {
     const fetchClients = async () => {
       try {
@@ -139,6 +138,7 @@ const Reports = () => {
   }, [selectedClients]);
 
   useEffect(() => {
+    console.log('.......',getCookie("_stl_ggl_ctc"))
     const fetchAllDownloadableReports = async () => {
       try {
         const response = await getUserDownloadableReports();
@@ -161,7 +161,8 @@ const Reports = () => {
     setIsFetching(true);
     try {
       const response = await getDevicesReports(
-        selectedClients[0],
+        // selectedClients[0],
+        getCookie("_stl_ggl_ctc") || "",
         selectedUnits,
         startDate || "",
         endDate || "",
@@ -391,7 +392,7 @@ const Reports = () => {
                                 backgroundColor: "rgba(10, 141, 167, 0.1)",
                               }}
                             >
-                              <FaFileDownload
+                              <FaFilePdf
                                 size={20}
                                 onClick={() => handleDowloadableReports(report?.file_link)}
                                 style={{ cursor: "pointer" }}

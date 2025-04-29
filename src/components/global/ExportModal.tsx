@@ -1,6 +1,6 @@
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
-import PDFExportComponent from "./PdfViewer";
+import PDFExportComponent from "./PDFViewer";
 import { ModalProps } from 'react-bootstrap';
 
 export default function ExportModal(props: ModalProps) {
@@ -13,8 +13,8 @@ export default function ExportModal(props: ModalProps) {
   >
     <Modal.Header closeButton>
       <Modal.Title id="contained-modal-title-vcenter">
-        Modal heading 
-        
+        Export PDF / Print
+
       </Modal.Title>
     </Modal.Header>
     <Modal.Body>

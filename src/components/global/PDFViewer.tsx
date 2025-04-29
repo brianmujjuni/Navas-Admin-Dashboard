@@ -9,7 +9,7 @@ const PDFViewer: React.FC<PDFViewerProps> = ({ pdfUrl }) => {
 
   return (
     <div style={{ padding: "20px" }}>
-      <h2>Trips Viewer</h2>
+      <h2>Reports Viewer</h2>
 
       {/* Hidden iframe for printing */}
       <iframe
