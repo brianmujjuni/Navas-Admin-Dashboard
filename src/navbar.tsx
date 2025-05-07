@@ -122,6 +122,20 @@ function NavigationBar() {
                   </a>
                 </li>
 
+                <li className="nav-item">
+                  <a
+                    className="nav-link"
+                    href="/events-management"
+                    id="topnav-pages"
+                    role="button"
+                  >
+                    <span className="menu-icon">
+                      <i className="ti ti-bell"></i>
+                    </span>
+                    <span className="menu-text">Events</span>
+                  </a>
+                </li>
+
                 <li className="nav-item dropdown hover-dropdown active">
                   <a
                     className="nav-link dropdown-toggle drop-arrow-none"
@@ -142,17 +156,17 @@ function NavigationBar() {
                     className="dropdown-menu"
                     aria-labelledby="topnav-layouts"
                   >
+                    <a className="dropdown-item" href="/unit-inventory">
+                      <span className="menu-icon">
+                        <i className="ti ti-align-box-right-top"></i>
+                      </span>
+                      <span className="menu-text">Unit Management</span>
+                    </a>
                     <a className="dropdown-item" href="/drivers">
                       <span className="menu-icon">
                         <i className="ti ti-steering-wheel"></i>
                       </span>
                       <span className="menu-text">Drivers</span>
-                    </a>
-                    <a className="dropdown-item" href="/unit-inventory">
-                      <span className="menu-icon">
-                        <i className="ti ti-truck-delivery"></i>
-                      </span>
-                      <span className="menu-text">Unit Inventory</span>
                     </a>
 
                     {/* <a className="dropdown-item" href="/passengers">

@@ -26,6 +26,28 @@ const Reports = () => {
                     <div className="row">
                       <div className="col-md-5">
                         <h5>
+                          <b>Type Of Report</b>
+                        </h5>
+                      </div>
+                      <div className="col-md-7">
+                        <select className="form-select">
+                          <option value={DefaultUnitChoice}>Choose Type</option>
+                          <option value="trips">Trips Report</option>
+                          <option value="overspeeding">
+                            Overspeeding Report
+                          </option>
+                          <option value="idiling">Idiling Report</option>
+                          <option value="parking">Parking Report</option>
+                          <option value="night_driving">
+                            Night Driving Report
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                    <br />
+                    <div className="row">
+                      <div className="col-md-5">
+                        <h5>
                           <b>Client</b>
                         </h5>
                       </div>
@@ -123,7 +145,7 @@ const Reports = () => {
             </div>
           </div>
 
-          <Footer/>
+          <Footer />
         </div>
       </div>
     </>

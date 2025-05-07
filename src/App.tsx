@@ -7,7 +7,8 @@ import UnitsList from "./UnitsManagement";
 import Reports from "./Reports";
 import Geofence from "./components/geofence/geofence";
 import Drivers from "./components/drivers/drivers";
-import Users from "./components/users/users"
+import Users from "./components/users/users";
+import EventsManagement from "./eventsList";
 
 function App() {
   return (
@@ -21,7 +22,8 @@ function App() {
         <Route path="/reports" element={<Reports />} />
         <Route path="/geofence" element={<Geofence />} />
         <Route path="/drivers" element={<Drivers />} />
-        <Route path="/user-management" element={<Users/>}/>
+        <Route path="/user-management" element={<Users />} />
+        <Route path="/events-management" element={<EventsManagement />} />
       </Routes>
     </BrowserRouter>
   );
