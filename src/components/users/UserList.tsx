@@ -4,6 +4,7 @@ import UserListSkeleton from "./UserListSkeleton";
 import { useState } from "react";
 import UserDetails from "./UserDetails";
 import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 
 interface User {
   account_uid: string;
@@ -13,11 +14,11 @@ interface User {
   email: string;
   account_role: string;
   account_type: string;
-  access_status: "active" | "Inactive" | "Pending" | "Suspended"| "locked";
+  access_status: "active" | "Inactive" | "Pending" | "Suspended" | "locked";
   account_creator: string;
   date_created: string;
 }
-const actions = ['active','locked']
+const actions = ["active", "locked"];
 
 interface UserListProps {
   users: User[];
@@ -26,11 +27,7 @@ interface UserListProps {
   onUserClick?: (user: User) => void;
 }
 
-export default function UserList({
-  users,
-  loading,
-  
-}: UserListProps) {
+export default function UserList({ users, loading }: UserListProps) {
   const [modalShow, setModalShow] = useState(false);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null); // Track which user is being edited
   const [isBlocking, setIsBlocking] = useState(false);
@@ -40,28 +37,58 @@ export default function UserList({
   }
 
   const handleEditClick = (userId: string) => {
-    setCurrentUserId(userId);
-    setModalShow(true);
-  };
-
-  const blockUser = async (userId: any,action: string) => {
-    setIsBlocking(true);
-    try {
-      const res = await blockAccount(userId,action);
-      if (res) {
-        console.log(res);
-        toast("Successfully blocked user", {
-          type: "success",
-          position: "top-right",
-          autoClose: 2000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-        });
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#fcba03",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        setCurrentUserId(userId);
+        setModalShow(true);
       }
       setIsBlocking(false);
-    } catch (error) {}
+    });
+  };
+
+  const blockUser = async (userId: any, action: string) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#fcba03",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        Swal.fire({
+          title: "Success!",
+          text: "Action has passed.",
+          icon: "success",
+        });
+        setIsBlocking(true);
+        try {
+          const res = await blockAccount(userId, action);
+          if (res) {
+            console.log(res);
+            toast("Successfully blocked or unlocked user", {
+              type: "success",
+              position: "top-right",
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+            });
+          }
+        } catch (error) {}
+      }
+      setIsBlocking(false);
+    });
   };
 
   return (
@@ -99,7 +126,7 @@ export default function UserList({
                     ) : (
                       <div
                         className="d-inline-flex align-items-center justify-content-center rounded-circle  text-white"
-                        style={{ width: 50, height: 50 ,background:"#4b98a0"}}
+                        style={{ width: 50, height: 50, background: "#4b98a0" }}
                       >
                         {getInitials(user.account_name)}
                       </div>
@@ -146,14 +173,18 @@ export default function UserList({
                       {user.access_status === "active" ? (
                         <button
                           className="btn btn-sm btn-outline-primary"
-                          onClick={() => blockUser(user.account_uid,actions[1])}
+                          onClick={() =>
+                            blockUser(user.account_uid, actions[1])
+                          }
                         >
                           {isBlocking ? "Blocking..." : "Block"}
                         </button>
                       ) : (
                         <button
                           className="btn btn-sm btn-outline-primary"
-                          onClick={() => blockUser(user.account_uid,actions[0])}
+                          onClick={() =>
+                            blockUser(user.account_uid, actions[0])
+                          }
                         >
                           {isBlocking ? "Unlocking..." : "Unblock"}
                         </button>
