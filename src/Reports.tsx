@@ -55,6 +55,7 @@ const Reports = () => {
 
   const reportOptions = [
     { value: "overspeeding", label: "Overspeeding Report" },
+    { value: "trips", label: "Trips Report" },
     { value: "idiling", label: "Idiling Report" },
     { value: "parking", label: "Parking Report" },
     { value: "night_driving", label: "Night Driving Report" },
@@ -138,7 +139,7 @@ const Reports = () => {
   }, [selectedClients]);
 
   useEffect(() => {
-    console.log('.......',getCookie("_stl_ggl_ctc"))
+    
     const fetchAllDownloadableReports = async () => {
       try {
         const response = await getUserDownloadableReports();
@@ -171,7 +172,7 @@ const Reports = () => {
       );
 
       if (response) {
-        toast("Report successfully generated", { type: "success" });
+        toast("Report is processing", { type: "success" });
         setFileUrl(response.file_url);
       }
     } catch (error) {
@@ -369,7 +370,7 @@ const Reports = () => {
                     </thead>
                     <tbody>
                       {downloadableReports.map((report: any) => (
-                        <tr key={report.report_id}>
+                        <tr key={report.report_id} className="tr">
                           <td>{report.report_type}</td>
                           <td>{report.file_datestamp}</td>
                           <td>

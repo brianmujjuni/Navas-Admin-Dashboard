@@ -50,33 +50,35 @@ export async function getDevicesReports(
   };
 
   //trips report
-  if (exportType === "excel") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/trips/excel",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get trips reports");
+  if (reportType === "trips") {
+    if (exportType === "excel") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/trips/excel",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get trips reports");
+        }
+      } catch (error) {
+        throw Error(`err: ${(error as any).message}`);
       }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
-    }
-  } else if (exportType === "pdf") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/trips/pdf",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get trips reports");
+    } else if (exportType === "pdf") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/trips/pdf",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get trips reports");
+        }
+      } catch (error) {
+        throw Error(`err: ${(error as any).message}`);
       }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
     }
   }
   //geozone
@@ -143,33 +145,35 @@ export async function getDevicesReports(
   }
 
   //state report
-  if (exportType === "excel") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/state/excel",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get state reports");
+  if (reportType === "device_status") {
+    if (exportType === "excel") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/state/excel",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get state reports");
+        }
+      } catch (error) {
+        throw Error(`err: ${(error as any).message}`);
       }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
-    }
-  } else if (exportType === "pdf") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/state/pdf",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get state reports");
+    } else if (exportType === "pdf") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/state/pdf",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get state reports");
+        }
+      } catch (error) {
+        throw Error(`err: ${(error as any).message}`);
       }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
     }
   }
   //get fuel reports

@@ -102,6 +102,7 @@ header a:hover {
 .dropdown-item {
     color: #4b98a0 !important; /* Dropdown item text color */
 }
+
 .dropdown-item:hover,
 .dropdown-item:focus {
     background-color: #4b98a0 !important; /* Dropdown item hover background */
