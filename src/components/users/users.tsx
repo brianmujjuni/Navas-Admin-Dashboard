@@ -81,9 +81,9 @@ export default function Users() {
 
             <Card className="mt-1">
               <Card.Body>
-                <Row className="mt-4 justify-content-end">
+                <Row className="justify-content-end">
                   <Col
-                    md={4}
+                    md={9}
                     className="mb-3 mb-md-0 d-flex justify-content-end"
                   >
                     <FilterInput placeholder="Search by name, email, company" />
@@ -131,6 +131,7 @@ export default function Users() {
                       )}
                     </div>
                   </Col>
+                  <hr style={{ height: "3px" }} className="m-2 shadow-md" />
                 </Row>
                 <Row md={10} className="mt-2">
                   <Col>
