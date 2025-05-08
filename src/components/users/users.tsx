@@ -131,7 +131,7 @@ export default function Users() {
                       )}
                     </div>
                   </Col>
-                  <hr style={{ height: "3px" }} className="m-2 shadow-md" />
+                  <hr style={{ height: "9px" }} className="m-2 shadow-md" />
                 </Row>
                 <Row md={10} className="mt-2">
                   <Col>

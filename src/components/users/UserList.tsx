@@ -98,8 +98,8 @@ export default function UserList({
                       />
                     ) : (
                       <div
-                        className="d-inline-flex align-items-center justify-content-center rounded-circle bg-secondary text-white"
-                        style={{ width: 50, height: 50 }}
+                        className="d-inline-flex align-items-center justify-content-center rounded-circle  text-white"
+                        style={{ width: 50, height: 50 ,background:"#4b98a0"}}
                       >
                         {getInitials(user.account_name)}
                       </div>
