@@ -23,7 +23,6 @@ import {
   getUserDownloadableReports,
 } from "./services/ReportsService";
 import { toast } from "react-toastify";
-import { FaFileDownload } from "react-icons/fa";
 import ExportModal from "./components/global/ExportModal";
 import { FaFilePdf } from "react-icons/fa6";
 import { getCookie } from "./services/UserService";

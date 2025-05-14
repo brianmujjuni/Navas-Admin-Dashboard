@@ -13,7 +13,7 @@ const center = {
 const TheMap = () => {
   return (
     <div className="">
-      <LoadScript googleMapsApiKey="AIzaSyCi_02ZC4aH5LpyrTOEKs6Pc2SUPTvoamM">
+      <LoadScript googleMapsApiKey="AIzaSyC9YFU43z_0g_v_Qc29ulCWpsRdBUK2XAU">
         <GoogleMap
           mapContainerStyle={mapContainerStyle}
           zoom={7}
