@@ -16,7 +16,7 @@ const TheMap = () => {
       <LoadScript googleMapsApiKey="AIzaSyC9YFU43z_0g_v_Qc29ulCWpsRdBUK2XAU">
         <GoogleMap
           mapContainerStyle={mapContainerStyle}
-          zoom={7}
+          zoom={12}
           center={center}
           options={{
             fullscreenControl: false,

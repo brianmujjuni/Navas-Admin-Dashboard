@@ -3,14 +3,15 @@
 import SearchSystem from "../../search_system";
 import Header from "../../header";
 import NavigationBar from "../../navbar";
-import TheMap from "../../map";
-import { useState } from "react";
 import GeofenceTable from "./geofence_table";
 import Footer from "../../footer";
-import GeofenceGroup from "./geofence_group";
+
+import { GoogleMapPolygonDrawer } from "./geofenceMap";
 import { Card, Col, Container, Row } from "react-bootstrap";
 
 const Geofence = () => {
+  const defaultCenter = { lat: 40.7128, lng: -74.006 };
+  const defaultZoom = 12;
   return (
     <>
       <div className="wrapper d-flex flex-column min-vh-100">
@@ -28,15 +29,19 @@ const Geofence = () => {
               </Card>
             </Col>
             <Col md={8}>
-              <Card>
+              <Card style={{ height: '100vh', position: 'relative' }}>
                 <Card.Body>
-                  <TheMap />
+                  <GoogleMapPolygonDrawer
+                    apiKey="AIzaSyC9YFU43z_0g_v_Qc29ulCWpsRdBUK2XAU"
+                    defaultCenter={defaultCenter}
+                    defaultZoom={defaultZoom}
+                  />
                 </Card.Body>
               </Card>
             </Col>
           </Row>
         </Container>
-        <Footer/>
+        <Footer />
       </div>
     </>
   );

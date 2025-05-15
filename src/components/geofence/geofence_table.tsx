@@ -64,20 +64,7 @@ function GeofenceTable() {
                     {" "}
                     <i className="ti ti-download"></i>
                   </a>
-                  <a
-                    href="javascript:void(0);"
-                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
-                  >
-                    {" "}
-                    <i className="ti ti-layers-alt"></i>
-                  </a>
-                  <a
-                    href="javascript:void(0);"
-                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
-                  >
-                    {" "}
-                    <i className="ti ti-download"></i>
-                  </a>
+                
                 </div>
               </td>
               
@@ -103,7 +90,7 @@ function GeofenceTable() {
                   ></input>
                 </div>
               </td>
-              <td>AFRICA OIL PETROL Station Bwaise</td>
+              <td>AFRICA OIL PETROL Station Nansana</td>
 
               <td className="pe-3">
                 <div className="hstack gap-1 justify-content-between">
@@ -128,20 +115,8 @@ function GeofenceTable() {
                     {" "}
                     <i className="ti ti-download"></i>
                   </a>
-                  <a
-                    href="javascript:void(0);"
-                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
-                  >
-                    {" "}
-                    <i className="ti ti-layers-alt"></i>
-                  </a>
-                  <a
-                    href="javascript:void(0);"
-                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
-                  >
-                    {" "}
-                    <i className="ti ti-download"></i>
-                  </a>
+                
+                
                 </div>
               </td>
               
@@ -167,7 +142,7 @@ function GeofenceTable() {
                   ></input>
                 </div>
               </td>
-              <td>AFRICA OIL PETROL Station Bwaise</td>
+              <td>AFRICA OIL PETROL Station Lugala</td>
 
               <td className="pe-3">
                 <div className="hstack gap-1 justify-content-between">
@@ -192,20 +167,7 @@ function GeofenceTable() {
                     {" "}
                     <i className="ti ti-download"></i>
                   </a>
-                  <a
-                    href="javascript:void(0);"
-                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
-                  >
-                    {" "}
-                    <i className="ti ti-layers-alt"></i>
-                  </a>
-                  <a
-                    href="javascript:void(0);"
-                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
-                  >
-                    {" "}
-                    <i className="ti ti-download"></i>
-                  </a>
+                 
                 </div>
               </td>
               
@@ -231,7 +193,7 @@ function GeofenceTable() {
                   ></input>
                 </div>
               </td>
-              <td>AFRICA OIL PETROL Station Bwaise</td>
+              <td>AFRICA OIL PETROL Station Bulenga</td>
 
               <td className="pe-3">
                 <div className="hstack gap-1 justify-content-between">
@@ -256,20 +218,8 @@ function GeofenceTable() {
                     {" "}
                     <i className="ti ti-download"></i>
                   </a>
-                  <a
-                    href="javascript:void(0);"
-                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
-                  >
-                    {" "}
-                    <i className="ti ti-layers-alt"></i>
-                  </a>
-                  <a
-                    href="javascript:void(0);"
-                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
-                  >
-                    {" "}
-                    <i className="ti ti-download"></i>
-                  </a>
+                
+                 
                 </div>
               </td>
               
