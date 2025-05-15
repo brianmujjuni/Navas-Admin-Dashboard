@@ -23,3 +23,18 @@ export async function createGeofence(
     throw Error(`err: ${(error as any).message}`);
   }
 }
+
+export async function getGeozones(geozoneOwner: String) {
+  try {
+    const response = await customAxios.get(
+      `geozones/${geozoneOwner}/list/inhouse/load`
+    );
+    if (response) {
+      return response;
+    } else {
+      throw Error("Failed to get geozones");
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
