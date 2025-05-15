@@ -257,7 +257,7 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
       </GoogleMap>
 
       {/* Controls */}
-      <div className="position-absolute top-0 start-0 m-3 z-10 d-flex flex-column gap-2">
+      <div className="position-absolute top-0 start-0 m-6 z-10 d-flex flex-column gap-2">
         {!isDrawing && !isEditing && (
           <Button onClick={startDrawing} className="d-flex align-items-center gap-2" variant="primary">
             <Square size={16} />
