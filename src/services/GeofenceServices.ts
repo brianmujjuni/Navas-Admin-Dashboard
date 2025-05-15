@@ -38,3 +38,29 @@ export async function getGeozones(geozoneOwner: String) {
     throw Error(`err: ${(error as any).message}`);
   }
 }
+
+export async function updateGeozones(
+  geozoneName: String,
+  geozoneDescription: String,
+  geozonePoints: Array<any>,
+  geozoneId: String
+) {
+  const geozoneData = {
+    data: {
+      geozone_name: geozoneName,
+      geozone_decription: geozoneDescription,
+      geozone_points: geozonePoints,
+    },
+  };
+  try {
+    const response = await customAxios.put(
+      `geozones/${geozoneId}/update`,
+      geozoneData
+    );
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}

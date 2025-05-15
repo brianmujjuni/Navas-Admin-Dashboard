@@ -1,4 +1,4 @@
-import axios from "axios";
+
 import customAxios from "../custom-axios";
 import { getCookie } from "./UserService";
 
