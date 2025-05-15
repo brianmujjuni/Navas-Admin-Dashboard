@@ -10,7 +10,7 @@ import { GoogleMapPolygonDrawer } from "./geofenceMap";
 import { Card, Col, Container, Row } from "react-bootstrap";
 
 const Geofence = () => {
-  const defaultCenter = { lat: 40.7128, lng: -74.006 };
+  const defaultCenter = { lat: 0.3152, lng: 32.5816 };
   const defaultZoom = 12;
   return (
     <>
