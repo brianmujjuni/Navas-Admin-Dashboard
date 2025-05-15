@@ -64,3 +64,27 @@ export async function updateGeozones(
     throw Error(`err: ${(error as any).message}`);
   }
 }
+
+export async function attachDevisesToGeozone(
+  devices: Array<any>,
+  geozoneId: String
+) {
+  const geozoneData = {
+    data: {
+      devices: devices,
+    },
+  };
+  try {
+    const response = await customAxios.post(
+      `geozones/${geozoneId}/attach
+`,
+      geozoneData
+    );
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+
