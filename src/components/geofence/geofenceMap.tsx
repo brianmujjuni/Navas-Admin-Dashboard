@@ -15,6 +15,7 @@ interface GoogleMapPolygonDrawerProps {
   defaultCenter: google.maps.LatLngLiteral;
   defaultZoom: number;
   onPolygonsChange: (polygons: PolygonData[]) => void;
+  handleIsDrawing: (isDrawing: boolean) => void;
 }
 
 interface PolygonData {
@@ -28,6 +29,7 @@ export function GoogleMapPolygonDrawer({
   defaultCenter,
   defaultZoom,
   onPolygonsChange,
+  handleIsDrawing,
 }: GoogleMapPolygonDrawerProps) {
   const [polygons, setPolygons] = useState<PolygonData[]>([]);
   const [isDrawing, setIsDrawing] = useState(false);
@@ -109,6 +111,7 @@ export function GoogleMapPolygonDrawer({
         google.maps.drawing.OverlayType.POLYGON
       );
       setIsDrawing(true);
+      handleIsDrawing(true);
       setIsEditing(false);
       setSelectedPolygon(null);
     }
@@ -119,6 +122,7 @@ export function GoogleMapPolygonDrawer({
     if (drawingManagerRef.current) {
       drawingManagerRef.current.setDrawingMode(null);
       setIsDrawing(false);
+      handleIsDrawing(false);
     }
   }, []);
 
