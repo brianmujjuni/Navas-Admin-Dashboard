@@ -303,7 +303,7 @@ export function GoogleMapPolygonDrawer({
             variant="primary"
           >
             <Square size={16} />
-            Draw Polygon
+            Mark Geofence
           </Button>
         )}
 
@@ -347,7 +347,7 @@ export function GoogleMapPolygonDrawer({
           style={{ maxWidth: "200px" }}
         >
           <h3 className="font-weight-medium mb-2">
-            Polygons ({polygons.length})
+            Geofences ({polygons.length})
           </h3>
           <ul className="list-unstyled mb-0">
             {polygons.map((polygon) => (

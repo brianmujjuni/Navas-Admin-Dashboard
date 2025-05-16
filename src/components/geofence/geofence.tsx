@@ -80,6 +80,7 @@ const Geofence = () => {
     } finally {
       setGeofences([]);
       setIsLoading(false);
+      setIsDrawing(false);
     }
   };
   return (
