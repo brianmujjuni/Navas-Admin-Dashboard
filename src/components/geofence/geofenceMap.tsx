@@ -1,5 +1,10 @@
 import { useState, useCallback, useRef } from "react";
-import { GoogleMap, useJsApiLoader, DrawingManager, Polygon } from "@react-google-maps/api";
+import {
+  GoogleMap,
+  useJsApiLoader,
+  DrawingManager,
+  Polygon,
+} from "@react-google-maps/api";
 import { Button } from "react-bootstrap";
 import { Trash2, Edit, Square, Save, X } from "lucide-react";
 
@@ -9,6 +14,7 @@ interface GoogleMapPolygonDrawerProps {
   apiKey: string;
   defaultCenter: google.maps.LatLngLiteral;
   defaultZoom: number;
+  onPolygonsChange: (polygons: PolygonData[]) => void;
 }
 
 interface PolygonData {
@@ -17,13 +23,20 @@ interface PolygonData {
   options: google.maps.PolygonOptions;
 }
 
-export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: GoogleMapPolygonDrawerProps) {
+export function GoogleMapPolygonDrawer({
+  apiKey,
+  defaultCenter,
+  defaultZoom,
+  onPolygonsChange,
+}: GoogleMapPolygonDrawerProps) {
   const [polygons, setPolygons] = useState<PolygonData[]>([]);
   const [isDrawing, setIsDrawing] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [selectedPolygon, setSelectedPolygon] = useState<string | null>(null);
 
-  const drawingManagerRef = useRef<google.maps.drawing.DrawingManager | null>(null);
+  const drawingManagerRef = useRef<google.maps.drawing.DrawingManager | null>(
+    null
+  );
   const mapRef = useRef<google.maps.Map | null>(null);
   const polygonRefs = useRef<{ [key: string]: google.maps.Polygon }>({});
 
@@ -38,9 +51,12 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
   }, []);
 
   // Save drawing manager instance
-  const onDrawingManagerLoad = useCallback((drawingManager: google.maps.drawing.DrawingManager) => {
-    drawingManagerRef.current = drawingManager;
-  }, []);
+  const onDrawingManagerLoad = useCallback(
+    (drawingManager: google.maps.drawing.DrawingManager) => {
+      drawingManagerRef.current = drawingManager;
+    },
+    []
+  );
 
   // Handle polygon complete event
   const onPolygonComplete = useCallback((polygon: google.maps.Polygon) => {
@@ -52,7 +68,6 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
       const point = polygonPath.getAt(i);
       paths.push({ lat: point.lat(), lng: point.lng() });
     }
-    console.log(paths);
     // Create new polygon data
     const newPolygon: PolygonData = {
       id: `polygon-${Date.now()}`,
@@ -70,8 +85,12 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
       },
     };
 
-    // Add new polygon to state
-    setPolygons((prev) => [...prev, newPolygon]);
+    // Add new polygon to state and notify parent
+    setPolygons((prev) => {
+      const updatedPolygons = [...prev, newPolygon];
+      onPolygonsChange(updatedPolygons);
+      return updatedPolygons;
+    });
 
     // Remove the drawn polygon from the map
     polygon.setMap(null);
@@ -86,7 +105,9 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
   // Start drawing mode
   const startDrawing = useCallback(() => {
     if (drawingManagerRef.current) {
-      drawingManagerRef.current.setDrawingMode(google.maps.drawing.OverlayType.POLYGON);
+      drawingManagerRef.current.setDrawingMode(
+        google.maps.drawing.OverlayType.POLYGON
+      );
       setIsDrawing(true);
       setIsEditing(false);
       setSelectedPolygon(null);
@@ -120,7 +141,7 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
           editable: p.id === polygonId,
           draggable: p.id === polygonId,
         },
-      })),
+      }))
     );
   }, []);
 
@@ -152,7 +173,7 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
             };
           }
           return p;
-        }),
+        })
       );
     }
 
@@ -170,7 +191,7 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
           editable: false,
           draggable: false,
         },
-      })),
+      }))
     );
 
     setIsEditing(false);
@@ -187,13 +208,16 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
         setSelectedPolygon(null);
       }
     },
-    [selectedPolygon],
+    [selectedPolygon]
   );
 
   // Save polygon reference
-  const onPolygonLoad = useCallback((polygon: google.maps.Polygon, polygonId: string) => {
-    polygonRefs.current[polygonId] = polygon;
-  }, []);
+  const onPolygonLoad = useCallback(
+    (polygon: google.maps.Polygon, polygonId: string) => {
+      polygonRefs.current[polygonId] = polygon;
+    },
+    []
+  );
 
   // Handle polygon click
   const onPolygonClick = useCallback(
@@ -202,15 +226,23 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
         startEditing(polygonId);
       }
     },
-    [isEditing, isDrawing, startEditing],
+    [isEditing, isDrawing, startEditing]
   );
 
   if (loadError) {
-    return <div className="w-100 h-100 d-flex align-items-center justify-content-center">Error loading Google Maps API</div>;
+    return (
+      <div className="w-100 h-100 d-flex align-items-center justify-content-center">
+        Error loading Google Maps API
+      </div>
+    );
   }
 
   if (!isLoaded) {
-    return <div className="w-100 h-100 d-flex align-items-center justify-content-center">Loading Google Maps...</div>;
+    return (
+      <div className="w-100 h-100 d-flex align-items-center justify-content-center">
+        Loading Google Maps...
+      </div>
+    );
   }
 
   return (
@@ -250,7 +282,9 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
             key={polygon.id}
             paths={polygon.paths}
             options={polygon.options}
-            onLoad={(polygonInstance) => onPolygonLoad(polygonInstance, polygon.id)}
+            onLoad={(polygonInstance) =>
+              onPolygonLoad(polygonInstance, polygon.id)
+            }
             onClick={() => onPolygonClick(polygon.id)}
           />
         ))}
@@ -259,14 +293,22 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
       {/* Controls */}
       <div className="position-absolute top-0 start-0 m-6 z-10 d-flex flex-column gap-2">
         {!isDrawing && !isEditing && (
-          <Button onClick={startDrawing} className="d-flex align-items-center gap-2" variant="primary">
+          <Button
+            onClick={startDrawing}
+            className="d-flex align-items-center gap-2"
+            variant="primary"
+          >
             <Square size={16} />
             Draw Polygon
           </Button>
         )}
 
         {isDrawing && (
-          <Button onClick={cancelDrawing} className="d-flex align-items-center gap-2" variant="danger">
+          <Button
+            onClick={cancelDrawing}
+            className="d-flex align-items-center gap-2"
+            variant="danger"
+          >
             <X size={16} />
             Cancel Drawing
           </Button>
@@ -274,11 +316,19 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
 
         {isEditing && (
           <div className="d-flex flex-column gap-2">
-            <Button onClick={saveEditing} className="d-flex align-items-center gap-2" variant="primary">
+            <Button
+              onClick={saveEditing}
+              className="d-flex align-items-center gap-2"
+              variant="primary"
+            >
               <Save size={16} />
               Save Changes
             </Button>
-            <Button onClick={cancelEditing} className="d-flex align-items-center gap-2" variant="outline-secondary">
+            <Button
+              onClick={cancelEditing}
+              className="d-flex align-items-center gap-2"
+              variant="outline-secondary"
+            >
               <X size={16} />
               Cancel Editing
             </Button>
@@ -288,12 +338,22 @@ export function GoogleMapPolygonDrawer({ apiKey, defaultCenter, defaultZoom }: G
 
       {/* Polygon List */}
       {polygons.length > 0 && !isDrawing && (
-        <div className="position-absolute top-0 end-0 m-3 z-10 bg-white p-3 rounded shadow-sm" style={{ maxWidth: "200px" }}>
-          <h3 className="font-weight-medium mb-2">Polygons ({polygons.length})</h3>
+        <div
+          className="position-absolute top-0 end-0 m-3 z-10 bg-white p-3 rounded shadow-sm"
+          style={{ maxWidth: "200px" }}
+        >
+          <h3 className="font-weight-medium mb-2">
+            Polygons ({polygons.length})
+          </h3>
           <ul className="list-unstyled mb-0">
             {polygons.map((polygon) => (
-              <li key={polygon.id} className="d-flex align-items-center justify-content-between mb-2">
-                <span className="text-truncate small">{polygon.id.replace("polygon-", "Area ")}</span>
+              <li
+                key={polygon.id}
+                className="d-flex align-items-center justify-content-between mb-2"
+              >
+                <span className="text-truncate small">
+                  {polygon.id.replace("polygon-", "Area ")}
+                </span>
                 <div className="d-flex align-items-center gap-1">
                   <Button
                     onClick={() => startEditing(polygon.id)}

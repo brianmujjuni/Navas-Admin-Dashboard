@@ -69,8 +69,7 @@ export default function AccessForm() {
     register,
     handleSubmit,
     formState: { errors, isValid },
-    setValue,
-    watch,
+    
   } = useForm<FormData>({
     resolver: zodResolver(formSchema),
     mode: "onChange",
