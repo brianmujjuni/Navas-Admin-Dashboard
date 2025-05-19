@@ -2,10 +2,11 @@ import { useEffect, useState, useCallback } from "react";
 import { getGeozones } from "../../services/GeofenceServices";
 import Swal from "sweetalert2";
 import { getCookie } from "../../services/UserService";
+import AttachGeofenceDevices from "./attachGeofenceDevices";
 
 interface Geofence {
-  id: string;
-geozone_owner_name: string;
+  geozone_uid: string;
+  geozone_owner_name: string;
   geozone_description: string;
   geozone_name: string;
   // Add other properties as needed
@@ -18,6 +19,7 @@ function GeofenceTable() {
   const [checkedGeofences, setCheckedGeofences] = useState<Set<string>>(
     new Set()
   );
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const fetchGeofences = useCallback(async () => {
     console.log("Fetching geofence list...");
@@ -62,6 +64,8 @@ function GeofenceTable() {
 
   const handleDownload = (geofenceId: string) => {
     // Implement download logic
+    setSelectedGeofence(geofenceId)
+    setIsModalOpen(true);
     console.log("Downloading geofence:", geofenceId);
   };
 
@@ -98,15 +102,15 @@ function GeofenceTable() {
         </thead>
         <tbody>
           {geofenceList.map((geofence) => (
-            <tr key={geofence.id}>
+            <tr key={geofence.geozone_uid}>
               <td>
                 <div className="form-check">
                   <input
                     className="form-check-input"
                     type="checkbox"
-                    checked={checkedGeofences.has(geofence.id)}
-                    onChange={() => handleCheckboxChange(geofence.id)}
-                    id={`checkbox-${geofence.id}`}
+                    checked={checkedGeofences.has(geofence.geozone_uid)}
+                    onChange={() => handleCheckboxChange(geofence.geozone_uid)}
+                    id={`checkbox-${geofence.geozone_uid}`}
                   />
                 </div>
               </td>
@@ -116,33 +120,34 @@ function GeofenceTable() {
                     className="form-check-input"
                     type="radio"
                     name="geofenceRadio"
-                    checked={selectedGeofence === geofence.id}
-                    onChange={() => handleRadioChange(geofence.id)}
-                    id={`radio-${geofence.id}`}
+                    checked={selectedGeofence === geofence.geozone_uid}
+                    onChange={() => handleRadioChange(geofence.geozone_uid)}
+                    id={`radio-${geofence.geozone_uid}`}
                   />
                 </div>
               </td>
               <td>{geofence.geozone_name}</td>
               <td>{geofence.geozone_description}</td>
-               <td>{geofence.geozone_owner_name}</td>
+              <td>{geofence.geozone_owner_name}</td>
               <td className="text-end pe-3">
                 <div className="hstack gap-2 justify-content-end">
                   <button
-                    onClick={() => handleDownload(geofence.id)}
+                    onClick={() => handleDownload(geofence.geozone_uid)}
                     className="btn btn-soft-primary btn-icon btn-sm rounded-circle"
                     title="Download"
                   >
                     <i className="ti ti-download"></i>
                   </button>
+
                   <button
-                    onClick={() => handleEdit(geofence.id)}
+                    onClick={() => handleEdit(geofence.geozone_uid)}
                     className="btn btn-soft-success btn-icon btn-sm rounded-circle"
                     title="Edit"
                   >
                     <i className="ti ti-edit"></i>
                   </button>
                   <button
-                    onClick={() => handleDelete(geofence.id)}
+                    onClick={() => handleDelete(geofence.geozone_uid)}
                     className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
                     title="Delete"
                   >
@@ -154,6 +159,11 @@ function GeofenceTable() {
           ))}
         </tbody>
       </table>
+      <AttachGeofenceDevices
+        geofenceId={selectedGeofence}
+        isModalOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </div>
   );
 }
