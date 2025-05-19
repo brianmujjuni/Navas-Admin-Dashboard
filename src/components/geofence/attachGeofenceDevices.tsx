@@ -1,75 +1,77 @@
+import { Modal, Button } from 'react-bootstrap';
+import { useState } from 'react';
+
 interface AttachGeofenceDevicesProps {
   geofenceId: string | null;
   isModalOpen: boolean;
-  onClose: () => void; // Callback for when modal closes
+  onClose: () => void;
+  onSave?: (selectedDevices: string[]) => void; // Optional save handler
 }
 
 export default function AttachGeofenceDevices({
   geofenceId,
   isModalOpen,
   onClose,
+  onSave,
 }: AttachGeofenceDevicesProps) {
-  console.log("Geofence ID:", geofenceId);
+  const [selectedDevices, setSelectedDevices] = useState<string[]>([]);
+
+  const handleSave = () => {
+    // Implement your save logic here
+    if (onSave) {
+      onSave(selectedDevices);
+    }
+    onClose();
+  };
 
   return (
     <div>
-      {/* Button to trigger modal - now controlled by props */}
-      {/* <button
-        type="button"
-        className="btn btn-soft-primary btn-icon btn-sm rounded-circle"
-        onClick={() => {
-          // This would typically be handled by parent component
-          // through the isModalOpen prop
-        }}
+      {/* Trigger button - control should be in parent component */}
+      <Button
+        variant="soft-primary"
+        className="btn-icon btn-sm rounded-circle"
+        onClick={() => {}}
       >
         <i className="ti ti-download"></i>
-      </button> */}
+      </Button>
 
-      {/* Modal - now properly controlled by isModalOpen */}
-      <div
-        className={`modal fade ${isModalOpen ? "show d-block" : ""}`}
-        id="exampleModal"
-        tabIndex={-1}
-        aria-labelledby="exampleModalLabel"
-        aria-hidden={!isModalOpen}
-        style={{ backgroundColor: isModalOpen ? "rgba(0,0,0,0.5)" : "transparent" }}
-      >
-        <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content">
-            <div className="modal-header">
-              <h1 className="modal-title fs-5" id="exampleModalLabel">
-                Attach Devices to Geofence
-              </h1>
-              <button
-                type="button"
-                className="btn-close"
-                onClick={onClose}
-                aria-label="Close"
-              ></button>
-            </div>
-            <div className="modal-body">
-              {geofenceId ? (
-                <p>Devices will be attached to geofence: {geofenceId}</p>
-              ) : (
-                <p>No geofence selected</p>
-              )}
-              {/* Add your device selection UI here */}
-            </div>
-            <div className="modal-footer">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={onClose}
-              >
-                Close
-              </button>
-              <button type="button" className="btn btn-primary">
-                Save changes
-              </button>
-            </div>
+      {/* React Bootstrap Modal */}
+      <Modal show={isModalOpen} onHide={onClose} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Attach Devices to Geofence</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          {geofenceId ? (
+            <p>Select devices to attach to geofence: <strong>{geofenceId}</strong></p>
+          ) : (
+            <p>No geofence selected</p>
+          )}
+          
+          {/* Device selection UI would go here */}
+          <div className="mt-3">
+            <p>Device list placeholder - implement your device selection UI</p>
+            {/* Example checkbox list:
+            {devices.map(device => (
+              <Form.Check 
+                key={device.id}
+                type="checkbox"
+                label={device.name}
+                checked={selectedDevices.includes(device.id)}
+                onChange={() => handleDeviceSelect(device.id)}
+              />
+            ))}
+            */}
           </div>
-        </div>
-      </div>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={onClose}>
+            Close
+          </Button>
+          <Button variant="primary" onClick={handleSave}>
+            Save Changes
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </div>
   );
 }
