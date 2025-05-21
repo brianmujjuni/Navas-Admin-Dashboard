@@ -88,3 +88,18 @@ export async function attachDevisesToGeozone(
   }
 }
 
+export async function deleteGeozone(geozoneId: String) {
+    
+  try {
+    const response = await customAxios.delete(
+      `geozones/${geozoneId}/delete`
+    );
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+    
+}
+

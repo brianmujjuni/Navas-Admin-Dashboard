@@ -1,9 +1,9 @@
 import { useEffect, useState, useCallback } from "react";
-import { getGeozones } from "../../services/GeofenceServices";
+import { deleteGeozone, getGeozones } from "../../services/GeofenceServices";
 import Swal from "sweetalert2";
 import { getCookie } from "../../services/UserService";
 import AttachGeofenceDevices from "./attachGeofenceDevices";
-
+import { toast } from "react-toastify";
 interface Geofence {
   geozone_uid: string;
   geozone_owner_name: string;
@@ -19,7 +19,13 @@ function GeofenceTable() {
   const [checkedGeofences, setCheckedGeofences] = useState<Set<string>>(
     new Set()
   );
+  const [userLoggedIn, setUserLoggedIn] = useState<string | null>(null);
+
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useCallback(() => {
+    setUserLoggedIn(getCookie("_stl_ggl_ctc") || "");
+  }, []);
 
   const fetchGeofences = useCallback(async () => {
     console.log("Fetching geofence list...");
@@ -27,7 +33,7 @@ function GeofenceTable() {
     try {
       const geofenceOwner = getCookie("_stl_ggl_ctc") || "";
       const response = await getGeozones(geofenceOwner);
-      console.log("Geofence List:", response);
+
       setGeofenceList(response.data);
     } catch (error) {
       console.error("Error fetching geofences:", error);
@@ -64,7 +70,7 @@ function GeofenceTable() {
 
   const handleDownload = (geofenceId: string) => {
     // Implement download logic
-    setSelectedGeofence(geofenceId)
+    setSelectedGeofence(geofenceId);
     setIsModalOpen(true);
     console.log("Downloading geofence:", geofenceId);
   };
@@ -74,10 +80,51 @@ function GeofenceTable() {
     console.log("Editing geofence:", geofenceId);
   };
 
-  const handleDelete = (geofenceId: string) => {
-    // Implement delete logic
-    console.log("Deleting geofence:", geofenceId);
-  };
+  const handleDelete = useCallback(
+    async (geofenceId: string) => {
+      try {
+        const result = await Swal.fire({
+          title: "Are you sure?",
+          text: "You won't be able to revert this!",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#fcba03",
+          cancelButtonColor: "#d33",
+          confirmButtonText: "Yes, delete it!",
+        });
+
+        if (result.isConfirmed) {
+          // Call the delete API here
+          const response = await deleteGeozone(geofenceId);
+          if (response) {
+            toast("Geofence deleted successfully", {
+              type: "success",
+              position: "top-right",
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+            });
+          }
+          // Simulate API call
+          setGeofenceList((prev) =>
+            prev.filter((geofence) => geofence.geozone_uid !== geofenceId)
+          );
+        }
+      } catch (error) {
+        console.error("Error deleting geofence:", error);
+        Swal.fire({
+          title: "Error",
+          text:
+            error instanceof Error
+              ? error.message
+              : "An unknown error occurred",
+          icon: "error",
+        });
+      }
+    },
+    [geofenceList]
+  );
 
   if (isLoading) {
     return <div className="text-center py-4">Loading geofences...</div>;
@@ -163,6 +210,7 @@ function GeofenceTable() {
         geofenceId={selectedGeofence}
         isModalOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
+        geofenceOwner={userLoggedIn}
       />
     </div>
   );

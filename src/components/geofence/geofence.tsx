@@ -28,14 +28,18 @@ const Geofence = () => {
   const defaultCenter = { lat: 0.3152, lng: 32.5816 };
   const defaultZoom = 12;
   // const [geofenceName, setGeofenceName] = useState("");
-  const [geofenceDescription, setGeofenceDescription] = useState("");
+  // const [geofenceDescription, setGeofenceDescription] = useState("");
   const [geofences, setGeofences] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isDrawing, setIsDrawing] = useState(false);
 
   const getGeofences = useCallback((polygons: any[]) => {
-    console.log("Saved polygons:", polygons[0].paths);
-    setGeofences(polygons[0].paths);
+    // console.log("Saved polygons:", polygons[0].paths);
+    const convertedData = polygons[0].paths.map(
+      (point: { lat: number; lng: number }) => [point.lng, point.lat]
+    );
+
+    setGeofences(convertedData);
   }, []);
 
   const handleIsDrawing = useCallback((isDrawing: boolean) => {
