@@ -16,7 +16,7 @@ import {
   Row,
 } from "react-bootstrap";
 import Form from "react-bootstrap/Form";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -30,8 +30,32 @@ const Geofence = () => {
   // const [geofenceName, setGeofenceName] = useState("");
   // const [geofenceDescription, setGeofenceDescription] = useState("");
   const [geofences, setGeofences] = useState<any[]>([]);
+  const [fetchedGeofences, setFetchedGeofences] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isDrawing, setIsDrawing] = useState(false);
+  const [geofencesToDraw, setGeofencesToDraw] = useState<any[]>([]);
+
+  ///
+  interface GeoZone {
+    date_created: string;
+    geozone_description: string;
+    geozone_name: string;
+    geozone_owner: string;
+    geozone_owner_name: string;
+    geozone_points: string; // Raw string from server
+    geozone_uid: string;
+  }
+  interface ParsedGeoZone extends Omit<GeoZone, "geozone_points"> {
+    geozone_points: [number, number][]; // Parsed array of coordinates
+  }
+  ////
+  const apiPolygonData: [number, number][] = [
+    [32.566226751393096, 0.2651857928114611],
+    [32.594722539967314, 0.2850982828396551],
+    [32.56142023283841, 0.31084714095645505],
+    [32.54494074065091, 0.27273881017109947],
+    [32.568973333424346, 0.2662157499984231],
+  ];
 
   const getGeofences = useCallback((polygons: any[]) => {
     // console.log("Saved polygons:", polygons[0].paths);
@@ -42,6 +66,7 @@ const Geofence = () => {
     setGeofences(convertedData);
   }, []);
 
+  ////
   const handleIsDrawing = useCallback((isDrawing: boolean) => {
     console.log("Drawing state changed:", isDrawing);
     setIsDrawing(isDrawing);
@@ -60,6 +85,8 @@ const Geofence = () => {
     resolver: zodResolver(formSchema),
     mode: "onChange",
   });
+  /////
+
   const saveGeofence = async (data: FormData) => {
     setIsLoading(true);
     try {
@@ -87,6 +114,48 @@ const Geofence = () => {
       setIsDrawing(false);
     }
   };
+  ////
+  const handleServerGeofences = useCallback(async (geofences: GeoZone[]) => {
+    const parseGeoPoints = (pointsString: string): [number, number][] => {
+      try {
+        const parsed = JSON.parse(pointsString);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const parsedGeofences: ParsedGeoZone[] = geofences.map((zone) => ({
+      ...zone,
+      geozone_points: parseGeoPoints(zone.geozone_points || "[]"),
+    }));
+
+    setFetchedGeofences(parsedGeofences);
+  }, []);
+
+  useEffect(() => {
+    setGeofencesToDraw(
+      fetchedGeofences.map((geofence) => geofence.geozone_points)
+    );
+    console.log("....", geofencesToDraw);
+  }, [fetchedGeofences]);
+
+  // console.log("Fetched:", fetchedGeofences);
+
+  // useCallback(() => {
+  //   fetchedGeofences.map((geofence) => {
+  //   console.log("Fetched geofence:", geofence.geozone_name);
+  //   console.log("Fetched geofence points:", geofence.geozone_points);
+  //   const convertedData = geofence.geozone_points.map(
+  //     (point: [number, number]) => [point[1], point[0]]
+  //   );
+  //   setGeofences(convertedData);
+  //   console.log("Converted geofence points:", convertedData);
+  //   return convertedData;
+  // });
+
+  // },[fetchedGeofences]);
+
   return (
     <>
       <div className="wrapper d-flex flex-column min-vh-100">
@@ -156,7 +225,9 @@ const Geofence = () => {
               <Col md={5}>
                 <Card>
                   <Card.Body>
-                    <GeofenceTable />
+                    <GeofenceTable
+                      handleServerGeofences={handleServerGeofences}
+                    />
                   </Card.Body>
                 </Card>
               </Col>
@@ -171,6 +242,7 @@ const Geofence = () => {
                     defaultZoom={defaultZoom}
                     onPolygonsChange={getGeofences}
                     handleIsDrawing={handleIsDrawing}
+                    initialPolygonData={geofencesToDraw}
                   />
                 </Card.Body>
               </Card>

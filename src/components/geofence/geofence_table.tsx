@@ -1,18 +1,37 @@
 import { useEffect, useState, useCallback } from "react";
-import { deleteGeozone, getGeozones } from "../../services/GeofenceServices";
+import {
+  deleteGeozone,
+  getGeofenceDevices,
+  getGeozones,
+} from "../../services/GeofenceServices";
 import Swal from "sweetalert2";
 import { getCookie } from "../../services/UserService";
 import AttachGeofenceDevices from "./attachGeofenceDevices";
 import { toast } from "react-toastify";
 interface Geofence {
-  geozone_uid: string;
-  geozone_owner_name: string;
+  date_created: string;
   geozone_description: string;
   geozone_name: string;
+  geozone_owner: string;
+  geozone_owner_name: string;
+  geozone_points: string; // Raw string from server
+  geozone_uid: string;
   // Add other properties as needed
 }
 
-function GeofenceTable() {
+
+interface GeofenceTableProps {
+  handleServerGeofences: (geofences: Geofence[]) => void;
+}
+
+// import type { GeoZone } from "./geofence"; // Ensure this import is present or adjust the import path as needed
+
+// interface GeofenceTableProps {
+//   handleServerGeofences: (geofences: GeoZone[]) => void;
+// }
+
+
+function GeofenceTable({handleServerGeofences}: GeofenceTableProps) {
   const [geofenceList, setGeofenceList] = useState<Geofence[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedGeofence, setSelectedGeofence] = useState<string | null>(null);
@@ -33,7 +52,14 @@ function GeofenceTable() {
     try {
       const geofenceOwner = getCookie("_stl_ggl_ctc") || "";
       const response = await getGeozones(geofenceOwner);
-
+      if (!response) {
+        Swal.fire({
+          title: "Error",
+          text: "No Geozones Found",
+          icon: "error",
+        });
+      }
+      handleServerGeofences(response.data);
       setGeofenceList(response.data);
     } catch (error) {
       console.error("Error fetching geofences:", error);
@@ -45,6 +71,13 @@ function GeofenceTable() {
       });
     } finally {
       setIsLoading(false);
+    }
+  }, []);
+
+  const fetchDevicesGeofences = useCallback(async (geofenceId: String) => {
+    const response = await getGeofenceDevices(geofenceId);
+    if (response) {
+      console.log("Devices in geofence:", response);
     }
   }, []);
 
@@ -76,6 +109,7 @@ function GeofenceTable() {
   };
 
   const handleEdit = (geofenceId: string) => {
+    fetchDevicesGeofences(geofenceId);
     // Implement edit logic
     console.log("Editing geofence:", geofenceId);
   };

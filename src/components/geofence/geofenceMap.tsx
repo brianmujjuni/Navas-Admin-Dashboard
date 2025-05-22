@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import {
   GoogleMap,
   useJsApiLoader,
@@ -16,6 +16,7 @@ interface GoogleMapPolygonDrawerProps {
   defaultZoom: number;
   onPolygonsChange: (polygons: PolygonData[]) => void;
   handleIsDrawing: (isDrawing: boolean) => void;
+  initialPolygonData?: Array<[number, number]>;
 }
 
 interface PolygonData {
@@ -30,6 +31,7 @@ export function GoogleMapPolygonDrawer({
   defaultZoom,
   onPolygonsChange,
   handleIsDrawing,
+  initialPolygonData
 }: GoogleMapPolygonDrawerProps) {
   const [polygons, setPolygons] = useState<PolygonData[]>([]);
   const [isDrawing, setIsDrawing] = useState(false);
@@ -59,6 +61,33 @@ export function GoogleMapPolygonDrawer({
     },
     []
   );
+
+    // Convert third-party API data to polygon format
+  useEffect(() => {
+    if (initialPolygonData && initialPolygonData.length > 0) {
+      const convertedPaths = initialPolygonData.map(([lng, lat]) => ({ lat, lng }));
+      
+      const initialPolygon: PolygonData = {
+        id: `polygon-${Date.now()}`,
+        paths: convertedPaths,
+        options: {
+          fillColor: "#3B82F6",
+          fillOpacity: 0.5,
+          strokeColor: "#2563EB",
+          strokeOpacity: 1,
+          strokeWeight: 2,
+          clickable: true,
+          draggable: false,
+          editable: false,
+          zIndex: 1,
+        },
+      };
+
+      setPolygons([initialPolygon]);
+    }
+  }, [initialPolygonData]);
+
+
 
   // Handle polygon complete event
   const onPolygonComplete = useCallback((polygon: google.maps.Polygon) => {

@@ -103,3 +103,24 @@ export async function deleteGeozone(geozoneId: String) {
     
 }
 
+export async function detachDevicesFromGeozone(geozoneId: String, deviceId: String) {
+  try {
+    const response = await customAxios.put(`geozones/${geozoneId}/detach/${deviceId}/action`, {});
+    if(response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+export async function getGeofenceDevices(geozoneId: String) {
+  
+  try {
+    const response = await customAxios.get(`geozones/devices/${geozoneId}/list`);
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
