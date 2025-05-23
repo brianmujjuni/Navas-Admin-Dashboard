@@ -15,23 +15,15 @@ const UnitsList = () => {
         <NavigationBar />
 
         <div className="page-content">
-          <div className="page-container">
+          <div className="container-fluid">
             <br />
             <div className="row">
-              <div className="col-md-4">
-                <div className="card">
-                  <h5
-                    className="card-header bg-dark"
-                    style={{ color: "white" }}
-                  >
-                    <b>Units List</b>
-                  </h5>
-                  <div className="card-bod">
-                    <UnitListing></UnitListing>
-                  </div>
-                </div>
+              <div className="col-md-6">
+                <UnitListing/>
               </div>
-              <div className="col-md-8">
+              
+
+              <div className="col-md-6">
                 <div className="card">
                   <div className="card-body">
                     <UnitConfigurator></UnitConfigurator>
@@ -41,7 +33,7 @@ const UnitsList = () => {
             </div>
           </div>
 
-         <Footer/>
+          <Footer />
         </div>
       </div>
     </>

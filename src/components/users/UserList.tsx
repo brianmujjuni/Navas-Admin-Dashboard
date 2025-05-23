@@ -95,7 +95,7 @@ export default function UserList({ users, loading }: UserListProps) {
     <Card className="shadow-lg rounded-md ">
       <Card.Body>
         <Row className="mt-4">
-          <Table striped bordered hover responsive>
+          <Table  striped bordered hover responsive>
             <thead>
               <tr>
                 <th>Avatar</th>
