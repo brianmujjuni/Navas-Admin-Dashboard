@@ -16,3 +16,35 @@ export async function blockDevice() {
     throw Error(`err: ${(error as any).message}`);
   }
 }
+
+export async function detachDevicesFromGeozone(
+  geozoneId: String,
+  deviceImei: String
+) {
+  // geozones/7ccf833d-a186-4b8a-af5e-c1c992972f6a/detach/350317174898480/action
+  try {
+    const response = await customAxios.put(
+      `geozones/${geozoneId}/detach/${deviceImei}/action`,
+      {}
+    );
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+
+export async function getUnitsGeofence(deviceId: String) {
+  
+  try {
+    const response = await customAxios.get(
+      `geozones/devices/${deviceId}/list`
+    );
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
