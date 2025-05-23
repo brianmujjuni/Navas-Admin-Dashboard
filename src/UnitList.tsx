@@ -1,11 +1,29 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import axios from "axios";
 import Preloader from "./uis-basics/preloader";
+import { getUnitsGeofence } from "./services/UnitsService";
+import {
+  FaBattleNet,
+  FaBezierCurve,
+  FaCog,
+  FaCopyright,
+  FaEdit,
+  FaEllipsisV,
+  FaExpeditedssl,
+  FaFingerprint,
+} from "react-icons/fa";
+import { ListGroup } from "react-bootstrap";
+import { FaDeleteLeft } from "react-icons/fa6";
 
 function UnitListing() {
   const [unitsList, setUnitsList] = useState<
     { value: string; label: string }[]
   >([]);
+  const [showOptions, setShowOptions] = useState(false);
+
+  const handleShowOptions = () => {
+    setShowOptions(!showOptions);
+  };
 
   useEffect(() => {
     getAllConfigured_Units();
@@ -41,6 +59,17 @@ function UnitListing() {
         console.error("Error fetching units:", error);
       });
   }
+
+  const fetchDevicesGeofences = useCallback(async (deviceId: String) => {
+    try {
+      const response = await getUnitsGeofence(deviceId);
+      if (response) {
+        console.log("Devices in geofence:", response);
+      }
+    } catch (error) {
+      console.error("Error fetching devices:", error);
+    }
+  }, []);
 
   //getAllConfigured_Units();
 
@@ -94,13 +123,51 @@ function UnitListing() {
           </div>
         ) : (
           unitsList.map((unit, index) => (
-            <a
-              key={unit.value || index}
-              href="ui-list-group.html#"
-              className="list-group-item list-group-item-action"
-            >
-              {unit.label}
-            </a>
+            <div className="" key={index}>
+              <a
+                key={unit.value || index}
+                href="#"
+                className="list-group-item list-group-item-action d-flex justify-content-between position-relative shadow "
+              >
+                {unit.label}{" "}
+                <FaEllipsisV onClick={() => handleShowOptions()} size={14} />
+              </a>
+              {showOptions && (
+                <ListGroup
+                  className="position-absolute top-100 start-0 mt-1 rounded text-bg-secondary shadow"
+                  style={{ zIndex: 1000, minWidth: "100px" }}
+                >
+                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
+                    <FaEdit className="me-4" size={16} />
+                    <span className="fs-6 text ">Edit Properties</span>
+                  </ListGroup.Item>
+                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
+                    <FaCog className="me-1" size={16} />
+                    <span className="fs-6 text  ">Configs & Properties</span>
+                  </ListGroup.Item>
+                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
+                    <FaExpeditedssl className="me-4" size={16} />
+                    <span className="fs-6 text">Block Access</span>
+                  </ListGroup.Item>
+                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
+                    <FaFingerprint className="me-4" size={16} />
+                    <span className="fs-6 text">Enable Access</span>
+                  </ListGroup.Item>
+                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
+                    <FaBezierCurve className="me-1" size={16} />
+                    <span className="s-6 text">Manage Events</span>
+                  </ListGroup.Item>
+                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
+                    <FaBattleNet className="me-1" size={16} />
+                    <span className="s-6 text">Manage Geozones</span>
+                  </ListGroup.Item>
+                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
+                    <FaDeleteLeft className="" size={16} />
+                    <span className="s-6 text">Delete</span>
+                  </ListGroup.Item>
+                </ListGroup>
+              )}
+            </div>
           ))
         )}
       </div>
