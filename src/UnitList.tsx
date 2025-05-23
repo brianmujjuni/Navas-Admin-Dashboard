@@ -6,8 +6,11 @@ import {
   FaBattleNet,
   FaBezierCurve,
   FaBoxOpen,
+  FaBusAlt,
+  FaCar,
   FaCog,
   FaCopyright,
+  FaDog,
   FaEdit,
   FaEllipsisV,
   FaExpeditedssl,
@@ -15,8 +18,11 @@ import {
   FaFingerprint,
   FaInfoCircle,
   FaMobileAlt,
+  FaMotorcycle,
   FaTabletAlt,
+  FaTemperatureHigh,
   FaTrash,
+  FaTruck,
 } from "react-icons/fa";
 import {
   Badge,
@@ -29,7 +35,7 @@ import {
   Row,
   Table,
 } from "react-bootstrap";
-import { FaDeleteLeft } from "react-icons/fa6";
+import { FaDeleteLeft, FaPerson } from "react-icons/fa6";
 
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
@@ -93,110 +99,153 @@ function UnitListing() {
 
   return (
     <>
-  <Col md={12} className="d-flex flex-column" style={{ height: 'calc(100vh - [HEADER_HEIGHT])' }}>
-  <Row className="flex-grow-1 g-0">
-    <Col className="d-flex flex-column h-100">
-      <Card className="shadow-sm flex-grow-1 h-100 d-flex flex-column">
-        <Card.Body className="p-0 d-flex flex-column overflow-hidden">
-          {/* Table Header (optional filter/search bar) */}
-          <div className="p-3 border-bottom">
-            <div className="d-flex justify-content-between align-items-center">
-              <h5 className="mb-0">Device List</h5>
-              <div className="d-flex">
-                <Form.Control 
-                  type="search" 
-                  placeholder="Search devices..." 
-                  className="me-2"
-                  style={{ width: '250px' }}
-                />
-                
-              </div>
-            </div>
-          </div>
+      <Col
+        md={12}
+        className="d-flex flex-column"
+        style={{ height: "calc(100vh - [HEADER_HEIGHT])" }}
+      >
+        <Row className="flex-grow-1 g-0">
+          <Col className="d-flex flex-column h-100">
+            <Card className="shadow-sm flex-grow-1 h-100 d-flex flex-column">
+              <Card.Body className="p-0 d-flex flex-column overflow-hidden">
+                {/* Table Header (optional filter/search bar) */}
+                <div className="p-3 border-bottom">
+                  <div className="d-flex justify-content-between align-items-center">
+                    <h5 className="mb-0">Device List</h5>
+                    <div className="d-flex">
+                      <Form.Control
+                        type="search"
+                        placeholder="Search devices..."
+                        className="me-2"
+                        style={{ width: "250px" }}
+                      />
+                    </div>
+                  </div>
+                </div>
 
-          {/* Scrollable Table Container */}
-          <div className="flex-grow-1 overflow-auto">
-            <Table hover className="mb-0">
-              <thead className="bg-light sticky-top">
-                <tr>
-                  <th className="ps-4 py-3 text-nowrap">Unit Name</th>
-                  <th className="py-3 text-nowrap">IMEI</th>
-                  <th className="py-3 text-nowrap">Device Type</th>
-                  <th className="py-3 text-nowrap">Hardware</th>
-                  <th className="py-3 text-nowrap">Device Model</th>
-                  <th className="py-3 text-nowrap">Device Status</th>
-                  <th className="pe-4 py-3 text-end">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {unitsList.map((unit) => (
-                  <tr key={unit.device_imei} className="align-middle">
-                    <td className="ps-4 text-truncate" style={{maxWidth: '200px'}}>
-                      <div className="d-flex align-items-center">
-                        <div className="me-2">
-                          {unit.device_type === 'mobile' ? (
-                            <FaMobileAlt size={16} className="text-primary" />
-                          ) : (
-                            <FaTabletAlt size={16} className="text-info" />
-                          )}
-                        </div>
-                        {unit.device_name}
-                      </div>
-                    </td>
-                    <td><code>{unit.device_imei}</code></td>
-                    <td className="text-truncate" style={{maxWidth: '150px'}}>{unit.client_name}</td>
-                    <td>
-                      <Badge bg="light" text="dark" className="text-nowrap">
-                        {unit.hardware}
-                      </Badge>
-                    </td>
-                    <td>{unit.simcard}</td>
-                    <td>
-                      <Badge 
-                        bg={unit.billing_status === 'active' ? 'success' : 'secondary'} 
-                        pill
-                        className="text-capitalize"
-                      >
-                        {unit.billing_status}
-                      </Badge>
-                    </td>
-                    <td className="pe-4 text-end">
-                      <Dropdown align="end">
-                        <Dropdown.Toggle variant="link" className="text-dark p-0">
-                          <FaEllipsisV size={14} />
-                        </Dropdown.Toggle>
-                        <Dropdown.Menu>
-                          <Dropdown.Item><FaEye className="me-2" /> View</Dropdown.Item>
-                          <Dropdown.Item><FaEdit className="me-2" /> Edit</Dropdown.Item>
-                          <Dropdown.Divider />
-                          <Dropdown.Item className="text-danger">
-                            <FaTrash className="me-2" /> Delete
-                          </Dropdown.Item>
-                        </Dropdown.Menu>
-                      </Dropdown>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-          </div>
+                {/* Scrollable Table Container */}
+                <div className="flex-grow-1 overflow-auto">
+                  <Table hover className="mb-0">
+                    <thead className="bg-light sticky-top">
+                      <tr>
+                        <th className="ps-4 py-3 text-nowrap">Unit Name</th>
+                        <th className="py-3 text-nowrap">IMEI</th>
+                        <th className="py-3 text-nowrap">Client Name</th>
+                        <th className="py-3 text-nowrap">Hardware</th>
+                        <th className="py-3 text-nowrap">Device Model</th>
+                        <th className="py-3 text-nowrap">Device Status</th>
+                        <th className="pe-4 py-3 text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {unitsList.map((unit) => (
+                        <tr key={unit.device_imei} className="align-middle">
+                          <td
+                            className="ps-4 text-truncate"
+                            style={{ maxWidth: "200px" }}
+                          >
+                            <div className="d-flex align-items-center">
+                              <div className="me-2">
+                                {unit.car_type === "Car" ? (
+                                  <FaCar size={16} className="text-primary" />
+                                ) : unit.car_type === "Truck" ? (
+                                  <FaTruck size={16} className="text-primary" />
+                                ) : unit.car_type === "Person" ? (
+                                  <FaPerson size={16} className="text-primary" />
+                                ) : unit.car_type === "Motorcycle" ? (
+                                  <FaMotorcycle size={16} className="text-primary" />
+                                ) : unit.car_type === "CyberTruck" ? (
+                                  <FaBusAlt size={16} className="text-primary" />
+                                ) : unit.car_type === "Animal" ? (
+                                  <FaDog size={16} className="text-primary" />
+                                ) : unit.car_type ===
+                                  "Gas Station Dispensor" ? (
+                                  <FaTemperatureHigh size={16} className="text-primary" />
+                                ) : (
+                                  <FaTabletAlt
+                                    size={16}
+                                    className="text-info"
+                                  />
+                                )}
+                              </div>
+                              {unit.device_name}
+                            </div>
+                          </td>
+                          <td>
+                            <code>{unit.device_imei}</code>
+                          </td>
+                          <td
+                            className="text-truncate"
+                            style={{ maxWidth: "150px" }}
+                          >
+                            {unit.client_name}
+                          </td>
+                          <td>
+                            <Badge
+                              bg="light"
+                              text="dark"
+                              className="text-nowrap"
+                            >
+                              {unit.hardware}
+                            </Badge>
+                          </td>
+                          <td>{unit.simcard}</td>
+                          <td>
+                            <Badge
+                              bg={
+                                unit.billing_status === "active"
+                                  ? "success"
+                                  : "secondary"
+                              }
+                              pill
+                              className="text-capitalize"
+                            >
+                              {unit.billing_status}
+                            </Badge>
+                          </td>
+                          <td className="pe-4 text-end">
+                            <Dropdown align="end">
+                              <Dropdown.Toggle
+                                variant="link"
+                                className="text-dark p-0"
+                              >
+                                <FaEllipsisV size={14} />
+                              </Dropdown.Toggle>
+                              <Dropdown.Menu>
+                                <Dropdown.Item>
+                                  <FaEye className="me-2" /> View
+                                </Dropdown.Item>
+                                <Dropdown.Item>
+                                  <FaEdit className="me-2" /> Edit
+                                </Dropdown.Item>
+                                <Dropdown.Divider />
+                                <Dropdown.Item className="text-danger">
+                                  <FaTrash className="me-2" /> Delete
+                                </Dropdown.Item>
+                              </Dropdown.Menu>
+                            </Dropdown>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </Table>
+                </div>
 
-          {/* Empty State */}
-          {unitsList.length === 0 && (
-            <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
-              <FaBoxOpen size={48} className="text-muted mb-3" />
-              <h5>No Devices Found</h5>
-              <p className="text-muted mb-4">Add a new device to get started</p>
-              
-            </div>
-          )}
-
-        
-        </Card.Body>
-      </Card>
-    </Col>
-  </Row>
-</Col>
+                {/* Empty State */}
+                {unitsList.length === 0 && (
+                  <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+                    <FaBoxOpen size={48} className="text-muted mb-3" />
+                    <h5>No Devices Found</h5>
+                    <p className="text-muted mb-4">
+                      Add a new device to get started
+                    </p>
+                  </div>
+                )}
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+      </Col>
       {/* <br />
       <div className="row">
         <div className="col-md-10" style={{ marginLeft: "2%" }}>
