@@ -74,7 +74,6 @@ export default function UserList({ users, loading }: UserListProps) {
         try {
           const res = await blockAccount(userId, action);
           if (res) {
-            console.log(res);
             toast("Successfully blocked or unlocked user", {
               type: "success",
               position: "top-right",

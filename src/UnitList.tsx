@@ -1,7 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import axios from "axios";
 import Preloader from "./uis-basics/preloader";
-import { blockDevice, getUnitsGeofence } from "./services/UnitsService";
+import {
+  blockDevice,
+  deleteDvice,
+  getUnitsGeofence,
+  unlockDevice,
+} from "./services/UnitsService";
 import {
   FaBattleNet,
   FaBezierCurve,
@@ -40,6 +45,8 @@ function UnitListing() {
   // >([]);
   const [unitsList, setUnitsList] = useState<any[]>([]); // Adjusted to any[] for flexibility
   const [showOptions, setShowOptions] = useState(false);
+  const [isShowEditModal, setIsShowEditModal] = useState(false);
+  const [selectedUnit, setSelectedUnit] = useState<any>(null); // Adjusted to any for flexibility
 
   const handleShowOptions = () => {
     setShowOptions(!showOptions);
@@ -114,7 +121,7 @@ function UnitListing() {
             const res = await blockDevice(deviceImei);
             if (res) {
               console.log(res);
-              toast("Successfully blocked or unlocked user", {
+              toast("Successfully blocked Device", {
                 type: "success",
                 position: "top-right",
                 autoClose: 2000,
@@ -129,6 +136,82 @@ function UnitListing() {
       });
     } catch (error) {}
   }, []);
+
+  const unlockDeviceAccess = useCallback(async (deviceImei: String) => {
+    try {
+      Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#fcba03",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes",
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          Swal.fire({
+            title: "Success!",
+            text: "Action has passed.",
+            icon: "success",
+          });
+
+          try {
+            const res = await unlockDevice(deviceImei);
+            if (res) {
+              toast("Successfully Unblocked Device", {
+                type: "success",
+                position: "top-right",
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+              });
+            }
+          } catch (error) {}
+        }
+      });
+    } catch (error) {}
+  }, []);
+  const deleteDevice = useCallback(async (deviceImei: String) => {
+    try {
+      Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#fcba03",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes",
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          Swal.fire({
+            title: "Success!",
+            text: "Action has passed.",
+            icon: "success",
+          });
+
+          try {
+            const res = await deleteDvice(deviceImei);
+            if (res) {
+              console.log(res);
+              toast("Successfully Deleted Device", {
+                type: "success",
+                position: "top-right",
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+              });
+            }
+          } catch (error) {}
+        }
+      });
+    } catch (error) {}
+  }, []);
+
+  const handleUnit = useCallback(() => {}, []);
 
   //getAllConfigured_Units();
 
@@ -295,7 +378,7 @@ function UnitListing() {
                                 <Dropdown.Divider />
                                 <Dropdown.Item
                                   onClick={() =>
-                                    blockDeviceAccess(unit.device_imei)
+                                    unlockDeviceAccess(unit.device_imei)
                                   }
                                 >
                                   <FaFingerprint className="me-4" size={16} />
@@ -318,7 +401,10 @@ function UnitListing() {
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
-                                <Dropdown.Item className="text-danger">
+                                <Dropdown.Item
+                                  className="text-danger"
+                                  onClick={() => deleteDevice(unit.device_imei)}
+                                >
                                   <FaTrash className="me-2" /> Delete
                                 </Dropdown.Item>
                               </Dropdown.Menu>

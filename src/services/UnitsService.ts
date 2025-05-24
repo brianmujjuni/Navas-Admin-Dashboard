@@ -17,6 +17,23 @@ export async function blockDevice(deviceImei: String) {
   }
 }
 
+export async function unlockDevice(deviceImei: String) {
+  const blockDeviceData = {
+    data: {
+      action: "enable_billing",
+      device_imei: deviceImei,
+    },
+  };
+  try {
+    const response = await customAxios.post("devices/action", blockDeviceData);
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+
 export async function detachDevicesFromGeozone(
   geozoneId: String,
   deviceImei: String
@@ -36,10 +53,61 @@ export async function detachDevicesFromGeozone(
 }
 
 export async function getUnitsGeofence(deviceId: String) {
-  
   try {
-    const response = await customAxios.get(
-      `geozones/devices/${deviceId}/list`
+    const response = await customAxios.get(`geozones/devices/${deviceId}/list`);
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+
+export async function deleteDvice(deviceImei: String) {
+  const deleteDeviceData = {
+    data: {
+      action: "delete",
+      device_imei: deviceImei,
+    },
+  };
+  try {
+    const response = await customAxios.post("devices/action", deleteDeviceData);
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+
+export async function updateDeviceProperties(
+  device_imei: String,
+  device_name: String,
+  simcard: String,
+  current_simcard: String,
+  car_make: String,
+  car_model: String,
+  client: String,
+  vin_number: String,
+  car_type: String
+) {
+  try {
+    const deviceData = {
+      data: {
+        device_imei,
+        device_name,
+        simcard,
+        current_simcard,
+        car_make,
+        car_model,
+        client,
+        vin_number,
+        car_type,
+      },
+    };
+    const response = await customAxios.post(
+      "devices/update/properties",
+      deviceData
     );
     if (response) {
       return response;
