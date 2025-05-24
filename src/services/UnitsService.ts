@@ -84,20 +84,20 @@ export async function updateDeviceProperties(
   device_imei: String,
   device_name: String,
   simcard: String,
-  current_simcard: String,
   car_make: String,
   car_model: String,
   client: String,
   vin_number: String,
   car_type: String
 ) {
+    
   try {
     const deviceData = {
       data: {
         device_imei,
         device_name,
-        simcard,
-        current_simcard,
+        simcard: simcard,
+        current_simcard: simcard,
         car_make,
         car_model,
         client,

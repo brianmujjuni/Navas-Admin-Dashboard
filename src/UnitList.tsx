@@ -40,6 +40,7 @@ import { FaDeleteLeft, FaPerson } from "react-icons/fa6";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import UpdateUnits from "./components/unints/updateUnits";
+import { set } from "zod";
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
   //   { value: string; label: string }[]
@@ -47,7 +48,8 @@ function UnitListing() {
   const [unitsList, setUnitsList] = useState<any[]>([]); // Adjusted to any[] for flexibility
   const [showOptions, setShowOptions] = useState(false);
   const [isShowEditModal, setIsShowEditModal] = useState(false);
-  const [selectedUnit, setSelectedUnit] = useState<any>(null); // Adjusted to any for flexibility
+  // const [selectedUnit, setSelectedUnit] = useState<any>(null);
+  const [selectedDevice, setSelectedDevice] = useState<any>({});
 
   const handleShowOptions = () => {
     setShowOptions(!showOptions);
@@ -212,10 +214,34 @@ function UnitListing() {
     } catch (error) {}
   }, []);
 
-  const handleUnitUpdate = useCallback(() => {
-    setIsShowEditModal(true);
-    console.log()
-  }, []);
+  const handleUnitUpdate = useCallback(
+    (
+      device_imei: String,
+      device_name: String,
+      simcard: String,
+      current_simcard: String,
+      car_make: String,
+      car_model: String,
+      client: String,
+      vin_number: String,
+      car_type: String
+    ) => {
+      setIsShowEditModal(true);
+      setSelectedDevice({
+        device_imei,
+        device_name,
+        simcard,
+        car_model,
+        client,
+        vin_number,
+        car_type,
+        car_make
+      });
+     
+      
+    },
+    []
+  );
 
   //getAllConfigured_Units();
 
@@ -355,7 +381,21 @@ function UnitListing() {
                                 <FaEllipsisV size={14} />
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
-                                <Dropdown.Item onClick={()=>handleUnitUpdate()}>
+                                <Dropdown.Item
+                                  onClick={() =>
+                                    handleUnitUpdate(
+                                      unit.device_imei,
+                                      unit.device_name,
+                                      unit.simcard,
+                                      unit.current_simcard,
+                                      unit.car_make,
+                                      unit.car_model,
+                                      unit.client_name,
+                                      unit.vin_number,
+                                      unit.car_type
+                                    )
+                                  }
+                                >
                                   <FaEdit className="me-2" size={16} />
                                   <span className="fs-6 text ">
                                     Edit Properties
@@ -436,105 +476,10 @@ function UnitListing() {
         </Row>
       </Col>
       <UpdateUnits
+        selectedDevice={selectedDevice}
         isModalOpen={isShowEditModal}
         onClose={() => setIsShowEditModal(false)}
       />
-      {/* <br />
-      <div className="row">
-        <div className="col-md-10" style={{ marginLeft: "2%" }}>
-          <input
-            type="text"
-            id="search-unit"
-            name="search-unit"
-            className="form-control"
-            placeholder="Search Unit..."
-            onChange={(e) => {
-              const searchTerm = e.target.value.toLowerCase();
-              if (searchTerm === "") {
-                setUnitsList([]); // Clear the list temporarily
-                setTimeout(() => getAllConfigured_Units(), 500); // Simulate loading delay
-              } else {
-                setUnitsList((prevUnits) =>
-                  prevUnits.filter((unit) =>
-                    unit.label.toLowerCase().includes(searchTerm)
-                  )
-                );
-              }
-            }}
-          />
-        </div>
-      </div>
-
-      <br />
-      <div
-        style={{
-          maxHeight: "calc(100vh - 200px)",
-          overflowY: "auto",
-          textAlign: "left",
-        }}
-        className="list-group "
-      >
-        {unitsList.length === 0 ? (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "100%",
-            }}
-          >
-            <Preloader />
-          </div>
-        ) : (
-          unitsList.map((unit, index) => (
-            <div className="" key={index}>
-              <a
-                key={unit.value || index}
-                href="#"
-                className="list-group-item list-group-item-action d-flex justify-content-between position-relative shadow "
-              >
-                {unit.label}{" "}
-                <FaEllipsisV onClick={() => handleShowOptions()} size={14} />
-              </a>
-              {showOptions && (
-                <ListGroup
-                  className="position-absolute top-100 start-0 mt-1 rounded text-bg-secondary shadow"
-                  style={{ zIndex: 1000, minWidth: "100px" }}
-                >
-                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
-                    <FaEdit className="me-4" size={16} />
-                    <span className="fs-6 text ">Edit Properties</span>
-                  </ListGroup.Item>
-                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
-                    <FaCog className="me-1" size={16} />
-                    <span className="fs-6 text  ">Configs & Properties</span>
-                  </ListGroup.Item>
-                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
-                    <FaExpeditedssl className="me-4" size={16} />
-                    <span className="fs-6 text">Block Access</span>
-                  </ListGroup.Item>
-                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
-                    <FaFingerprint className="me-4" size={16} />
-                    <span className="fs-6 text">Enable Access</span>
-                  </ListGroup.Item>
-                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
-                    <FaBezierCurve className="me-1" size={16} />
-                    <span className="s-6 text">Manage Events</span>
-                  </ListGroup.Item>
-                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
-                    <FaBattleNet className="me-1" size={16} />
-                    <span className="s-6 text">Manage Geozones</span>
-                  </ListGroup.Item>
-                  <ListGroup.Item className="list-group-item-action d-flex justify-content-between">
-                    <FaDeleteLeft className="" size={16} />
-                    <span className="s-6 text">Delete</span>
-                  </ListGroup.Item>
-                </ListGroup>
-              )}
-            </div>
-          ))
-        )}
-      </div> */}
     </>
   );
 }

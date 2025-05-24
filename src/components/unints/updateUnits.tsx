@@ -1,17 +1,82 @@
+import { useCallback, useEffect, useState } from "react";
 import { Button, Col, Form, Modal, Row } from "react-bootstrap";
-
+import { updateDeviceProperties } from "../../services/UnitsService";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 interface UpdateDevicesProps {
   isModalOpen: boolean;
   onClose: () => void;
+  selectedDevice: any; // Assuming selectedDevice is an object with device details
 }
 export default function updateUnits({
   isModalOpen,
   onClose,
+  selectedDevice,
 }: UpdateDevicesProps) {
+  const [deviceName, setDeviceName] = useState(selectedDevice.device_name || "");
+  const [deviceImei, setDeviceImei] = useState(selectedDevice.device_imei || "");
+  const [simCard, setSimCard] = useState(selectedDevice.simcard || "");
+  const [carMake, setCarMake] = useState(selectedDevice.car_make || "");
+  const [carModel, setCarModel] = useState(selectedDevice.car_model || "");
+  const [clientName, setClientName] = useState(selectedDevice.client || "");
+  const [vinNumber, setVinNumber] = useState(selectedDevice.vin_number || "");
+  const [carType, setCarType] = useState(selectedDevice.car_type || "");
+  const [isLoading, setIsLoading] = useState(false);
+  // console.log("Selected Device:", selectedDevice);
+  useEffect(() => {
+    setDeviceName(selectedDevice.device_name);
+    setDeviceImei(selectedDevice.device_imei);
+    setSimCard(selectedDevice.simcard);
+    setCarMake(selectedDevice.car_make);
+    setCarModel(selectedDevice.car_model);
+    setClientName(selectedDevice.client);
+    setVinNumber(selectedDevice.vin_number);
+    setCarType(selectedDevice.car_type);
+  }, [selectedDevice]);
+
+  const handleUpdate = useCallback(async () => {
+   
+    try {
+      setIsLoading(true);
+      const response = await updateDeviceProperties(
+        deviceImei,
+        deviceName,
+        simCard,
+        carMake,
+        carModel,
+        clientName,
+        vinNumber,
+        carType
+      );
+      if (response) {
+        toast("Device update successfully", {
+          type: "success",
+          position: "top-right",
+          autoClose: 2000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+        });
+        onClose();
+      }
+    } catch (error) {
+      Swal.fire({
+        title: "Error",
+        text:
+          error instanceof Error ? error.message : "An unknown error occurred",
+        icon: "error",
+      });
+    }finally{
+        setIsLoading(false);
+    }
+  }, []);
   return (
     <>
       <Modal show={isModalOpen} onHide={onClose} centered size="lg">
-        <Modal.Header closeButton style={{ backgroundColor: "#4b98a0", color: "white" }}>
+        <Modal.Header
+          closeButton
+          style={{ backgroundColor: "#4b98a0", color: "white" }}
+        >
           <Modal.Title>Update Device Details</Modal.Title>
         </Modal.Header>
         <Modal.Body>
@@ -19,8 +84,10 @@ export default function updateUnits({
             <Row md={12}>
               <Col md={4}>
                 <Form.Group controlId="formDeviceName">
-                  <Form.Label>Device Name</Form.Label>
+                  <Form.Label>Device Name {deviceName}</Form.Label>
                   <Form.Control
+                    value={deviceName}
+                    onChange={(e) => setDeviceName(e.target.value)}
                     type="text"
                     placeholder="Enter device name"
                     required
@@ -31,6 +98,8 @@ export default function updateUnits({
                 <Form.Group controlId="formDeviceName">
                   <Form.Label>Select Simcard</Form.Label>
                   <Form.Control
+                    value={simCard}
+                    onChange={(e) => setSimCard(e.target.value)}
                     type="text"
                     placeholder="Enter simcard"
                     required
@@ -41,6 +110,8 @@ export default function updateUnits({
                 <Form.Group controlId="formDeviceName">
                   <Form.Label>Car Make</Form.Label>
                   <Form.Control
+                    value={carMake}
+                    onChange={(e) => setCarMake(e.target.value)}
                     type="text"
                     placeholder="Enter car make"
                     required
@@ -53,6 +124,8 @@ export default function updateUnits({
                 <Form.Group controlId="formDeviceName">
                   <Form.Label>Car Model</Form.Label>
                   <Form.Control
+                    value={carModel}
+                    onChange={(e) => setCarModel(e.target.value)}
                     type="text"
                     placeholder="Enter car model"
                     required
@@ -63,6 +136,8 @@ export default function updateUnits({
                 <Form.Group controlId="formDeviceName">
                   <Form.Label>Select Client</Form.Label>
                   <Form.Control
+                    value={clientName}
+                    onChange={(e) => setClientName(e.target.value)}
                     type="text"
                     placeholder="Select Client"
                     required
@@ -75,6 +150,8 @@ export default function updateUnits({
                 <Form.Group controlId="formDeviceName">
                   <Form.Label>Vin Number</Form.Label>
                   <Form.Control
+                    value={vinNumber}
+                    onChange={(e) => setVinNumber(e.target.value)}
                     type="text"
                     placeholder="Enter vin number"
                     required
@@ -85,6 +162,8 @@ export default function updateUnits({
                 <Form.Group controlId="formDeviceName">
                   <Form.Label>Vehicle Type</Form.Label>
                   <Form.Control
+                    value={carType}
+                    onChange={(e) => setCarType(e.target.value)}
                     type="text"
                     placeholder="Enter vehicle type"
                     required
@@ -92,14 +171,15 @@ export default function updateUnits({
                 </Form.Group>
               </Col>
             </Row>
-
           </div>
         </Modal.Body>
         <Modal.Footer>
           <Button variant="secondary" onClick={onClose}>
             Close
           </Button>
-          <Button variant="primary">Update Device</Button>
+          <Button variant="primary" onClick={() => handleUpdate()}>
+           {isLoading ? 'Updating Device': 'Update Device'} 
+          </Button>
         </Modal.Footer>
       </Modal>
     </>
