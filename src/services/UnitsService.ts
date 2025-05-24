@@ -1,10 +1,10 @@
 import customAxios from "../custom-axios";
 
-export async function blockDevice() {
+export async function blockDevice(deviceImei: String) {
   const blockDeviceData = {
     data: {
       action: "block_billing",
-      device_imei: "863192057866668",
+      device_imei: deviceImei,
     },
   };
   try {

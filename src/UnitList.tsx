@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import axios from "axios";
 import Preloader from "./uis-basics/preloader";
-import { getUnitsGeofence } from "./services/UnitsService";
+import { blockDevice, getUnitsGeofence } from "./services/UnitsService";
 import {
   FaBattleNet,
   FaBezierCurve,
@@ -9,15 +9,11 @@ import {
   FaBusAlt,
   FaCar,
   FaCog,
-  FaCopyright,
   FaDog,
   FaEdit,
   FaEllipsisV,
   FaExpeditedssl,
-  FaEye,
   FaFingerprint,
-  FaInfoCircle,
-  FaMobileAlt,
   FaMotorcycle,
   FaSearch,
   FaTabletAlt,
@@ -28,17 +24,16 @@ import {
 import {
   Badge,
   Card,
-  CardBody,
   Col,
   Dropdown,
   Form,
   InputGroup,
-  ListGroup,
   Row,
   Table,
 } from "react-bootstrap";
 import { FaDeleteLeft, FaPerson } from "react-icons/fa6";
-
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
   //   { value: string; label: string }[]
@@ -95,6 +90,44 @@ function UnitListing() {
     } catch (error) {
       console.error("Error fetching devices:", error);
     }
+  }, []);
+
+  const blockDeviceAccess = useCallback(async (deviceImei: String) => {
+    try {
+      Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#fcba03",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes",
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          Swal.fire({
+            title: "Success!",
+            text: "Action has passed.",
+            icon: "success",
+          });
+
+          try {
+            const res = await blockDevice(deviceImei);
+            if (res) {
+              console.log(res);
+              toast("Successfully blocked or unlocked user", {
+                type: "success",
+                position: "top-right",
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+              });
+            }
+          } catch (error) {}
+        }
+      });
+    } catch (error) {}
   }, []);
 
   //getAllConfigured_Units();
@@ -249,10 +282,25 @@ function UnitListing() {
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
-                                <Dropdown.Item>
+                                <Dropdown.Item
+                                  onClick={() =>
+                                    blockDeviceAccess(unit.device_imei)
+                                  }
+                                >
                                   <FaExpeditedssl className="me-4" size={16} />
                                   <span className="fs-6 text">
                                     Block Access
+                                  </span>
+                                </Dropdown.Item>
+                                <Dropdown.Divider />
+                                <Dropdown.Item
+                                  onClick={() =>
+                                    blockDeviceAccess(unit.device_imei)
+                                  }
+                                >
+                                  <FaFingerprint className="me-4" size={16} />
+                                  <span className="fs-6 text">
+                                    Enable Access
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
