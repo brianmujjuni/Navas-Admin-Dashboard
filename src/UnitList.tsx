@@ -39,6 +39,7 @@ import {
 import { FaDeleteLeft, FaPerson } from "react-icons/fa6";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
+import UpdateUnits from "./components/unints/updateUnits";
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
   //   { value: string; label: string }[]
@@ -211,7 +212,10 @@ function UnitListing() {
     } catch (error) {}
   }, []);
 
-  const handleUnit = useCallback(() => {}, []);
+  const handleUnitUpdate = useCallback(() => {
+    setIsShowEditModal(true);
+    console.log()
+  }, []);
 
   //getAllConfigured_Units();
 
@@ -351,7 +355,7 @@ function UnitListing() {
                                 <FaEllipsisV size={14} />
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
-                                <Dropdown.Item>
+                                <Dropdown.Item onClick={()=>handleUnitUpdate()}>
                                   <FaEdit className="me-2" size={16} />
                                   <span className="fs-6 text ">
                                     Edit Properties
@@ -431,6 +435,10 @@ function UnitListing() {
           </Col>
         </Row>
       </Col>
+      <UpdateUnits
+        isModalOpen={isShowEditModal}
+        onClose={() => setIsShowEditModal(false)}
+      />
       {/* <br />
       <div className="row">
         <div className="col-md-10" style={{ marginLeft: "2%" }}>
