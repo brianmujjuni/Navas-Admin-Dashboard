@@ -19,6 +19,7 @@ import {
   FaInfoCircle,
   FaMobileAlt,
   FaMotorcycle,
+  FaSearch,
   FaTabletAlt,
   FaTemperatureHigh,
   FaTrash,
@@ -31,6 +32,7 @@ import {
   Col,
   Dropdown,
   Form,
+  InputGroup,
   ListGroup,
   Row,
   Table,
@@ -102,29 +104,38 @@ function UnitListing() {
       <Col
         md={12}
         className="d-flex flex-column"
-        style={{ height: "calc(100vh - [HEADER_HEIGHT])" }}
+        style={{
+          height: "calc(100vh - [HEADER_HEIGHT])",
+          minHeight: "100px", // Set your minimum height here
+        }}
       >
         <Row className="flex-grow-1 g-0">
           <Col className="d-flex flex-column h-100">
             <Card className="shadow-sm flex-grow-1 h-100 d-flex flex-column">
               <Card.Body className="p-0 d-flex flex-column overflow-hidden">
                 {/* Table Header (optional filter/search bar) */}
-                <div className="p-3 border-bottom">
+                <div className="p-3 border-bottom b-white">
                   <div className="d-flex justify-content-between align-items-center">
                     <h5 className="mb-0">Device List</h5>
-                    <div className="d-flex">
-                      <Form.Control
-                        type="search"
-                        placeholder="Search devices..."
-                        className="me-2"
-                        style={{ width: "250px" }}
-                      />
+                    <div className="d-flex align-items-center">
+                      <InputGroup className="me-3" style={{ width: "300px" }}>
+                        <InputGroup.Text>
+                          <FaSearch />
+                        </InputGroup.Text>
+                        <Form.Control
+                          placeholder="Search devices..."
+                          aria-label="Search devices"
+                        />
+                      </InputGroup>
                     </div>
                   </div>
                 </div>
 
                 {/* Scrollable Table Container */}
-                <div className="flex-grow-1 overflow-auto">
+                <div
+                  className="flex-grow-1 overflow-auto position-relative"
+                  style={{ minHeight: "300px" }} // Minimum height for table area
+                >
                   <Table hover className="mb-0">
                     <thead className="bg-light sticky-top">
                       <tr>
@@ -132,7 +143,7 @@ function UnitListing() {
                         <th className="py-3 text-nowrap">IMEI</th>
                         <th className="py-3 text-nowrap">Client Name</th>
                         <th className="py-3 text-nowrap">Hardware</th>
-                        <th className="py-3 text-nowrap">Device Model</th>
+                        <th className="py-3 text-nowrap">Sim Card</th>
                         <th className="py-3 text-nowrap">Device Status</th>
                         <th className="pe-4 py-3 text-end">Actions</th>
                       </tr>
@@ -151,16 +162,28 @@ function UnitListing() {
                                 ) : unit.car_type === "Truck" ? (
                                   <FaTruck size={16} className="text-primary" />
                                 ) : unit.car_type === "Person" ? (
-                                  <FaPerson size={16} className="text-primary" />
+                                  <FaPerson
+                                    size={16}
+                                    className="text-primary"
+                                  />
                                 ) : unit.car_type === "Motorcycle" ? (
-                                  <FaMotorcycle size={16} className="text-primary" />
+                                  <FaMotorcycle
+                                    size={16}
+                                    className="text-primary"
+                                  />
                                 ) : unit.car_type === "CyberTruck" ? (
-                                  <FaBusAlt size={16} className="text-primary" />
+                                  <FaBusAlt
+                                    size={16}
+                                    className="text-primary"
+                                  />
                                 ) : unit.car_type === "Animal" ? (
                                   <FaDog size={16} className="text-primary" />
                                 ) : unit.car_type ===
                                   "Gas Station Dispensor" ? (
-                                  <FaTemperatureHigh size={16} className="text-primary" />
+                                  <FaTemperatureHigh
+                                    size={16}
+                                    className="text-primary"
+                                  />
                                 ) : (
                                   <FaTabletAlt
                                     size={16}
@@ -213,10 +236,38 @@ function UnitListing() {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 <Dropdown.Item>
-                                  <FaEye className="me-2" /> View
+                                  <FaEdit className="me-2" size={16} />
+                                  <span className="fs-6 text ">
+                                    Edit Properties
+                                  </span>
                                 </Dropdown.Item>
+                                <Dropdown.Divider />
                                 <Dropdown.Item>
-                                  <FaEdit className="me-2" /> Edit
+                                  <FaCog className="me-1" size={16} />
+                                  <span className="fs-6 text  ">
+                                    Configs & Properties
+                                  </span>
+                                </Dropdown.Item>
+                                <Dropdown.Divider />
+                                <Dropdown.Item>
+                                  <FaExpeditedssl className="me-4" size={16} />
+                                  <span className="fs-6 text">
+                                    Block Access
+                                  </span>
+                                </Dropdown.Item>
+                                <Dropdown.Divider />
+                                <Dropdown.Item>
+                                  <FaBezierCurve className="me-1" size={16} />
+                                  <span className="s-6 text">
+                                    Manage Events
+                                  </span>
+                                </Dropdown.Item>
+                                <Dropdown.Divider />
+                                <Dropdown.Item>
+                                  <FaBattleNet className="me-1" size={16} />
+                                  <span className="s-6 text">
+                                    Manage Geozones
+                                  </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
                                 <Dropdown.Item className="text-danger">
