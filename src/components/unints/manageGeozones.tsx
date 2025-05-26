@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Button, Modal } from "react-bootstrap";
+import { Button, Card, Col, Modal, Row, Table } from "react-bootstrap";
 import { getUnitsGeofence } from "../../services/UnitsService";
 
 interface ManageGeozonesProps {
@@ -19,19 +19,18 @@ export default function manageGeozones({
     try {
       const response = await getUnitsGeofence(deviceId);
       if (response) {
-        console.log("Devices in geofence:", response);
+        setDeviceGeofences(response.data);
+        console.log("Fetched Geofences:", response.data);
       }
     } catch (error) {
       console.error("Error fetching devices:", error);
     }
   }, []);
 
-  console.log(selectedDevice)
-
   useEffect(() => {
     fetchDevicesGeofences(selectedDevice);
   }, [selectedDevice, fetchDevicesGeofences]);
-  
+
   return (
     <>
       <Modal show={isModalOpen} onHide={onClose} centered size="lg">
@@ -42,13 +41,74 @@ export default function manageGeozones({
           <Modal.Title>Manage Device Geofences</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <p>Hello Manage</p>
+          <Col
+            md={12}
+            className="d-flex flex-column"
+            style={{
+              height: "calc(100vh - [HEADER_HEIGHT])",
+              minHeight: "100px", // Set your minimum height here
+            }}
+          >
+            <Row className="flex-grow-1 g-0">
+              <Col className="d-flex flex-column h-100">
+                <Card className="shadow-sm flex-grow-1 h-100 d-flex flex-column">
+                  <div className="p-3 border-bottom b-white">
+                    <div className="d-flex justify-content-between align-items-center">
+                      <h5 className="mb-0">Device Geofence List</h5>
+                    </div>
+                  </div>
+                  <div
+                    className="flex-grow-1 overflow-auto position-relative"
+                    style={{ minHeight: "300px" }}
+                  >
+                    <Table hover className="mb-0">
+                      <thead className="bg-light sticky-top">
+                        <tr>
+                          <th className="ps-4 py-3 text-nowrap">
+                            Geozone Name
+                          </th>
+                          <th className="ps-4 py-3 text-nowrap">
+                            Geozone Description
+                          </th>
+                          <th className="pe-4 py-3 text-end">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {deviceGeofences.map((geofence,) => (
+                          <tr key={geofence.geozone_uid}>
+                            <td className="ps-4">{geofence.zone_name}</td>
+                            <td className="ps-4">
+                              {geofence.zone_description}
+                            </td>
+                            <td className="pe-4 text-end">
+                              <Button
+                                variant="danger"
+                                className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
+                                size="sm"
+                                onClick={() => {
+                                  // Handle detach action here
+                                  console.log(
+                                    `Detach geofence ${geofence.geozone_uid}`
+                                  );
+                                }}
+                              >
+                                <i className="ti ti-trash"></i>
+                              </Button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </Table>
+                  </div>
+                </Card>
+              </Col>
+            </Row>
+          </Col>
         </Modal.Body>
         <Modal.Footer>
           <Button variant="secondary" onClick={onClose}>
             Close
           </Button>
-          <Button variant="primary">Save Changes</Button>
         </Modal.Footer>
       </Modal>
     </>
