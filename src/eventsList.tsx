@@ -22,9 +22,12 @@ const EventsManagement = () => {
   const [fuelConditionValue, setFuelConditionValue] = useState("");
   const [ignitionConditionValue, setIgnitionConditionValue] = useState("");
   const [isCreating, setIsCreating] = useState(false);
+  const [events, setEvents] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchGeozones();
+    fetchEvents();
   }, []);
 
   const fetchGeozones = async () => {
@@ -37,6 +40,32 @@ const EventsManagement = () => {
       }
     } catch (error) {
       console.error("Error fetching geozones:", error);
+    }
+  };
+
+  const fetchEvents = async () => {
+    setLoading(true);
+    try {
+      const response = await axios.post(
+        "https://narvas.3dservices.co.ug/events/getall",
+        {
+          data: {
+            load_level: "ussrx",
+            owner_uid: "sentinel",
+          },
+        }
+      );
+      if (response.data.status === "success") {
+        const eventsWithDeviceCount = response.data.data.map((event: any) => ({
+          ...event,
+          attached_devices_count: event.device_count || 0,
+        }));
+        setEvents(eventsWithDeviceCount);
+      }
+    } catch (error) {
+      console.error("Error fetching events:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -86,6 +115,7 @@ const EventsManagement = () => {
           text: "Event created successfully!",
         });
         resetForm();
+        fetchEvents(); // <-- Refresh the events list here!
       } else {
         Swal.fire({
           icon: "error",
@@ -304,6 +334,7 @@ const EventsManagement = () => {
                           onChange={(e) => setAlertPhoneNumbers(e.target.value)}
                         />
                       </div>
+                      <br></br>
                       <button
                         type="button"
                         className="btn btn-primary"
@@ -320,7 +351,11 @@ const EventsManagement = () => {
               <div className="col-md-8">
                 <div className="card">
                   <div className="card-body">
-                    <EventsLog />
+                    <EventsLog
+                      events={events}
+                      loading={loading}
+                      fetchEvents={fetchEvents}
+                    />
                   </div>
                 </div>
               </div>
