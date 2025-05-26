@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button, Card, Col, Modal, Row, Table } from "react-bootstrap";
-import { getDeviceEvents } from "../../services/UnitsService";
+import {
+  detachDeviceFromEvents,
+  getDeviceEvents,
+} from "../../services/UnitsService";
 import { FaBoxOpen } from "react-icons/fa";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 
 interface ManageDeviceEventsProps {
   isModalOpen: boolean;
@@ -15,7 +20,47 @@ export default function manageDeviceEvents({
 }: ManageDeviceEventsProps) {
   const [deviceEvents, setDeviceEvents] = useState<any[]>([]);
 
-  
+  const detachDeviceFromEvent = useCallback(async (eventId: string) => {
+    try {
+      const result = await Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#fcba03",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, detach it!",
+      });
+
+      if (result.isConfirmed) {
+        // Call the delete API here
+        // Replace 'yourDetachDeviceFromEventService' with the actual service function
+        const response = await detachDeviceFromEvents(selectedDevice,eventId);
+        if (response) {
+          toast("Device detached successfully", {
+            type: "success",
+            position: "top-right",
+            autoClose: 2000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+          });
+        }
+        // Simulate API call
+        // deviceEvents((prev) =>
+        // //   prev.filter((event) => event.geozone_uid !== geofenceId)
+        // );
+      }
+    } catch (error) {
+      console.error("Error detaching device event:", error);
+      Swal.fire({
+        title: "Error",
+        text:
+          error instanceof Error ? error.message : "An unknown error occurred",
+        icon: "error",
+      });
+    }
+  }, []);
 
   useEffect(() => {
     const fetchDeviceEvents = async () => {
@@ -23,7 +68,7 @@ export default function manageDeviceEvents({
         const response = await getDeviceEvents(selectedDevice);
         if (response) {
           setDeviceEvents(response.data);
-          console.log("Device Events:", response.data);
+
           // You can set the fetched events to a state variable if needed
         }
       } catch (error) {}
@@ -78,8 +123,12 @@ export default function manageDeviceEvents({
                                 variant="danger"
                                 className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
                                 size="sm"
-                                onClick={()=>{}}
-                              ><i className="ti ti-trash"></i></Button>
+                                onClick={() =>
+                                  detachDeviceFromEvent(event.event_id)
+                                }
+                              >
+                                <i className="ti ti-trash"></i>
+                              </Button>
                             </td>
                           </tr>
                         ))}
@@ -104,10 +153,7 @@ export default function manageDeviceEvents({
           <button className="btn btn-secondary" onClick={onClose}>
             Close
           </button>
-          <button
-            className="btn btn-primary"
-            onClick={() => alert("Save changes")}
-          >
+          <button className="btn btn-primary" onClick={() => {}}>
             Save Changes
           </button>
         </Modal.Footer>
