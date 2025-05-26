@@ -90,7 +90,6 @@ export async function updateDeviceProperties(
   vin_number: String,
   car_type: String
 ) {
-    
   try {
     const deviceData = {
       data: {
@@ -108,6 +107,23 @@ export async function updateDeviceProperties(
     const response = await customAxios.post(
       "devices/update/properties",
       deviceData
+    );
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+
+export async function detachDeviceFromEvents(
+  deviceId: String,
+  eventId: String
+) {
+  try {
+    const response = await customAxios.put(
+      `devices/${deviceId}/events/${eventId}/remove`,
+      {}
     );
     if (response) {
       return response;

@@ -6,6 +6,7 @@ import {
 } from "../../services/UnitsService";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
+import { FaBoxOpen } from "react-icons/fa";
 interface ManageGeozonesProps {
   isModalOpen: boolean;
   onClose: () => void;
@@ -24,10 +25,14 @@ export default function manageGeozones({
       const response = await getUnitsGeofence(deviceId);
       if (response) {
         setDeviceGeofences(response.data);
-        console.log("Fetched Geofences:", response.data);
       }
     } catch (error) {
-      console.error("Error fetching devices:", error);
+      Swal.fire({
+        title: "Error",
+        text:
+          error instanceof Error ? error.message : "An unknown error occurred",
+        icon: "error",
+      });
     }
   }, []);
 
@@ -64,10 +69,10 @@ export default function manageGeozones({
               pauseOnHover: true,
             });
           }
-          //   // Simulate API call
-          //   setGeofenceList((prev) =>
-          //     prev.filter((geofence) => geofence.geozone_uid !== geofenceId)
-          //   );
+          // Simulate API call
+          // deviceGeofences((prev) =>
+          //   prev.filter((geofence) => geofence.geozone_uid !== geofenceId)
+          // );
         }
       } catch (error) {
         console.error("Error detaching device geofence:", error);
@@ -137,7 +142,12 @@ export default function manageGeozones({
                                 variant="danger"
                                 className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
                                 size="sm"
-                                onClick={() => detachDeviceFromGeofence(geofence.zone_uid, selectedDevice)}
+                                onClick={() =>
+                                  detachDeviceFromGeofence(
+                                    geofence.zone_uid,
+                                    selectedDevice
+                                  )
+                                }
                               >
                                 <i className="ti ti-trash"></i>
                               </Button>
@@ -147,6 +157,15 @@ export default function manageGeozones({
                       </tbody>
                     </Table>
                   </div>
+                  {deviceGeofences.length === 0 && (
+                    <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+                      <FaBoxOpen size={48} className="text-muted mb-3" />
+                      <h5>No Devices Found</h5>
+                      <p className="text-muted mb-4">
+                        Attach a device to a geofence to manage it.
+                      </p>
+                    </div>
+                  )}
                 </Card>
               </Col>
             </Row>
