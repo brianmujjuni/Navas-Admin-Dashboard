@@ -36,12 +36,13 @@ import {
   Row,
   Table,
 } from "react-bootstrap";
-import {  FaPerson } from "react-icons/fa6";
+import { FaPerson } from "react-icons/fa6";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import UpdateUnits from "./components/unints/updateUnits";
 
 import ManageGeozones from "./components/unints/manageGeozones";
+import ManageDeviceEvents from "./components/unints/manageDeviceEvents";
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
   //   { value: string; label: string }[]
@@ -52,15 +53,22 @@ function UnitListing() {
   // const [selectedUnit, setSelectedUnit] = useState<any>(null);
   const [selectedDevice, setSelectedDevice] = useState<any>({});
   const [isShowManageGeozones, setIsShowManageGeozones] = useState(false);
-  const [selectedDeviceGeo,setSelectedDeviceGeo] = useState("")
- 
+  const [selectedDeviceGeo, setSelectedDeviceGeo] = useState("");
+  const [isShowDeviceEventsModal, setIsShowDeviceEventsModal] = useState(false);
+  const [selectedEventsDevice, setSelectedEventsDevice] = useState<any>({});
+
   const handleShowOptions = () => {
     setShowOptions(!showOptions);
   };
   const handleManageGeofences = (deviceImei: string) => {
     setIsShowManageGeozones(true);
     setSelectedDeviceGeo(deviceImei);
-  }
+  };
+
+  const handleManageDeviceEvents = (deviceImei: string) => {
+    setIsShowDeviceEventsModal(true);
+    setSelectedEventsDevice(deviceImei);
+  };
 
   useEffect(() => {
     getAllConfigured_Units();
@@ -231,10 +239,8 @@ function UnitListing() {
         client,
         vin_number,
         car_type,
-        car_make
+        car_make,
       });
-     
-      
     },
     []
   );
@@ -427,14 +433,22 @@ function UnitListing() {
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
-                                <Dropdown.Item>
+                                <Dropdown.Item
+                                  onClick={() =>
+                                    handleManageDeviceEvents(unit.device_imei)
+                                  }
+                                >
                                   <FaBezierCurve className="me-1" size={16} />
                                   <span className="s-6 text">
                                     Manage Events
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
-                                <Dropdown.Item onClick={()=>handleManageGeofences(unit.device_imei)}>
+                                <Dropdown.Item
+                                  onClick={() =>
+                                    handleManageGeofences(unit.device_imei)
+                                  }
+                                >
                                   <FaBattleNet className="me-1" size={16} />
                                   <span className="s-6 text">
                                     Manage Geozones
@@ -480,6 +494,11 @@ function UnitListing() {
         isModalOpen={isShowManageGeozones}
         onClose={() => setIsShowManageGeozones(false)}
         selectedDevice={selectedDeviceGeo}
+      />
+      <ManageDeviceEvents
+        isModalOpen={isShowDeviceEventsModal}
+        onClose={() => setIsShowDeviceEventsModal(false)}
+        selectedDevice={selectedEventsDevice}
       />
     </>
   );

@@ -132,3 +132,15 @@ export async function detachDeviceFromEvents(
     throw Error(`err: ${(error as any).message}`);
   }
 }
+
+export async function getDeviceEvents(deviceId: string) {
+  
+  try {
+    const response = await customAxios.get(`devices/${deviceId}/events`);
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
