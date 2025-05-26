@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button, Card, Col, Modal, Row, Table } from "react-bootstrap";
-import { getUnitsGeofence } from "../../services/UnitsService";
-
+import {
+  detachDevicesFromGeozone,
+  getUnitsGeofence,
+} from "../../services/UnitsService";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 interface ManageGeozonesProps {
   isModalOpen: boolean;
   onClose: () => void;
@@ -31,6 +35,54 @@ export default function manageGeozones({
     fetchDevicesGeofences(selectedDevice);
   }, [selectedDevice, fetchDevicesGeofences]);
 
+  const detachDeviceFromGeofence = useCallback(
+    async (geozoneId: String, deviceImei: String) => {
+      try {
+        const result = await Swal.fire({
+          title: "Are you sure?",
+          text: "You won't be able to revert this!",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#fcba03",
+          cancelButtonColor: "#d33",
+          confirmButtonText: "Yes, detach it!",
+        });
+
+        if (result.isConfirmed) {
+          // Call the delete API here
+          const response = await detachDevicesFromGeozone(
+            geozoneId,
+            deviceImei
+          );
+          if (response) {
+            toast("Device detached successfully", {
+              type: "success",
+              position: "top-right",
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+            });
+          }
+          //   // Simulate API call
+          //   setGeofenceList((prev) =>
+          //     prev.filter((geofence) => geofence.geozone_uid !== geofenceId)
+          //   );
+        }
+      } catch (error) {
+        console.error("Error detaching device geofence:", error);
+        Swal.fire({
+          title: "Error",
+          text:
+            error instanceof Error
+              ? error.message
+              : "An unknown error occurred",
+          icon: "error",
+        });
+      }
+    },
+    []
+  );
   return (
     <>
       <Modal show={isModalOpen} onHide={onClose} centered size="lg">
@@ -74,7 +126,7 @@ export default function manageGeozones({
                         </tr>
                       </thead>
                       <tbody>
-                        {deviceGeofences.map((geofence,) => (
+                        {deviceGeofences.map((geofence) => (
                           <tr key={geofence.geozone_uid}>
                             <td className="ps-4">{geofence.zone_name}</td>
                             <td className="ps-4">
@@ -85,12 +137,7 @@ export default function manageGeozones({
                                 variant="danger"
                                 className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
                                 size="sm"
-                                onClick={() => {
-                                  // Handle detach action here
-                                  console.log(
-                                    `Detach geofence ${geofence.geozone_uid}`
-                                  );
-                                }}
+                                onClick={() => detachDeviceFromGeofence(geofence.zone_uid, selectedDevice)}
                               >
                                 <i className="ti ti-trash"></i>
                               </Button>
