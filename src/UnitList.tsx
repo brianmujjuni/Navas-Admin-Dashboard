@@ -36,11 +36,12 @@ import {
   Row,
   Table,
 } from "react-bootstrap";
-import { FaDeleteLeft, FaPerson } from "react-icons/fa6";
+import {  FaPerson } from "react-icons/fa6";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import UpdateUnits from "./components/unints/updateUnits";
-import { set } from "zod";
+
+import ManageGeozones from "./components/unints/manageGeozones";
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
   //   { value: string; label: string }[]
@@ -50,10 +51,16 @@ function UnitListing() {
   const [isShowEditModal, setIsShowEditModal] = useState(false);
   // const [selectedUnit, setSelectedUnit] = useState<any>(null);
   const [selectedDevice, setSelectedDevice] = useState<any>({});
-
+  const [isShowManageGeozones, setIsShowManageGeozones] = useState(false);
+  const [selectedDeviceGeo,setSelectedDeviceGeo] = useState("")
+ 
   const handleShowOptions = () => {
     setShowOptions(!showOptions);
   };
+  const handleManageGeofences = (deviceImei: string) => {
+    setIsShowManageGeozones(true);
+    setSelectedDeviceGeo(deviceImei);
+  }
 
   useEffect(() => {
     getAllConfigured_Units();
@@ -90,17 +97,6 @@ function UnitListing() {
         console.error("Error fetching units:", error);
       });
   }
-
-  const fetchDevicesGeofences = useCallback(async (deviceId: String) => {
-    try {
-      const response = await getUnitsGeofence(deviceId);
-      if (response) {
-        console.log("Devices in geofence:", response);
-      }
-    } catch (error) {
-      console.error("Error fetching devices:", error);
-    }
-  }, []);
 
   const blockDeviceAccess = useCallback(async (deviceImei: String) => {
     try {
@@ -438,7 +434,7 @@ function UnitListing() {
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
-                                <Dropdown.Item>
+                                <Dropdown.Item onClick={()=>handleManageGeofences(unit.device_imei)}>
                                   <FaBattleNet className="me-1" size={16} />
                                   <span className="s-6 text">
                                     Manage Geozones
@@ -479,6 +475,11 @@ function UnitListing() {
         selectedDevice={selectedDevice}
         isModalOpen={isShowEditModal}
         onClose={() => setIsShowEditModal(false)}
+      />
+      <ManageGeozones
+        isModalOpen={isShowManageGeozones}
+        onClose={() => setIsShowManageGeozones(false)}
+        selectedDevice={selectedDeviceGeo}
       />
     </>
   );

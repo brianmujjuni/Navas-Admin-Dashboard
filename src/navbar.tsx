@@ -112,6 +112,19 @@ function NavigationBar() {
                   <span className="menu-text">Users</span>
                 </Nav.Link>
               </Nav.Item>
+              <Nav.Item className="nav-item">
+                <Nav.Link
+                  className={`nav-link ${
+                    isActive("/user-management") ? "active-route" : ""
+                  }`}
+                  href="/user-management"
+                >
+                  <span className="menu-icon">
+                    <i className="ti ti-users-group"></i>
+                  </span>
+                  <span className="menu-text">Clients</span>
+                </Nav.Link>
+              </Nav.Item>
 
               <NavDropdown
                 title={

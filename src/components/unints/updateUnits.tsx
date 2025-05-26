@@ -84,7 +84,7 @@ export default function updateUnits({
             <Row md={12}>
               <Col md={4}>
                 <Form.Group controlId="formDeviceName">
-                  <Form.Label>Device Name {deviceName}</Form.Label>
+                  <Form.Label>Device Name </Form.Label>
                   <Form.Control
                     value={deviceName}
                     onChange={(e) => setDeviceName(e.target.value)}
