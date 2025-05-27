@@ -115,14 +115,27 @@ function NavigationBar() {
               <Nav.Item className="nav-item">
                 <Nav.Link
                   className={`nav-link ${
-                    isActive("/user-management") ? "active-route" : ""
+                    isActive("/clients-management") ? "active-route" : ""
                   }`}
-                  href="/user-management"
+                  href="/clients-management"
                 >
                   <span className="menu-icon">
                     <i className="ti ti-users-group"></i>
                   </span>
                   <span className="menu-text">Clients</span>
+                </Nav.Link>
+              </Nav.Item>
+              <Nav.Item className="nav-item">
+                <Nav.Link
+                  className={`nav-link ${
+                    isActive("/assets-management") ? "active-route" : ""
+                  }`}
+                  href="/assets-management"
+                >
+                  <span className="menu-icon">
+                    <i className="ti ti-users-group"></i>
+                  </span>
+                  <span className="menu-text">Assets</span>
                 </Nav.Link>
               </Nav.Item>
 
