@@ -14,7 +14,7 @@ export async function getClients(clientId: string) {
   }
 }
 
-export async function createClient(
+export async function createNewClient(
   clientName: string,
   clientEmail: string,
   clientOwner: string
