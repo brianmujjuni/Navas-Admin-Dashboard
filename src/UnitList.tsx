@@ -43,6 +43,7 @@ import UpdateUnits from "./components/unints/updateUnits";
 
 import ManageGeozones from "./components/unints/manageGeozones";
 import ManageDeviceEvents from "./components/unints/manageDeviceEvents";
+import ConfigsProperties from "./components/unints/configsProperties";
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
   //   { value: string; label: string }[]
@@ -53,6 +54,7 @@ function UnitListing() {
   // const [selectedUnit, setSelectedUnit] = useState<any>(null);
   const [selectedDevice, setSelectedDevice] = useState<any>({});
   const [isShowManageGeozones, setIsShowManageGeozones] = useState(false);
+  const [isShowConfigsProperties, setIsShowConfigsProperties] = useState(false);
   const [selectedDeviceGeo, setSelectedDeviceGeo] = useState("");
   const [isShowDeviceEventsModal, setIsShowDeviceEventsModal] = useState(false);
   const [selectedEventsDevice, setSelectedEventsDevice] = useState<any>({});
@@ -70,6 +72,9 @@ function UnitListing() {
     setSelectedEventsDevice(deviceImei);
   };
 
+  const handleConfigsProperties = () => {
+    setIsShowConfigsProperties(true);
+  };
   useEffect(() => {
     getAllConfigured_Units();
   }, []);
@@ -404,7 +409,7 @@ function UnitListing() {
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
-                                <Dropdown.Item>
+                                <Dropdown.Item onClick={()=>handleConfigsProperties()}>
                                   <FaCog className="me-1" size={16} />
                                   <span className="fs-6 text  ">
                                     Configs & Properties
@@ -499,6 +504,11 @@ function UnitListing() {
         isModalOpen={isShowDeviceEventsModal}
         onClose={() => setIsShowDeviceEventsModal(false)}
         selectedDevice={selectedEventsDevice}
+      />
+      <ConfigsProperties
+        isModalOpen={isShowConfigsProperties} // This should be controlled by your state
+        onClose={() => setIsShowConfigsProperties(false)} // Define your close handler
+        
       />
     </>
   );
