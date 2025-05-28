@@ -27,12 +27,12 @@ export default function manageGeozones({
         setDeviceGeofences(response.data);
       }
     } catch (error) {
-      Swal.fire({
-        title: "Error",
-        text:
-          error instanceof Error ? error.message : "An unknown error occurred",
-        icon: "error",
-      });
+      // Swal.fire({
+      //   title: "Error",
+      //   text:
+      //     error instanceof Error ? error.message : "An unknown error occurred",
+      //   icon: "error",
+      // });
     }
   }, []);
 

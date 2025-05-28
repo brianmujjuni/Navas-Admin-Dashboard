@@ -32,10 +32,10 @@ export default function ManageDeviceEvents({
         setDeviceEvents(response.data);
       }
     } catch (error) {
-      toast("Failed to fetch device events", {
-        type: "error",
-        position: "top-right",
-      });
+      // toast("Failed to fetch device events", {
+      //   type: "error",
+      //   position: "top-right",
+      // });
       console.error("Error fetching device events:", error);
     } finally {
       setIsLoading(false);

@@ -1,6 +1,8 @@
 import customAxios from "../custom-axios";
+import { getCookie } from "./UserService";
 
-export async function getClients(clientId: string) {
+export async function getClients() {
+    const clientId = getCookie("_stl_ggl_ctp") || ""
   try {
     const response = await customAxios.get(`clients/${clientId}/all`);
 

@@ -6,6 +6,7 @@ import ClientList from "./clientsList";
 import CreateClient from "./createClient";
 
 export default function clients() {
+  
   return (
     <div className="wrapper d-flex flex-column min-vh-100">
       <Header />
@@ -14,10 +15,10 @@ export default function clients() {
       <Container fluid className="mt-2">
         <Row md={12} className="justify-content-center">
           <Col md={6}>
-          <ClientList/>
+            <ClientList />
           </Col>
           <Col md={6}>
-            <CreateClient/>
+            <CreateClient />
           </Col>
         </Row>
       </Container>

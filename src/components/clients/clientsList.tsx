@@ -1,8 +1,28 @@
-
+import { useCallback, useEffect, useState } from "react";
 import { Card, Col, Form, InputGroup, Row, Table } from "react-bootstrap";
 import { FaSearch } from "react-icons/fa";
+import { getClients } from "../../services/ClientsService";
 
 export default function clientsList() {
+  const [clients, setClients] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setIsLoading(true);
+        const response = await getClients();
+        if (response) {
+          console.log("woooooo", response.data);
+          setClients(response.data);
+        }
+      } catch (error) {
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
   return (
     <Col
       md={12}
@@ -42,11 +62,15 @@ export default function clientsList() {
                     <tr>
                       <th className="ps-4 py-3 text-nowrap">Client Name</th>
                       <th className="py-3 text-nowrap">Client Email</th>
-                      
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="align-middle"></tr>
+                    {clients.map((client) => (
+                      <tr key={client.client_uid} className="align-middle">
+                        <td>{client.client_name}</td>
+                        <td>{client.client_email}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </Table>
               </div>
