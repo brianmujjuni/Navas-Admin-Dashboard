@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   Card,
@@ -13,6 +13,12 @@ import CreateAssets from "./createAssets";
 
 export default function assetsList() {
   const [isShowModal, setIshowModal] = useState(false);
+  const [assets,setAssets] = useState<any[]>([]);
+    
+  useEffect(()=>{
+
+  },[]);
+
   return (
     <>
       <Col

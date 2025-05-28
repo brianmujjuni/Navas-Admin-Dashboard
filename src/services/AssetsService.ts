@@ -1,6 +1,13 @@
 import customAxios from "../custom-axios";
+import { getCookie } from "./UserService";
 
-export async function createAsset(asset_model: string, unit_vendor: string, unit_imei: string, client: string, service_provider: string) {
+export async function createAsset(
+  asset_model: string,
+  unit_vendor: string,
+  unit_imei: string,
+  client: string,
+  service_provider: string
+) {
   try {
     const deviceData = {
       data: {
@@ -20,6 +27,23 @@ export async function createAsset(asset_model: string, unit_vendor: string, unit
   }
 }
 
+export async function fecthAssets() {
+  try {
+    const assetParams = {
+      data: {
+        data_level: "service_provider",
+        account_uid: getCookie("_stl_ggl_ctp") || "",
+      },
+    };
+    const response = await customAxios.post(`devices/assets`, assetParams);
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+
 export async function createSimCard() {
   try {
     const deviceData = {
@@ -30,7 +54,10 @@ export async function createSimCard() {
         simcard_owner_parent: "sentinel",
       },
     };
-    const response = await customAxios.post(`devices/simcards/create`, deviceData);
+    const response = await customAxios.post(
+      `devices/simcards/create`,
+      deviceData
+    );
     if (response) {
       return response;
     }
