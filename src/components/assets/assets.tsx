@@ -2,16 +2,11 @@ import { Container } from "react-bootstrap";
 import Header from "../../header";
 import NavigationBar from "../../navbar";
 import SearchSystem from "../../search_system";
-import React, { useState } from "react";
+import  { useState } from "react";
 import { Tab, Nav, Row, Col } from "react-bootstrap";
-import {
-  FiHome,
-  FiUser,
-  FiSettings,
-  FiBell,
-  FiMessageSquare,
-} from "react-icons/fi";
+import SimCardList from "./simCard/simCardList";
 import AssetList from "./assetsList";
+import { FaRss, FaSpaceShuttle } from "react-icons/fa";
 export default function assets() {
   const [activeKey, setActiveKey] = useState("home");
 
@@ -36,9 +31,9 @@ export default function assets() {
                       eventKey="home"
                       className="d-flex align-items-center py-3"
                     >
-                      <FiHome
+                      <FaSpaceShuttle
                         size={24}
-                        className="me-3 rounded bg-light p-2"
+                        className="me-3 fs-18 rounded bg-light p-2"
                         style={{ width: "48px", height: "48px" }}
                       />
                       <span className="fs-5 fw-medium">Assets Management</span>
@@ -49,9 +44,9 @@ export default function assets() {
                       eventKey="profile"
                       className="d-flex align-items-center py-3"
                     >
-                      <FiUser
+                      <FaRss 
                         size={24}
-                        className="me-3 rounded bg-light p-2"
+                        className="me-3 fs-18 rounded bg-light p-2"
                         style={{ width: "48px", height: "48px" }}
                       />
                       <span className="fs-5 fw-medium">SimCard Management</span>
@@ -67,10 +62,7 @@ export default function assets() {
                   </Tab.Pane>
                   <Tab.Pane eventKey="profile">
                     <h4>SimCard Management</h4>
-                    <p className="text-muted">
-                      Manage your personal information and account settings.
-                    </p>
-                    {/* Add profile content here */}
+                    <SimCardList/>
                   </Tab.Pane>
                 </Tab.Content>
               </Col>

@@ -9,6 +9,20 @@ export async function createAsset(
   service_provider: string
 ) {
   try {
+    console.log(
+      `Creating asset with model: ${asset_model}, vendor: ${unit_vendor}, imei: ${unit_imei}, client: ${client}, service provider: ${service_provider}`
+    );
+    // Ensure all parameters are provided
+    if (
+      !asset_model ||
+      !unit_vendor ||
+      !unit_imei ||
+      !client ||
+      !service_provider
+    ) {
+      throw new Error("All parameters are required to create an asset.");
+    }
+    // Prepare the data object for the request
     const deviceData = {
       data: {
         asset_model: asset_model,
