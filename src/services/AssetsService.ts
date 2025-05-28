@@ -31,11 +31,11 @@ export async function fecthAssets() {
   try {
     const assetParams = {
       data: {
-        data_level: "service_provider",
+        data_level: "inhouse",
         account_uid: getCookie("_stl_ggl_ctp") || "",
       },
     };
-    const response = await customAxios.post(`devices/assets`, assetParams);
+    const response = await customAxios.post(`devices/all`, assetParams);
     if (response) {
       return response;
     }

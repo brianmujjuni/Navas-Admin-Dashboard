@@ -34,7 +34,7 @@ export default function createAssets({ isModalOpen, onClose }: createAssets) {
       assetModal: "",
       unitVendor: "",
       unitImei: "",
-      client: "",
+      client: "MzE1MTA0NzM2NDA3NDU5ODkx",
       serviceProvider: getCookie("_stl_ggl_ctp") || "",
     },
   });
@@ -82,7 +82,7 @@ export default function createAssets({ isModalOpen, onClose }: createAssets) {
       assetModal: "",
       unitVendor: "",
       unitImei: "",
-      client: "",
+      client: "MzE1MTA0NzM2NDA3NDU5ODkx",
       serviceProvider: getCookie("_stl_ggl_ctp") || "",
     });
   };
@@ -156,6 +156,7 @@ export default function createAssets({ isModalOpen, onClose }: createAssets) {
                 <Form.Group controlId="formDeviceName">
                   <Form.Label>Client</Form.Label>
                   <Form.Control
+                  
                     type="text"
                     placeholder="Client"
                     required
@@ -174,7 +175,7 @@ export default function createAssets({ isModalOpen, onClose }: createAssets) {
                   <Form.Label>Service Provider</Form.Label>
                   <Form.Control
                     type="text"
-                    placeholder="Sevice Provider"
+                    placeholder="Service Provider"
                     disabled
                     required
                     value={getCookie("_stl_ggl_ctp") || ""}

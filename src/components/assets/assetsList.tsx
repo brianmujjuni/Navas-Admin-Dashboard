@@ -10,14 +10,26 @@ import {
 } from "react-bootstrap";
 import { FaMedrt, FaSearch } from "react-icons/fa";
 import CreateAssets from "./createAssets";
+import { fecthAssets } from "../../services/AssetsService";
+import { set } from "zod";
 
 export default function assetsList() {
   const [isShowModal, setIshowModal] = useState(false);
-  const [assets,setAssets] = useState<any[]>([]);
-    
-  useEffect(()=>{
+  const [assets, setAssets] = useState<any[]>([]);
 
-  },[]);
+  useEffect(() => {
+    const fetchAssets = async () => {
+      try {
+        // Simulate fetching assets data
+        const response = await fecthAssets(); // Replace with your actual API endpoint
+        console.log("Assets fetched:", response.data);
+        setAssets(response.data);
+      } catch (error) {
+        console.error("Error fetching assets:", error);
+      }
+    };
+    fetchAssets();
+  }, []);
 
   return (
     <>
@@ -47,7 +59,10 @@ export default function assetsList() {
                           aria-label="Search devices"
                         />
                       </InputGroup>
-                      <Button className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2" onClick={() => setIshowModal(true)}>
+                      <Button
+                        className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
+                        onClick={() => setIshowModal(true)}
+                      >
                         <FaMedrt className="" size={20} />
                       </Button>
                     </div>
@@ -65,20 +80,29 @@ export default function assetsList() {
                         <th className="ps-4 py-3 text-nowrap">Asset Model</th>
                         <th className="ps-4 py-3 text-nowrap">Unit Vendor</th>
                         <th className="pe-4 py-3 text-end">Unit IMEI</th>
-                        <th className="pe-4 py-3 text-end">Client</th>
+                        <th className="pe-4 py-3 text-end">Billing Status</th>
                         <th className="pe-4 py-3 text-end">Service Provider</th>
+                        <th className="pe-4 py-3 text-end">Date Created</th>
                       </tr>
                     </thead>
                     <tbody>
                       {/* Example data, replace with actual data */}
-                      <tr>
-                        <td className="ps-4">Model A</td>
-                        <td className="ps-4">Vendor X</td>
-                        <td className="pe-4 text-end">123456789012345</td>
-                        <td className="pe-4 text-end">Client 1</td>
-                        <td className="pe-4 text-end">Provider Y</td>
-                      </tr>
-                      {/* Repeat for more assets */}
+                      {assets.map((asset, index) => (
+                        <tr key={index} className="shadow-sm align-middle bg-white rounded-3">
+                          <td className="ps-4">{asset.device_hardware}</td>
+                          <td className="ps-4">{asset.device_vendor}</td>
+                          <td className="pe-4 text-end">{asset.device_imei}</td>
+                          <td className="pe-4 text-end">
+                            {asset.billing_status}
+                          </td>
+                          <td className="pe-4 text-end">
+                            {asset.service_provider}
+                          </td>
+                          <td className="pe-4 text-end">
+                            {new Date(asset.date_created).toLocaleDateString()}
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </Table>
                 </div>
@@ -87,7 +111,10 @@ export default function assetsList() {
           </Col>
         </Row>
       </Col>
-      <CreateAssets isModalOpen={isShowModal} onClose={()=>setIshowModal(false)}/>
+      <CreateAssets
+        isModalOpen={isShowModal}
+        onClose={() => setIshowModal(false)}
+      />
     </>
   );
 }
