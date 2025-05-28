@@ -24,20 +24,6 @@ function NavigationBar() {
                   </a>
                 </li>
 
-                <li className="nav-item">
-                  <a
-                    className="nav-link"
-                    href="/tracks"
-                    id="topnav-pages"
-                    role="button"
-                  >
-                    <span className="menu-icon">
-                      <i className="ti ti-antenna"></i>
-                    </span>
-                    <span className="menu-text">History</span>
-                  </a>
-                </li>
-
                 {/* <li className="nav-item">
                   <a
                     className="nav-link"
@@ -77,6 +63,20 @@ function NavigationBar() {
                       <i className="ti ti-fence"></i>
                     </span>
                     <span className="menu-text">Geofence</span>
+                  </a>
+                </li>
+
+                <li className="nav-item">
+                  <a
+                    className="nav-link"
+                    href="/spartan-ai"
+                    id="topnav-pages"
+                    role="button"
+                  >
+                    <span className="menu-icon">
+                      <i className="ti ti-robot"></i>
+                    </span>
+                    <span className="menu-text">Spartan-AI</span>
                   </a>
                 </li>
 
@@ -132,7 +132,7 @@ function NavigationBar() {
                     <span className="menu-icon">
                       <i className="ti ti-bell"></i>
                     </span>
-                    <span className="menu-text">Events</span>
+                    <span className="menu-text">Alerts</span>
                   </a>
                 </li>
 

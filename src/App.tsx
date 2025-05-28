@@ -9,6 +9,7 @@ import Geofence from "./components/geofence/geofence";
 import Drivers from "./components/drivers/drivers";
 import Users from "./components/users/users";
 import EventsManagement from "./eventsList";
+import SpartanAI from "./spartan-ai";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/drivers" element={<Drivers />} />
         <Route path="/user-management" element={<Users />} />
         <Route path="/events-management" element={<EventsManagement />} />
+        <Route path="/spartan-ai" element={<SpartanAI />} />
       </Routes>
     </BrowserRouter>
   );
