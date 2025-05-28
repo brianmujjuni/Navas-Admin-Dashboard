@@ -88,7 +88,7 @@ export default function assetsList() {
                     <tbody>
                       {/* Example data, replace with actual data */}
                       {assets.map((asset, index) => (
-                        <tr key={index} className="shadow-sm align-middle bg-white rounded-3">
+                        <tr key={index} className="shadow-sm align-middle bg-white rounded-3 ">
                           <td className="ps-4">{asset.device_hardware}</td>
                           <td className="ps-4">{asset.device_vendor}</td>
                           <td className="pe-4 text-end">{asset.device_imei}</td>

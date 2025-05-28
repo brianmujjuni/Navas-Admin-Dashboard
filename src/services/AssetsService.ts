@@ -65,3 +65,52 @@ export async function createSimCard() {
     throw Error(`err: ${(error as any).message}`);
   }
 }
+
+export async function fetchSimCards() {
+  try {
+    const response = await customAxios.get(`devices/simcards/all`);
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+
+export async function deleteSimCard(simcard_uid: string) {
+  try {
+    const response = await customAxios.delete(
+      `devices/simcards/${simcard_uid}/delete`
+    );
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
+
+export async function updateSimCard(
+  simcard_uid: string,
+  simcard_number: string,
+  telecom: string
+) {
+  try {
+    const deviceData = {
+      data: {
+        simcard_uid: simcard_uid,
+        simcard_number: simcard_number,
+        telecom: telecom,
+      },
+    };
+    const response = await customAxios.put(
+      `devices/simcards/${simcard_uid}/update`,
+      deviceData
+    );
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    throw Error(`err: ${(error as any).message}`);
+  }
+}
