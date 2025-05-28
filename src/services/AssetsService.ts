@@ -1,14 +1,14 @@
 import customAxios from "../custom-axios";
 
-export async function createAsset() {
+export async function createAsset(asset_model: string, unit_vendor: string, unit_imei: string, client: string, service_provider: string) {
   try {
     const deviceData = {
       data: {
-        asset_model: "hcv5",
-        unit_vendor: "ruptela",
-        unit_imei: "863192057866668",
-        client: "0200290243",
-        service_provider: "NTI5NjAwODAxMTI2MjIyODA=",
+        asset_model: asset_model,
+        unit_vendor: unit_vendor,
+        unit_imei: unit_imei,
+        client: client,
+        service_provider: service_provider,
       },
     };
     const response = await customAxios.post(`devices/create`, deviceData);

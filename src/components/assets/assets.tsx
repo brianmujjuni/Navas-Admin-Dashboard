@@ -11,6 +11,7 @@ import {
   FiBell,
   FiMessageSquare,
 } from "react-icons/fi";
+import AssetList from "./assetsList";
 export default function assets() {
   const [activeKey, setActiveKey] = useState("home");
 
@@ -30,7 +31,7 @@ export default function assets() {
             <Row>
               <Col sm={3}>
                 <Nav variant="pills" className="flex-column">
-                  <Nav.Item className="">
+                  <Nav.Item className="rounded-3 shadow-sm">
                     <Nav.Link
                       eventKey="home"
                       className="d-flex align-items-center py-3"
@@ -59,13 +60,9 @@ export default function assets() {
                 </Nav>
               </Col>
               <Col sm={9}>
-                <Tab.Content className="p-4 border rounded">
+                <Tab.Content className="p-4  ">
                   <Tab.Pane eventKey="home">
-                    <h4>Assets Management</h4>
-                    <p className="text-muted">
-                      Welcome back! Here's what's happening with your account
-                      today.
-                    </p>
+                    <AssetList/>
                     {/* Add dashboard content here */}
                   </Tab.Pane>
                   <Tab.Pane eventKey="profile">
