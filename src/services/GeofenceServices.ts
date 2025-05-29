@@ -47,9 +47,9 @@ export async function updateGeozones(
 ) {
   const geozoneData = {
     data: {
-      geozone_name: geozoneName,
-      geozone_decription: geozoneDescription,
-      geozone_points: geozonePoints,
+      new_geozone_name: geozoneName,
+      new_geozone_decription: geozoneDescription,
+      new_geozone_points: geozonePoints,
     },
   };
   try {

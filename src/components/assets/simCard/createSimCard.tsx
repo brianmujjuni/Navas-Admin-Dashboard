@@ -131,11 +131,9 @@ export default function createSimCard({
                     {...register("telecom")}
                   >
                     <option value="">Select Telecom</option>
-                    <option value="MTN">MTN</option>
-                    <option value="Airtel">Airtel</option>
-                    <option value="Glo">Glo</option>
-                    <option value="9mobile">9mobile</option>
-                    <option value="Other">Other</option>
+                    <option value="mtn_ug">MTN Uganda</option>
+                    <option value="airtel_ug">Airtel Uganda</option>
+                    <option value="Other">Other Telecom Networks</option>
                   </Form.Select>
                   <Form.Control.Feedback type="invalid">
                     {errors.telecom?.message}

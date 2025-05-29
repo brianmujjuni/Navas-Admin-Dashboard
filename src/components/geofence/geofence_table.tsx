@@ -40,6 +40,7 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
   const [userLoggedIn, setUserLoggedIn] = useState<string | null>(null);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [clickedGeofence, setClickedGeofence] = useState<string | null>(null);
 
   useCallback(() => {
     setUserLoggedIn(getCookie("_stl_ggl_ctc") || "");
@@ -51,6 +52,7 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
     try {
       const geofenceOwner = getCookie("_stl_ggl_ctc") || "";
       const response = await getGeozones(geofenceOwner);
+      console.log("Geofences fetched:", response.data);
       if (!response) {
         Swal.fire({
           title: "Error",
@@ -84,11 +86,15 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
     fetchGeofences();
   }, [fetchGeofences]);
 
-  const handleRadioChange = (geofenceId: string) => {
+  const handleRadioChange = (geofenceId: string,geozoneCordinates: string) => {
+    // Fetch devices associated with the selected geofence
+    // console.log("Selected geofence coordinates:", geozoneCordinates);
+    const geozonePointsArray = JSON.parse(geozoneCordinates) as [number, number][];
+    console.log("Parsed geofence coordinates:", geozonePointsArray);
     setSelectedGeofence(geofenceId);
   };
 
-  const handleCheckboxChange = (geofenceId: string) => {
+  const handleCheckboxChange = (geofenceId: string,) => {
     setCheckedGeofences((prev) => {
       const newSet = new Set(prev);
       if (newSet.has(geofenceId)) {
@@ -201,7 +207,7 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
                     type="radio"
                     name="geofenceRadio"
                     checked={selectedGeofence === geofence.geozone_uid}
-                    onChange={() => handleRadioChange(geofence.geozone_uid)}
+                    onChange={() => handleRadioChange(geofence.geozone_uid, geofence.geozone_points)}
                     id={`radio-${geofence.geozone_uid}`}
                   />
                 </div>

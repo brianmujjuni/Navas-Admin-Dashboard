@@ -30,6 +30,7 @@ export function GoogleMapPolygonDrawer({
   defaultCenter,
   defaultZoom,
   onPolygonsChange,
+
   handleIsDrawing,
   initialPolygonData
 }: GoogleMapPolygonDrawerProps) {
@@ -120,6 +121,7 @@ export function GoogleMapPolygonDrawer({
     setPolygons((prev) => {
       const updatedPolygons = [...prev, newPolygon];
       onPolygonsChange(updatedPolygons);
+      
       return updatedPolygons;
     });
 
@@ -139,6 +141,7 @@ export function GoogleMapPolygonDrawer({
       drawingManagerRef.current.setDrawingMode(
         google.maps.drawing.OverlayType.POLYGON
       );
+      
       setIsDrawing(true);
       handleIsDrawing(true);
       setIsEditing(false);
@@ -157,6 +160,7 @@ export function GoogleMapPolygonDrawer({
 
   // Start editing a polygon
   const startEditing = useCallback((polygonId: string) => {
+    initialPolygonData = []
     setIsEditing(true);
     setSelectedPolygon(polygonId);
     setIsDrawing(false);
@@ -190,7 +194,10 @@ export function GoogleMapPolygonDrawer({
         const point = polygonPath.getAt(i);
         paths.push({ lat: point.lat(), lng: point.lng() });
       }
+      console.log("Updated paths:", paths);
+      // onPolygonsChange(paths);
 
+      
       // Update polygon data
       setPolygons((prev) =>
         prev.map((p) => {

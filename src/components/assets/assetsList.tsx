@@ -80,7 +80,7 @@ export default function assetsList() {
                         <th className="ps-4 py-3 text-nowrap">Asset Model</th>
                         <th className="ps-4 py-3 text-nowrap">Unit Vendor</th>
                         <th className="pe-4 py-3 text-end">Unit IMEI</th>
-                        <th className="pe-4 py-3 text-end">Billing Status</th>
+                        <th className="pe-4 py-3 text-end">Device Status</th>
                         <th className="pe-4 py-3 text-end">Service Provider</th>
                         <th className="pe-4 py-3 text-end">Date Created</th>
                       </tr>
@@ -95,8 +95,8 @@ export default function assetsList() {
                           <td className="ps-4">{asset.device_hardware}</td>
                           <td className="ps-4">{asset.device_vendor}</td>
                           <td className="pe-4 text-end">{asset.device_imei}</td>
-                          <td className="pe-4 text-end">
-                            {asset.billing_status}
+                          <td className="pe-4 text-end text-uppercase">
+                            {asset.device_status}
                           </td>
                           <td className="pe-4 text-end">
                             {asset.service_provider}

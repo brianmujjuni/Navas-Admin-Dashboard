@@ -137,7 +137,7 @@ const Geofence = () => {
     setGeofencesToDraw(
       fetchedGeofences.map((geofence) => geofence.geozone_points)
     );
-    console.log("....", geofencesToDraw);
+    console.log("....", geofencesToDraw[0]);
   }, [fetchedGeofences]);
 
   // console.log("Fetched:", fetchedGeofences);
@@ -242,7 +242,7 @@ const Geofence = () => {
                     defaultZoom={defaultZoom}
                     onPolygonsChange={getGeofences}
                     handleIsDrawing={handleIsDrawing}
-                    initialPolygonData={apiPolygonData}
+                    initialPolygonData={geofencesToDraw[0]}
                   />
                 </Card.Body>
               </Card>
