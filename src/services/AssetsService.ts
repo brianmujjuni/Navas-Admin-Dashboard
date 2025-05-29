@@ -58,14 +58,23 @@ export async function fecthAssets() {
   }
 }
 
-export async function createSimCard() {
+export async function saveSimCard(
+  telecom: string,
+  simcard_number: string,
+  simcard_owner: string,
+  simcard_owner_parent: string
+) {
+  // Ensure all parameters are provided
+  if (!telecom || !simcard_number) {
+    throw new Error("Both telecom and simcard number are required.");
+  }
   try {
     const deviceData = {
       data: {
-        telecom: "mtn_ke",
-        simcard_number: "254788575166",
-        simcard_owner: "MTU2Njc0MzM3MzA0OTc5MzE=",
-        simcard_owner_parent: "sentinel",
+        telecom: telecom,
+        simcard_number: simcard_number,
+        simcard_owner: simcard_owner,
+        simcard_owner_parent: simcard_owner_parent,
       },
     };
     const response = await customAxios.post(

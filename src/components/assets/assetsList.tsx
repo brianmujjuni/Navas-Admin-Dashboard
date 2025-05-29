@@ -8,7 +8,7 @@ import {
   Row,
   Table,
 } from "react-bootstrap";
-import { FaMedrt, FaSearch } from "react-icons/fa";
+import { FaBoxOpen, FaMedrt, FaSearch } from "react-icons/fa";
 import CreateAssets from "./createAssets";
 import { fecthAssets } from "../../services/AssetsService";
 import { set } from "zod";
@@ -88,7 +88,10 @@ export default function assetsList() {
                     <tbody>
                       {/* Example data, replace with actual data */}
                       {assets.map((asset, index) => (
-                        <tr key={index} className="shadow-sm align-middle bg-white rounded-3 ">
+                        <tr
+                          key={index}
+                          className="shadow-sm align-middle bg-white rounded-3 "
+                        >
                           <td className="ps-4">{asset.device_hardware}</td>
                           <td className="ps-4">{asset.device_vendor}</td>
                           <td className="pe-4 text-end">{asset.device_imei}</td>
@@ -106,6 +109,15 @@ export default function assetsList() {
                     </tbody>
                   </Table>
                 </div>
+                {assets.length === 0 && (
+                  <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+                    <FaBoxOpen size={48} className="text-muted mb-3" />
+                    <h5>No Devices Found</h5>
+                    <p className="text-muted mb-4">
+                      Add a new device to get started
+                    </p>
+                  </div>
+                )}
               </Card.Body>
             </Card>
           </Col>

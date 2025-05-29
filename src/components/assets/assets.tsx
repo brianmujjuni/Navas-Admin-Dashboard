@@ -2,7 +2,7 @@ import { Container } from "react-bootstrap";
 import Header from "../../header";
 import NavigationBar from "../../navbar";
 import SearchSystem from "../../search_system";
-import  { useState } from "react";
+import { useState } from "react";
 import { Tab, Nav, Row, Col } from "react-bootstrap";
 import SimCardList from "./simCard/simCardList";
 import AssetList from "./assetsList";
@@ -44,7 +44,7 @@ export default function assets() {
                       eventKey="profile"
                       className="d-flex align-items-center py-3"
                     >
-                      <FaRss 
+                      <FaRss
                         size={24}
                         className="me-3 fs-18 rounded bg-light p-2"
                         style={{ width: "48px", height: "48px" }}
@@ -57,12 +57,11 @@ export default function assets() {
               <Col sm={9}>
                 <Tab.Content className="p-4  ">
                   <Tab.Pane eventKey="home">
-                    <AssetList/>
+                    <AssetList />
                     {/* Add dashboard content here */}
                   </Tab.Pane>
                   <Tab.Pane eventKey="profile">
-                    <h4>SimCard Management</h4>
-                    <SimCardList/>
+                    <SimCardList />
                   </Tab.Pane>
                 </Tab.Content>
               </Col>
