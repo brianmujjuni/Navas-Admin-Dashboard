@@ -1,5 +1,10 @@
 import { useState, useCallback, useRef, useEffect } from "react";
-import { GoogleMap, useJsApiLoader, DrawingManager, Polygon } from "@react-google-maps/api";
+import {
+  GoogleMap,
+  useJsApiLoader,
+  DrawingManager,
+  Polygon,
+} from "@react-google-maps/api";
 import { Button } from "react-bootstrap";
 import { Trash2, Edit, Square, Save, X } from "lucide-react";
 
@@ -11,7 +16,7 @@ interface GoogleMapPolygonDrawerProps {
   defaultZoom: number;
   onPolygonsChange: (polygons: PolygonData[]) => void;
   handleIsDrawing: (isDrawing: boolean) => void;
-  initialPolygonData?: Array<Array<[number, number]>>; // Updated to handle multiple polygons
+  initialPolygonData?: Array<[number, number]>;
 }
 
 interface PolygonData {
@@ -33,7 +38,9 @@ export function GoogleMapPolygonDrawer({
   const [isEditing, setIsEditing] = useState(false);
   const [selectedPolygon, setSelectedPolygon] = useState<string | null>(null);
 
-  const drawingManagerRef = useRef<google.maps.drawing.DrawingManager | null>(null);
+  const drawingManagerRef = useRef<google.maps.drawing.DrawingManager | null>(
+    null
+  );
   const mapRef = useRef<google.maps.Map | null>(null);
   const polygonRefs = useRef<{ [key: string]: google.maps.Polygon }>({});
 
@@ -42,62 +49,45 @@ export function GoogleMapPolygonDrawer({
     libraries: libraries as any,
   });
 
-  // Helper function to generate random colors for polygons
-  const getRandomColor = () => {
-    const letters = '0123456789ABCDEF';
-    let color = '#';
-    for (let i = 0; i < 6; i++) {
-      color += letters[Math.floor(Math.random() * 16)];
-    }
-    return color;
-  };
-
-  // Convert third-party API data to polygon format
-  useEffect(() => {
-    if (initialPolygonData && initialPolygonData.length > 0) {
-      const initialPolygons = initialPolygonData.map((polygonCoords, index) => {
-        const convertedPaths = polygonCoords.map(([lng, lat]) => ({ lat, lng }));
-        
-        return {
-          id: `polygon-${Date.now()}-${index}`,
-          paths: convertedPaths,
-          options: {
-            fillColor: getRandomColor(),
-            fillOpacity: 0.5,
-            strokeColor: "#2563EB",
-            strokeOpacity: 1,
-            strokeWeight: 2,
-            clickable: true,
-            draggable: false,
-            editable: false,
-            zIndex: 1,
-          },
-        };
-      });
-
-      setPolygons(initialPolygons);
-      onPolygonsChange(initialPolygons);
-      
-      // Adjust map view to show all polygons if they exist
-      if (mapRef.current && initialPolygons.length > 0) {
-        const bounds = new window.google.maps.LatLngBounds();
-        initialPolygons.forEach(polygon => {
-          polygon.paths.forEach(path => bounds.extend(path));
-        });
-        mapRef.current.fitBounds(bounds);
-      }
-    }
-  }, [initialPolygonData]);
-
   // Save map instance
   const onMapLoad = useCallback((map: google.maps.Map) => {
     mapRef.current = map;
   }, []);
 
   // Save drawing manager instance
-  const onDrawingManagerLoad = useCallback((drawingManager: google.maps.drawing.DrawingManager) => {
-    drawingManagerRef.current = drawingManager;
-  }, []);
+  const onDrawingManagerLoad = useCallback(
+    (drawingManager: google.maps.drawing.DrawingManager) => {
+      drawingManagerRef.current = drawingManager;
+    },
+    []
+  );
+
+    // Convert third-party API data to polygon format
+  useEffect(() => {
+    if (initialPolygonData && initialPolygonData.length > 0) {
+      const convertedPaths = initialPolygonData.map(([lng, lat]) => ({ lat, lng }));
+      
+      const initialPolygon: PolygonData = {
+        id: `polygon-${Date.now()}`,
+        paths: convertedPaths,
+        options: {
+          fillColor: "#3B82F6",
+          fillOpacity: 0.5,
+          strokeColor: "#2563EB",
+          strokeOpacity: 1,
+          strokeWeight: 2,
+          clickable: true,
+          draggable: false,
+          editable: false,
+          zIndex: 1,
+        },
+      };
+
+      setPolygons([initialPolygon]);
+    }
+  }, [initialPolygonData]);
+
+
 
   // Handle polygon complete event
   const onPolygonComplete = useCallback((polygon: google.maps.Polygon) => {
@@ -109,13 +99,12 @@ export function GoogleMapPolygonDrawer({
       const point = polygonPath.getAt(i);
       paths.push({ lat: point.lat(), lng: point.lng() });
     }
-
     // Create new polygon data
     const newPolygon: PolygonData = {
       id: `polygon-${Date.now()}`,
       paths,
       options: {
-        fillColor: getRandomColor(),
+        fillColor: "#3B82F6",
         fillOpacity: 0.5,
         strokeColor: "#2563EB",
         strokeOpacity: 1,
@@ -141,20 +130,21 @@ export function GoogleMapPolygonDrawer({
     if (drawingManagerRef.current) {
       drawingManagerRef.current.setDrawingMode(null);
       setIsDrawing(false);
-      handleIsDrawing(false);
     }
-  }, [onPolygonsChange, handleIsDrawing]);
+  }, []);
 
   // Start drawing mode
   const startDrawing = useCallback(() => {
     if (drawingManagerRef.current) {
-      drawingManagerRef.current.setDrawingMode(google.maps.drawing.OverlayType.POLYGON);
+      drawingManagerRef.current.setDrawingMode(
+        google.maps.drawing.OverlayType.POLYGON
+      );
       setIsDrawing(true);
       handleIsDrawing(true);
       setIsEditing(false);
       setSelectedPolygon(null);
     }
-  }, [handleIsDrawing]);
+  }, []);
 
   // Cancel drawing mode
   const cancelDrawing = useCallback(() => {
@@ -163,20 +153,19 @@ export function GoogleMapPolygonDrawer({
       setIsDrawing(false);
       handleIsDrawing(false);
     }
-  }, [handleIsDrawing]);
+  }, []);
 
   // Start editing a polygon
   const startEditing = useCallback((polygonId: string) => {
     setIsEditing(true);
     setSelectedPolygon(polygonId);
     setIsDrawing(false);
-    handleIsDrawing(false);
 
     if (drawingManagerRef.current) {
       drawingManagerRef.current.setDrawingMode(null);
     }
 
-    // Make all polygons non-editable except the selected one
+    // Make all polygons non-editable
     setPolygons((prev) =>
       prev.map((p) => ({
         ...p,
@@ -187,7 +176,7 @@ export function GoogleMapPolygonDrawer({
         },
       }))
     );
-  }, [handleIsDrawing]);
+  }, []);
 
   // Save edited polygon
   const saveEditing = useCallback(() => {
@@ -202,9 +191,9 @@ export function GoogleMapPolygonDrawer({
         paths.push({ lat: point.lat(), lng: point.lng() });
       }
 
-      // Update polygon data and notify parent
-      setPolygons((prev) => {
-        const updatedPolygons = prev.map((p) => {
+      // Update polygon data
+      setPolygons((prev) =>
+        prev.map((p) => {
           if (p.id === selectedPolygon) {
             return {
               ...p,
@@ -217,60 +206,61 @@ export function GoogleMapPolygonDrawer({
             };
           }
           return p;
-        });
-        onPolygonsChange(updatedPolygons);
-        return updatedPolygons;
-      });
+        })
+      );
     }
 
     setIsEditing(false);
     setSelectedPolygon(null);
-  }, [selectedPolygon, onPolygonsChange]);
+  }, [selectedPolygon]);
 
   // Cancel editing
   const cancelEditing = useCallback(() => {
-    setPolygons((prev) => {
-      const updatedPolygons = prev.map((p) => ({
+    setPolygons((prev) =>
+      prev.map((p) => ({
         ...p,
         options: {
           ...p.options,
           editable: false,
           draggable: false,
         },
-      }));
-      onPolygonsChange(updatedPolygons);
-      return updatedPolygons;
-    });
+      }))
+    );
 
     setIsEditing(false);
     setSelectedPolygon(null);
-  }, [onPolygonsChange]);
-
-  // Delete a polygon
-  const deletePolygon = useCallback((polygonId: string) => {
-    setPolygons((prev) => {
-      const updatedPolygons = prev.filter((p) => p.id !== polygonId);
-      onPolygonsChange(updatedPolygons);
-      return updatedPolygons;
-    });
-
-    if (selectedPolygon === polygonId) {
-      setIsEditing(false);
-      setSelectedPolygon(null);
-    }
-  }, [selectedPolygon, onPolygonsChange]);
-
-  // Save polygon reference
-  const onPolygonLoad = useCallback((polygon: google.maps.Polygon, polygonId: string) => {
-    polygonRefs.current[polygonId] = polygon;
   }, []);
 
+  // Delete a polygon
+  const deletePolygon = useCallback(
+    (polygonId: string) => {
+      setPolygons((prev) => prev.filter((p) => p.id !== polygonId));
+
+      if (selectedPolygon === polygonId) {
+        setIsEditing(false);
+        setSelectedPolygon(null);
+      }
+    },
+    [selectedPolygon]
+  );
+
+  // Save polygon reference
+  const onPolygonLoad = useCallback(
+    (polygon: google.maps.Polygon, polygonId: string) => {
+      polygonRefs.current[polygonId] = polygon;
+    },
+    []
+  );
+
   // Handle polygon click
-  const onPolygonClick = useCallback((polygonId: string) => {
-    if (!isEditing && !isDrawing) {
-      startEditing(polygonId);
-    }
-  }, [isEditing, isDrawing, startEditing]);
+  const onPolygonClick = useCallback(
+    (polygonId: string) => {
+      if (!isEditing && !isDrawing) {
+        startEditing(polygonId);
+      }
+    },
+    [isEditing, isDrawing, startEditing]
+  );
 
   if (loadError) {
     return (
@@ -325,7 +315,9 @@ export function GoogleMapPolygonDrawer({
             key={polygon.id}
             paths={polygon.paths}
             options={polygon.options}
-            onLoad={(polygonInstance) => onPolygonLoad(polygonInstance, polygon.id)}
+            onLoad={(polygonInstance) =>
+              onPolygonLoad(polygonInstance, polygon.id)
+            }
             onClick={() => onPolygonClick(polygon.id)}
           />
         ))}
@@ -392,10 +384,7 @@ export function GoogleMapPolygonDrawer({
                 key={polygon.id}
                 className="d-flex align-items-center justify-content-between mb-2"
               >
-                <span 
-                  className="text-truncate small"
-                  style={{ color: polygon.options.fillColor }}
-                >
+                <span className="text-truncate small">
                   {polygon.id.replace("polygon-", "Area ")}
                 </span>
                 <div className="d-flex align-items-center gap-1">
