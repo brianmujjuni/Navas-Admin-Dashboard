@@ -25,8 +25,8 @@ export default function assets() {
           >
             <Row>
               <Col sm={3}>
-                <Nav variant="pills" className="flex-column">
-                  <Nav.Item className="rounded-3 shadow-sm">
+                <Nav variant="pills" className="flex-column ">
+                  <Nav.Item  className="rounded-3 shadow-sm mt-2" style={{backgroundColor: "#87CEEB"}}>
                     <Nav.Link
                       eventKey="home"
                       className="d-flex align-items-center py-3"
@@ -39,7 +39,7 @@ export default function assets() {
                       <span className="fs-5 fw-medium">Assets Management</span>
                     </Nav.Link>
                   </Nav.Item>
-                  <Nav.Item>
+                  <Nav.Item className="rounded-3 shadow-sm mt-2" style={{backgroundColor: "#87CEEB"}}>
                     <Nav.Link
                       eventKey="profile"
                       className="d-flex align-items-center py-3"
