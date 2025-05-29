@@ -8,6 +8,7 @@ import Swal from "sweetalert2";
 import { getCookie } from "../../services/UserService";
 import AttachGeofenceDevices from "./attachGeofenceDevices";
 import { toast } from "react-toastify";
+import { FaBoxOpen } from "react-icons/fa";
 interface Geofence {
   date_created: string;
   geozone_description: string;
@@ -19,7 +20,6 @@ interface Geofence {
   // Add other properties as needed
 }
 
-
 interface GeofenceTableProps {
   handleServerGeofences: (geofences: Geofence[]) => void;
 }
@@ -30,8 +30,7 @@ interface GeofenceTableProps {
 //   handleServerGeofences: (geofences: GeoZone[]) => void;
 // }
 
-
-function GeofenceTable({handleServerGeofences}: GeofenceTableProps) {
+function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
   const [geofenceList, setGeofenceList] = useState<Geofence[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedGeofence, setSelectedGeofence] = useState<string | null>(null);
@@ -164,9 +163,9 @@ function GeofenceTable({handleServerGeofences}: GeofenceTableProps) {
     return <div className="text-center py-4">Loading geofences...</div>;
   }
 
-  if (geofenceList.length === 0) {
-    return <div className="text-center py-4">No geofences found</div>;
-  }
+  // if (geofenceList.length === 0) {
+  //   return <div className="text-center py-4">No geofences found</div>;
+  // }
 
   return (
     <div className="table-responsive">
@@ -240,6 +239,13 @@ function GeofenceTable({handleServerGeofences}: GeofenceTableProps) {
           ))}
         </tbody>
       </table>
+      {geofenceList.length === 0 && (
+        <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center mt-3">
+          <FaBoxOpen size={48} className="text-muted mb-3" />
+          <h5>No Geofences Found</h5>
+          <p className="text-muted mb-4">Add a new geofence to get started</p>
+        </div>
+      )}
       <AttachGeofenceDevices
         geofenceId={selectedGeofence}
         isModalOpen={isModalOpen}

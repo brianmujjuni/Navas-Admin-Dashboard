@@ -242,7 +242,7 @@ const Geofence = () => {
                     defaultZoom={defaultZoom}
                     onPolygonsChange={getGeofences}
                     handleIsDrawing={handleIsDrawing}
-                    initialPolygonData={geofencesToDraw}
+                    initialPolygonData={apiPolygonData}
                   />
                 </Card.Body>
               </Card>
