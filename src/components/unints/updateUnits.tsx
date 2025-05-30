@@ -43,6 +43,7 @@ export default function UpdateUnits({
   const [currentSimcard, setcurrentSimcard] = useState(
     selectedDevice?.current_simcard || ""
   );
+  const [clientUid,setClientUid] = useState(selectedDevice?.client_uid || "")
 
   const [clients, setClients] = useState<Client[]>([]);
   const [simCards, setSimCards] = useState<SimCard[]>([]);
@@ -60,6 +61,7 @@ export default function UpdateUnits({
       setVinNumber(selectedDevice.vin_number || "");
       setCarType(selectedDevice.car_type || "");
       setcurrentSimcard(selectedDevice.current_simcard || "");
+      setClientUid(selectedDevice?.client_uid || "")
     }
   }, [selectedDevice]);
 
@@ -243,6 +245,7 @@ export default function UpdateUnits({
                   onChange={(e) => setClientName(e.target.value)}
                   required
                 >
+                  <option value={clientUid}>{clientName}</option>
                   <option value="">Select Client...</option>
                   {clients.map((client) => (
                     <option key={client.client_uid} value={client.client_uid}>

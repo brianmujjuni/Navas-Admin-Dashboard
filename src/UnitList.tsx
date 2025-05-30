@@ -233,7 +233,9 @@ function UnitListing() {
       car_model: String,
       client: String,
       vin_number: String,
-      car_type: String
+      car_type: String,
+      client_uid: String
+
     ) => {
       setIsShowEditModal(true);
       setSelectedDevice({
@@ -246,6 +248,7 @@ function UnitListing() {
         vin_number,
         car_type,
         car_make,
+        client_uid
       });
     },
     []
@@ -400,7 +403,8 @@ function UnitListing() {
                                       unit.car_model,
                                       unit.client_name,
                                       unit.vin_number,
-                                      unit.car_type
+                                      unit.car_type,
+                                      unit.client_uid
                                     )
                                   }
                                 >
