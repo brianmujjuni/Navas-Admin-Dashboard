@@ -84,6 +84,7 @@ export async function updateDeviceProperties(
   device_imei: String,
   device_name: String,
   simcard: String,
+  current_simcard: String,
   car_make: String,
   car_model: String,
   client: String,
@@ -96,7 +97,7 @@ export async function updateDeviceProperties(
         device_imei,
         device_name,
         simcard: simcard,
-        current_simcard: simcard,
+        current_simcard: current_simcard,
         car_make,
         car_model,
         client,
@@ -134,7 +135,6 @@ export async function detachDeviceFromEvents(
 }
 
 export async function getDeviceEvents(deviceId: string) {
-  
   try {
     const response = await customAxios.get(`devices/${deviceId}/events`);
     if (response) {

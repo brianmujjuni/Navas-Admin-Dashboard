@@ -240,6 +240,7 @@ function UnitListing() {
         device_imei,
         device_name,
         simcard,
+        current_simcard,
         car_model,
         client,
         vin_number,
@@ -393,7 +394,7 @@ function UnitListing() {
                                     handleUnitUpdate(
                                       unit.device_imei,
                                       unit.device_name,
-                                      unit.simcard,
+                                      unit.simcard_uid,
                                       unit.current_simcard,
                                       unit.car_make,
                                       unit.car_model,

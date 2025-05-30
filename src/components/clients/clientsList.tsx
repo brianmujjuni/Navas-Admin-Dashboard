@@ -13,7 +13,6 @@ export default function clientsList() {
         setIsLoading(true);
         const response = await getClients();
         if (response) {
-          console.log("woooooo", response.data);
           setClients(response.data);
         }
       } catch (error) {
