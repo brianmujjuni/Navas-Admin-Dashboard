@@ -395,7 +395,7 @@ function UnitListing() {
                                       unit.device_imei,
                                       unit.device_name,
                                       unit.simcard_uid,
-                                      unit.current_simcard,
+                                      unit.simcard,
                                       unit.car_make,
                                       unit.car_model,
                                       unit.client_name,
