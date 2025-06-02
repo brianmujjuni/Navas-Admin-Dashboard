@@ -1,3 +1,26 @@
+<<<<<<< HEAD
+import React from "react";
+
+function GeofenceTable() {
+  return (
+    <>
+      <div className="table-responsive">
+        <table className="table table-hover text-nowrap mb-">
+          <thead className="bg-light-subtle">
+            <tr>
+              <th>&nbsp;&nbsp;</th>
+              <th>&nbsp;&nbsp;</th>
+              <th>Report Logs</th>
+              <th>&nbsp;&nbsp;</th>
+              <th className="text-center">&nbsp;&nbsp;</th>
+              <th className="text-center">&nbsp;&nbsp;</th>
+              <th className="text-center">&nbsp;&nbsp;</th>
+              <th className="text-center">&nbsp;&nbsp;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+=======
 import { useEffect, useState, useCallback } from "react";
 import {
   deleteGeozone,
@@ -189,20 +212,88 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
         <tbody>
           {geofenceList.map((geofence) => (
             <tr key={geofence.geozone_uid}>
+>>>>>>> repo-b/mvpGeofence
               <td>
                 <div className="form-check">
                   <input
                     className="form-check-input"
                     type="checkbox"
+<<<<<<< HEAD
+                    value=""
+                    id="flexCheckDefault"
+                  ></input>
+=======
                     checked={checkedGeofences.has(geofence.geozone_uid)}
                     onChange={() => handleCheckboxChange(geofence.geozone_uid)}
                     id={`checkbox-${geofence.geozone_uid}`}
                   />
+>>>>>>> repo-b/mvpGeofence
                 </div>
               </td>
               <td>
                 <div className="form-check">
                   <input
+<<<<<<< HEAD
+                    className="form-radio-input"
+                    type="radio"
+                    value=""
+                    id="flexCheckDefault"
+                  ></input>
+                </div>
+              </td>
+              <td>AFRICA OIL PETROL Station Bwaise</td>
+
+              <td className="pe-3">
+                <div className="hstack gap-1 justify-content-between">
+                  <a
+                    href="javascript:void(0);"
+                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
+                  >
+                    {" "}
+                    <i className="ti ti-download"></i>
+                  </a>
+                  <a
+                    href="javascript:void(0);"
+                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
+                  >
+                    {" "}
+                    <i className="ti ti-download"></i>
+                  </a>
+                  <a
+                    href="javascript:void(0);"
+                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
+                  >
+                    {" "}
+                    <i className="ti ti-download"></i>
+                  </a>
+                  <a
+                    href="javascript:void(0);"
+                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
+                  >
+                    {" "}
+                    <i className="ti ti-layers-alt"></i>
+                  </a>
+                  <a
+                    href="javascript:void(0);"
+                    className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
+                  >
+                    {" "}
+                    <i className="ti ti-download"></i>
+                  </a>
+                </div>
+              </td>
+              
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+
+
+=======
                     className="form-check-input"
                     type="radio"
                     name="geofenceRadio"
@@ -262,4 +353,5 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
   );
 }
 
+>>>>>>> repo-b/mvpGeofence
 export default GeofenceTable;

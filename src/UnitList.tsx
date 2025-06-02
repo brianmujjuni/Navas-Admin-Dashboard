@@ -1,3 +1,23 @@
+<<<<<<< HEAD
+import { useState, useEffect, useRef } from "react";
+import axios from "axios";
+import Preloader from "./uis-basics/preloader";
+
+function UnitListing() {
+  const [unitsList, setUnitsList] = useState<
+    { value: string; label: string }[]
+  >([]);
+
+  useEffect(() => {
+    getAllConfigured_Units(setUnitsList);
+  }, []);
+
+  function getAllConfigured_Units(
+    setUnitsList: React.Dispatch<
+      React.SetStateAction<{ value: string; label: string }[]>
+    >
+  ) {
+=======
 import { useState, useEffect, useRef, useCallback } from "react";
 import axios from "axios";
 import Preloader from "./uis-basics/preloader";
@@ -80,6 +100,7 @@ function UnitListing() {
   }, []);
 
   function getAllConfigured_Units() {
+>>>>>>> repo-b/mvpGeofence
     let payloadObjt = {
       data: {
         data_level: "inhouse",
@@ -98,12 +119,20 @@ function UnitListing() {
       )
       .then((response) => {
         if (response.data && response.data.status === "success") {
+<<<<<<< HEAD
+          const unitsData = response.data.data.map((unit: any) => ({
+            value: unit.device_uid,
+            label: unit.device_name,
+          }));
+          setUnitsList(unitsData);
+=======
           console.log("Units data:", response);
           // const unitsData = response.data.data.map((unit: any) => ({
           //   value: unit.device_uid,
           //   label: unit.device_name,
           // }));
           setUnitsList(response.data.data);
+>>>>>>> repo-b/mvpGeofence
         }
       })
       .catch((error) => {
@@ -111,6 +140,9 @@ function UnitListing() {
       });
   }
 
+<<<<<<< HEAD
+  // Move this export to the top level of the module
+=======
   const blockDeviceAccess = useCallback(async (deviceImei: String) => {
     try {
       Swal.fire({
@@ -253,11 +285,72 @@ function UnitListing() {
     },
     []
   );
+>>>>>>> repo-b/mvpGeofence
 
   //getAllConfigured_Units();
 
   return (
     <>
+<<<<<<< HEAD
+      <br />
+      <div className="row">
+        <div className="col-md-8" style={{ marginLeft: "2%" }}>
+          <input
+            type="text"
+            id="search-unit"
+            name="search-unit"
+            className="form-control"
+            placeholder="Search Unit..."
+            onChange={(e) => {
+              const searchTerm = e.target.value.toLowerCase();
+              if (searchTerm === "") {
+                setUnitsList([]); // Clear the list temporarily
+                setTimeout(() => getAllConfigured_Units(setUnitsList), 500); // Simulate loading delay
+              } else {
+                setUnitsList((prevUnits) =>
+                  prevUnits.filter((unit) =>
+                    unit.label.toLowerCase().includes(searchTerm)
+                  )
+                );
+              }
+            }}
+          />
+        </div>
+      </div>
+
+      <br />
+      <div
+        style={{
+          maxHeight: "calc(100vh - 200px)",
+          overflowY: "auto",
+          textAlign: "left",
+        }}
+        className="list-group"
+      >
+        {unitsList.length === 0 ? (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              height: "100%",
+            }}
+          >
+            <Preloader />
+          </div>
+        ) : (
+          unitsList.map((unit, index) => (
+            <a
+              key={unit.value || index}
+              href="ui-list-group.html#"
+              className="list-group-item list-group-item-action"
+            >
+              {unit.label}
+            </a>
+          ))
+        )}
+      </div>
+=======
       <Col
         md={12}
         className="d-flex flex-column"
@@ -515,6 +608,7 @@ function UnitListing() {
         onClose={() => setIsShowConfigsProperties(false)} // Define your close handler
         
       />
+>>>>>>> repo-b/mvpGeofence
     </>
   );
 }
