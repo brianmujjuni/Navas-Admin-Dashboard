@@ -38,12 +38,13 @@ export default function UpdateUnits({
   const [carMake, setCarMake] = useState(selectedDevice?.car_make || "");
   const [carModel, setCarModel] = useState(selectedDevice?.car_model || "");
   const [clientName, setClientName] = useState(selectedDevice?.client || "");
+  
   const [vinNumber, setVinNumber] = useState(selectedDevice?.vin_number || "");
   const [carType, setCarType] = useState(selectedDevice?.car_type || "");
   const [currentSimcard, setcurrentSimcard] = useState(
     selectedDevice?.current_simcard || ""
   );
-  const [clientUid,setClientUid] = useState(selectedDevice?.client_uid || "")
+  const [clientUid, setClientUid] = useState(selectedDevice?.client_uid || "");
 
   const [clients, setClients] = useState<Client[]>([]);
   const [simCards, setSimCards] = useState<SimCard[]>([]);
@@ -61,7 +62,7 @@ export default function UpdateUnits({
       setVinNumber(selectedDevice.vin_number || "");
       setCarType(selectedDevice.car_type || "");
       setcurrentSimcard(selectedDevice.current_simcard || "");
-      setClientUid(selectedDevice?.client_uid || "")
+      setClientUid(selectedDevice?.client_uid || "");
     }
   }, [selectedDevice]);
 
@@ -103,8 +104,20 @@ export default function UpdateUnits({
   //       "vin_number": "001111101",
   //       "car_type": "seadan"
   //   }
+
   const handleUpdate = useCallback(async () => {
-    console.log(deviceImei,deviceName,simCard,currentSimcard,carMake,carModel,clientName,vinNumber,carType)
+    console.log('...',{
+      deviceImei,
+      deviceName,
+      simCard,
+      currentSimcard,
+      carMake,
+      carModel,
+      clientName,
+      vinNumber,
+      carType
+    }
+    );
     if (
       !deviceName ||
       !deviceImei ||
