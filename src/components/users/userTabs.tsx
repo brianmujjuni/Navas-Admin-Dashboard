@@ -8,26 +8,26 @@ interface UserTabsProps {
 }
 const tabList = [
     { id: "home-b2", icon: "ti ti-home", label: "General" },
-    {
-      id: "access",
-      icon: "ti ti-user-circle",
-      label: "Access",
-    },
-    {
-      id: "settings-b2",
-      icon: "ti ti-settings",
-      label: "Advanced",
-    },
-    {
-      id: "logs",
-      icon: "ti ti-settings",
-      label: "Logs",
-    },
-    {
-      id: "custom-fields",
-      icon: "ti ti-settings",
-      label: "Custom Fields",
-    },
+    // {
+    //   id: "access",
+    //   icon: "ti ti-user-circle",
+    //   label: "Access",
+    // },
+    // {
+    //   id: "settings-b2",
+    //   icon: "ti ti-settings",
+    //   label: "Advanced",
+    // },
+    // {
+    //   id: "logs",
+    //   icon: "ti ti-settings",
+    //   label: "Logs",
+    // },
+    // {
+    //   id: "custom-fields",
+    //   icon: "ti ti-settings",
+    //   label: "Custom Fields",
+    // },
   ];
 export default function UserTabs({ show, handleClose }: UserTabsProps) {
   const [activeTab, setActiveTab] = useState("home-b2");
