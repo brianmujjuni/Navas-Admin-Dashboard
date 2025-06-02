@@ -1,202 +1,95 @@
+import { Navbar, Nav, NavDropdown, Container } from "react-bootstrap";
+import { useLocation } from "react-router-dom";
+// import "./customStyles/NavigationBar.css";
+import "./customStyles/NavigationBar.css"
+
+// Define type for navigation items
+type NavItem = {
+  path: string;
+  title: string;
+  icon: string;
+  group?: string;
+};
+
 function NavigationBar() {
+  const location = useLocation();
+
+  const isActive = (path: string) => location.pathname === path;
+
+  // Organized navigation items
+  const navItems: NavItem[] = [
+    { path: "/dashboard", title: "Dashboard", icon: "ti ti-dashboard" },
+    { path: "/monitoring", title: "Live", icon: "ti ti-world" },
+    // { path: "/tracks", title: "History", icon: "ti ti-antenna" },
+    { path: "/reports", title: "Reports", icon: "ti ti-report" },
+    { path: "/geofence", title: "Geofence", icon: "ti ti-fence" },
+    { path: "/devices", title: "Units", icon: "ti ti-device-desktop-code" },
+    { path: "/user-management", title: "Users", icon: "ti ti-users-group" },
+    { path: "/clients-management", title: "Clients", icon: "ti ti-users-group", group: "management" },
+    { path: "/assets-management", title: "Assets", icon: "ti ti-users-group", group: "management" },
+    { path: "/spartan-ai", title: "Spartan-AI", icon: "ti ti-robot" },
+    { path: "/events-management", title: "Events", icon: "ti ti-bell" },
+  ];
+
+  // Group items if needed (example grouping management items)
+  const mainItems = navItems.filter(item => !item.group);
+  const managementItems = navItems.filter(item => item.group === "management");
+
   return (
-    <>
-      <header className="topnav">
-        <nav className="navbar navbar-expand-lg">
-          <nav className="page-container">
-            <div className="collapse navbar-collapse" id="topnav-menu-content">
-              <ul className="navbar-nav">
-                <li className="nav-item">
-                  <a className="nav-link" href="/dashboard" role="button">
-                    <span className="menu-icon">
-                      <i className="ti ti-dashboard"></i>
-                    </span>
-                    <span className="menu-text"> Dashboard </span>
-                  </a>
-                </li>
-
-                <li className="nav-item">
-                  <a className="nav-link" href="/monitoring" role="button">
-                    <span className="menu-icon">
-                      <i className="ti ti-world"></i>
-                    </span>
-                    <span className="menu-text">Live</span>
-                  </a>
-                </li>
-
-                {/* <li className="nav-item">
-                  <a
-                    className="nav-link"
-                    href="/messages"
-                    id="topnav-pages"
-                    role="button"
+    <header className="topnav bg-midnight-blue">
+      <Navbar expand="lg" className="navbar">
+        <Container fluid className="page-container">
+          <Navbar.Toggle aria-controls="topnav-menu-content" />
+          <Navbar.Collapse id="topnav-menu-content">
+            <Nav className="navbar-nav">
+              {/* Render main items */}
+              {mainItems.map((item) => (
+                <Nav.Item key={item.path} className="nav-item">
+                  <Nav.Link
+                    className={`nav-link ${isActive(item.path) ? "active-route" : ""}`}
+                    href={item.path}
                   >
                     <span className="menu-icon">
-                      <i className="ti ti-message"></i>
+                      <i className={item.icon}></i>
                     </span>
-                    <span className="menu-text">Messages</span>
-                  </a>
-                </li> */}
+                    <span className="menu-text">{item.title}</span>
+                  </Nav.Link>
+                </Nav.Item>
+              ))}
 
-                <li className="nav-item">
-                  <a
-                    className="nav-link"
-                    href="/reports"
-                    id="topnav-pages"
-                    role="button"
-                  >
-                    <span className="menu-icon">
-                      <i className="ti ti-report"></i>
-                    </span>
-                    <span className="menu-text">Reports</span>
-                  </a>
-                </li>
-
-                <li className="nav-item">
-                  <a
-                    className="nav-link"
-                    href="/geofence"
-                    id="topnav-pages"
-                    role="button"
-                  >
-                    <span className="menu-icon">
-                      <i className="ti ti-fence"></i>
-                    </span>
-                    <span className="menu-text">Geofence</span>
-                  </a>
-                </li>
-
-                <li className="nav-item">
-                  <a
-                    className="nav-link"
-                    href="/spartan-ai"
-                    id="topnav-pages"
-                    role="button"
-                  >
-                    <span className="menu-icon">
-                      <i className="ti ti-robot"></i>
-                    </span>
-                    <span className="menu-text">Spartan-AI</span>
-                  </a>
-                </li>
-
-                {/* <li className="nav-item">
-                  <a
-                    className="nav-link"
-                    href="/routes"
-                    id="topnav-pages"
-                    role="button"
-                  >
-                    <span className="menu-icon">
-                      <i className="ti ti-route"></i>
-                    </span>
-                    <span className="menu-text">Routes</span>
-                  </a>
-                </li> */}
-
-                <li className="nav-item">
-                  <a
-                    className="nav-link"
-                    href="/devices"
-                    id="topnav-pages"
-                    role="button"
-                  >
-                    <span className="menu-icon">
-                      <i className="ti ti-device-desktop-code"></i>
-                    </span>
-                    <span className="menu-text">Units</span>
-                  </a>
-                </li>
-
-                <li className="nav-item">
-                  <a
-                    className="nav-link"
-                    href="/user-management"
-                    id="topnav-pages"
-                    role="button"
-                  >
-                    <span className="menu-icon">
-                      <i className="ti ti-users-group"></i>
-                    </span>
-                    <span className="menu-text">Users</span>
-                  </a>
-                </li>
-
-                <li className="nav-item">
-                  <a
-                    className="nav-link"
-                    href="/events-management"
-                    id="topnav-pages"
-                    role="button"
-                  >
-                    <span className="menu-icon">
-                      <i className="ti ti-bell"></i>
-                    </span>
-                    <span className="menu-text">Alerts</span>
-                  </a>
-                </li>
-
-                <li className="nav-item dropdown hover-dropdown active">
-                  <a
-                    className="nav-link dropdown-toggle drop-arrow-none"
-                    href="layouts-horizontal.html#"
-                    id="topnav-layouts"
-                    role="button"
-                    data-bs-toggle="dropdown"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                  >
-                    <span className="menu-icon">
-                      <i className="ti ti-adjustments-plus"></i>
-                    </span>
-                    <span className="menu-text">More Actions</span>
-                    <div className="menu-arrow"></div>
-                  </a>
-                  <div
-                    className="dropdown-menu"
-                    aria-labelledby="topnav-layouts"
-                  >
-                    <a className="dropdown-item" href="/unit-inventory">
+              {/* Grouped items dropdown */}
+              {managementItems.length > 0 && (
+                <NavDropdown
+                  title={
+                    <>
                       <span className="menu-icon">
-                        <i className="ti ti-align-box-right-top"></i>
+                        <i className="ti ti-adjustments"></i>
                       </span>
-                      <span className="menu-text">Unit Management</span>
-                    </a>
-                    <a className="dropdown-item" href="/drivers">
+                      <span className="menu-text">Management</span>
+                    </>
+                  }
+                  id="management-dropdown"
+                  className="nav-item dropdown hover-dropdown"
+                >
+                  {managementItems.map((item) => (
+                    <NavDropdown.Item
+                      key={item.path}
+                      className={`dropdown-item ${isActive(item.path) ? "active-route" : ""}`}
+                      href={item.path}
+                    >
                       <span className="menu-icon">
-                        <i className="ti ti-steering-wheel"></i>
+                        <i className={item.icon}></i>
                       </span>
-                      <span className="menu-text">Drivers</span>
-                    </a>
-
-                    {/* <a className="dropdown-item" href="/passengers">
-                      <span className="menu-icon">
-                        <i className="ti ti-users"></i>
-                      </span>
-                      <span className="menu-text">Passengers</span>
-                    </a> */}
-
-                    {/* <a className="dropdown-item" href="/jobs">
-                      <span className="menu-icon">
-                        <i className="ti ti-file-stack"></i>
-                      </span>
-                      <span className="menu-text">Jobs</span>
-                    </a> */}
-
-                    {/* <a className="dropdown-item" href="/user-management">
-                      <span className="menu-icon">
-                        <i className="ti ti-users-group"></i>
-                      </span>
-                      <span className="menu-text">Users</span>
-                    </a> */}
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </nav>
-      </header>
-    </>
+                      <span className="menu-text">{item.title}</span>
+                    </NavDropdown.Item>
+                  ))}
+                </NavDropdown>
+              )}
+            </Nav>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
+    </header>
   );
 }
 
