@@ -2,7 +2,7 @@ import axios, { AxiosRequestConfig } from "axios";
 // import AbortHandler from "./abortHandler";
 
 const axiosInstance = axios.create({
-  baseURL: "https://narvas.3dservices.co.ug",
+  baseURL: "https://jsonplaceholder.typicode.com",
   headers: {
     "Content-Type": "application/json",
   },

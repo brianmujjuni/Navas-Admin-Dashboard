@@ -2,7 +2,7 @@ import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 
 const mapContainerStyle = {
   width: "100%",
-  height: "600px",
+  height: window.innerHeight > 600 ? "600px" : `${window.innerHeight * 0.8}px`,
 };
 
 const center = {
@@ -12,11 +12,11 @@ const center = {
 
 const TheMap = () => {
   return (
-    <div className="">
-      <LoadScript googleMapsApiKey="AIzaSyC9YFU43z_0g_v_Qc29ulCWpsRdBUK2XAU">
+    <div className="col-md-8 col-sm-12">
+      <LoadScript googleMapsApiKey="AIzaSyCi_02ZC4aH5LpyrTOEKs6Pc2SUPTvoamM">
         <GoogleMap
           mapContainerStyle={mapContainerStyle}
-          zoom={12}
+          zoom={7}
           center={center}
           options={{
             fullscreenControl: false,
