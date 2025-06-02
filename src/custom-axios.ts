@@ -2,7 +2,11 @@ import axios, { AxiosRequestConfig } from "axios";
 // import AbortHandler from "./abortHandler";
 
 const axiosInstance = axios.create({
+<<<<<<< HEAD
+  baseURL: "https://jsonplaceholder.typicode.com",
+=======
   baseURL: "https://narvas.3dservices.co.ug",
+>>>>>>> repo-b/mvpGeofence
   headers: {
     "Content-Type": "application/json",
   },
