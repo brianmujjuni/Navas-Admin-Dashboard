@@ -1725,13 +1725,7 @@ function UnitConfigurator() {
                     (sim) => sim.value === e.target.value
                   );
                   if (selectedOption) {
-<<<<<<< HEAD
                     setSelectedType(`${selectedOption.value}`);
-=======
-                    setSelectedType(
-                      `${selectedOption.value} (${selectedOption.label})`
-                    );
->>>>>>> repo-b/mvpGeofence
                   }
                   setSearchQueryType("");
                   setShowDropdownType(false);
