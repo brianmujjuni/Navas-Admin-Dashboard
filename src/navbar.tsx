@@ -24,9 +24,11 @@ function NavigationBar() {
     { path: "/geofence", title: "Geofence", icon: "ti ti-fence" },
     { path: "/devices", title: "Units", icon: "ti ti-device-desktop-code" },
     { path: "/user-management", title: "Users", icon: "ti ti-users-group" },
+
     { path: "/clients-management", title: "Clients", icon: "ti ti-users-group", group: "management" },
     { path: "/assets-management", title: "Assets", icon: "ti ti-users-group", group: "management" },
-    { path: "/spartan-ai", title: "Spartan-AI", icon: "ti ti-robot" }
+    { path: "/spartan-ai", title: "Spartan-AI", icon: "ti ti-robot" },
+    { path: "/events-management", title: "Events", icon: "ti ti-bell" },
   ];
 
   // Group items if needed (example grouping management items)
