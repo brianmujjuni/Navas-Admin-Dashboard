@@ -10,6 +10,8 @@ import Drivers from "./components/drivers/drivers";
 import Users from "./components/users/users";
 import Clients from "./components/clients/clients";
 import Assets from "./components/assets/assets";
+import EventsManagement from "./eventsList";
+import SpartanAI from "./spartan-ai";
 import { ToastContainer } from "react-toastify";
 function App() {
   return (
@@ -27,6 +29,8 @@ function App() {
           <Route path="/user-management" element={<Users />} />
           <Route path="/clients-management" element={<Clients />} />
           <Route path="/assets-management" element={<Assets />} />
+          <Route path="/events-management" element={<EventsManagement />} />
+          <Route path="/spartan-ai" element={<SpartanAI />} />
         </Routes>
       </BrowserRouter>
       <ToastContainer />
