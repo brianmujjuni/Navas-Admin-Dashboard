@@ -2,19 +2,12 @@ import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import "select2/dist/css/select2.min.css";
 import Preloader from "./uis-basics/preloader";
-<<<<<<< HEAD
-=======
 import getAllConfigured_Units from "./UnitList";
->>>>>>> repo-b/mvpGeofence
 
 function UnitConfigurator() {
   const deviceImei = useRef<HTMLInputElement | null>(null);
   const deviceName = useRef<HTMLInputElement | null>(null);
-<<<<<<< HEAD
-  const deviceSimcard = useRef<HTMLInputElement | null>(null);
-=======
   const deviceSimcard = useRef<HTMLSelectElement | null>(null);
->>>>>>> repo-b/mvpGeofence
   const carMake = useRef<HTMLInputElement | null>(null);
   const carModel = useRef<HTMLInputElement | null>(null);
   const vinNumber = useRef<HTMLInputElement | null>(null);
@@ -979,11 +972,7 @@ function UnitConfigurator() {
         let apiStatus = response.data.status;
 
         if (apiStatus == "success") {
-<<<<<<< HEAD
-          location.reload();
-=======
           getAllConfigured_Units();
->>>>>>> repo-b/mvpGeofence
           setLoading(false);
           setStatusUpdate("Unit Added Successfully");
           setTimeout(function () {
@@ -1195,11 +1184,7 @@ function UnitConfigurator() {
         let apiStatus = response.data.status;
 
         if (apiStatus == "success") {
-<<<<<<< HEAD
-          location.reload();
-=======
           getAllConfigured_Units();
->>>>>>> repo-b/mvpGeofence
           setLoadingXirgo(false);
           setStatusUpdateXirgo("Unit Added Successfully");
           setTimeout(function () {
@@ -1574,11 +1559,7 @@ function UnitConfigurator() {
         let apiStatus = response.data.status;
 
         if (apiStatus == "success") {
-<<<<<<< HEAD
-          location.reload();
-=======
           getAllConfigured_Units();
->>>>>>> repo-b/mvpGeofence
           setLoadingWetrack(false);
           setStatusUpdateWetrack("Unit Added Successfully");
           setTimeout(function () {
@@ -1736,11 +1717,7 @@ function UnitConfigurator() {
             >
               {/* Simcard Dropdown */}
 
-<<<<<<< HEAD
-              {/* <select
-=======
               <select
->>>>>>> repo-b/mvpGeofence
                 ref={deviceSimcard}
                 id="simcard"
                 className="form-control"
@@ -1749,13 +1726,9 @@ function UnitConfigurator() {
                     (sim) => sim.value === e.target.value
                   );
                   if (selectedOption) {
-<<<<<<< HEAD
-                    setSelectedType(`${selectedOption.value}`);
-=======
                     setSelectedType(
                       `${selectedOption.value} (${selectedOption.label})`
                     );
->>>>>>> repo-b/mvpGeofence
                   }
                   setSearchQueryType("");
                   setShowDropdownType(false);
@@ -1767,15 +1740,9 @@ function UnitConfigurator() {
                     {sim.label}
                   </option>
                 ))}
-<<<<<<< HEAD
-              </select> */}
-
-              <input
-=======
               </select>
 
               {/* <input
->>>>>>> repo-b/mvpGeofence
                 type="text"
                 ref={deviceSimcard}
                 className="form-control"
@@ -1787,15 +1754,7 @@ function UnitConfigurator() {
               {showDropdownType && (
                 <ul
                   className="list-group position-absolute w-100 mt-1"
-<<<<<<< HEAD
-                  style={{
-                    zIndex: 1000,
-                    maxHeight: "200px", // Limit the height of the list
-                    overflowY: "auto", // Enable scrolling if content exceeds height
-                  }}
-=======
                   style={{ zIndex: 1000 }}
->>>>>>> repo-b/mvpGeofence
                 >
                   {filteredSimcards.length > 0 ? (
                     filteredSimcards.map((type) => (
@@ -1803,11 +1762,7 @@ function UnitConfigurator() {
                         key={type.value}
                         className="list-group-item list-group-item-action"
                         onClick={() => {
-<<<<<<< HEAD
-                          setSelectedType(`${type.value}`);
-=======
                           setSelectedType(`${type.value} (${type.label})`);
->>>>>>> repo-b/mvpGeofence
                           setSearchQueryType("");
                           setShowDropdownType(false);
                         }}
@@ -1822,11 +1777,7 @@ function UnitConfigurator() {
                     </li>
                   )}
                 </ul>
-<<<<<<< HEAD
-              )}
-=======
               )} */}
->>>>>>> repo-b/mvpGeofence
             </div>
           </div>
           <br></br>
