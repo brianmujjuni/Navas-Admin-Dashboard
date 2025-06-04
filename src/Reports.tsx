@@ -175,7 +175,7 @@ const Reports = () => {
         setFileUrl(response.file_url);
       }
     } catch (error) {
-      toast.error(`Error fetching devices: ${error}`, {
+      toast.error(`${error}`, {
         position: "top-right",
         autoClose: 5000,
       });
