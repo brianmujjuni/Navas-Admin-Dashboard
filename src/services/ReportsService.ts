@@ -1,6 +1,6 @@
 import customAxios from "../custom-axios";
 import { getCookie } from "./UserService";
-import { formartDate } from "./utilities/Utilities";
+import { formartDate, formartDate2 } from "./utilities/Utilities";
 
 export async function getClients() {
   try {
@@ -43,21 +43,16 @@ export async function getDevicesReports(
   exportType: string,
   reportType: string
 ) {
-
-  
-
-  const reportData = {
-    data: {
-      report_devices: devices,
-      start_date: formartDate(startDate),
-      end_date: formartDate(endDate),
-      origin_user: clientId,
-      report_state: "IGNITION_ON",
-    },
-  };
-
   //overspeeding report
   if (reportType === "overspeeding") {
+    const reportData = {
+      data: {
+        report_devices: devices,
+        start_date: formartDate2(startDate),
+        end_date: formartDate2(endDate),
+        origin_user: clientId,
+      },
+    };
     if (exportType === "excel") {
       try {
         const response = await customAxios.post(
@@ -110,6 +105,14 @@ export async function getDevicesReports(
 
   //trips report
   if (reportType === "trips") {
+    const reportData = {
+      data: {
+        report_devices: devices,
+        start_date: formartDate(startDate),
+        end_date: formartDate(endDate),
+        origin_user: clientId,
+      },
+    };
     if (exportType === "excel") {
       try {
         const response = await customAxios.post(
@@ -149,6 +152,14 @@ export async function getDevicesReports(
   }
   //geozone
   if (reportType === "geozone") {
+    const reportData = {
+      data: {
+        report_devices: devices,
+        start_date: formartDate2(startDate),
+        end_date: formartDate2(endDate),
+        origin_user: clientId,
+      },
+    };
     if (exportType === "excel") {
       try {
         const response = await customAxios.post(
@@ -194,6 +205,15 @@ export async function getDevicesReports(
 
   //state report
   if (reportType === "device_status") {
+    const reportData = {
+      data: {
+        report_devices: devices,
+        start_date: formartDate(startDate),
+        end_date: formartDate(endDate),
+        origin_user: clientId,
+        report_state: "IGNITION_ON",
+      },
+    };
     if (exportType === "excel") {
       try {
         const response = await customAxios.post(
@@ -238,6 +258,15 @@ export async function getDevicesReports(
   }
   //get fuel reports
   if (reportType === "fuel_consumption") {
+    const reportData = {
+      data: {
+        report_devices: devices,
+        start_date: formartDate(startDate),
+        end_date: formartDate(endDate),
+        origin_user: clientId,
+        report_state: "IGNITION_ON",
+      },
+    };
     if (exportType === "excel") {
       try {
         const response = await customAxios.post(
@@ -283,6 +312,14 @@ export async function getDevicesReports(
 
   //get nigthdriving report
   if (reportType === "night_driving") {
+    const reportData = {
+      data: {
+        report_devices: devices,
+        start_date: formartDate2(startDate),
+        end_date: formartDate2(endDate),
+        origin_user: clientId,
+      },
+    };
     if (exportType === "excel") {
       try {
         const response = await customAxios.post(
