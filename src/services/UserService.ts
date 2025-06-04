@@ -1,6 +1,5 @@
 import axios from "axios";
 
-
 export async function createUser(
   account_name: string,
   username: string,
@@ -39,7 +38,9 @@ export async function createUser(
       throw Error("Failed to create user");
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -54,11 +55,13 @@ export async function getUsers() {
       throw Error("Failed to get users");
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
-export async function blockAccount(userId: any,action: string) {
+export async function blockAccount(userId: any, action: string) {
   const accountData = {
     data: {
       action: action,
@@ -77,7 +80,9 @@ export async function blockAccount(userId: any,action: string) {
       throw Error("Failed to block user");
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -92,7 +97,10 @@ export const getInitials = (name: string) => {
   return initials.toUpperCase();
 };
 
-export async function updateUserPassword(account_uid: string, newPassword: string) {
+export async function updateUserPassword(
+  account_uid: string,
+  newPassword: string
+) {
   // /users/NTI5NjAwODAxMTI2MjIyODA=/change-password
   const data = {
     data: {
@@ -101,7 +109,9 @@ export async function updateUserPassword(account_uid: string, newPassword: strin
   };
   try {
     const response = await axios.put(
-      "https://narvas.3dservices.co.ug//users/" + account_uid + "/change-password",
+      "https://narvas.3dservices.co.ug//users/" +
+        account_uid +
+        "/change-password",
       data
     );
     if (response?.data.ok || response?.data) {
@@ -111,14 +121,15 @@ export async function updateUserPassword(account_uid: string, newPassword: strin
       throw Error("Failed to update user password");
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
 export async function fetchSingleUser(userId: string) {
   try {
     const response = await axios.get(
-     
       `https://narvas.3dservices.co.ug/users/${userId}/details`
     );
     if (response) {
@@ -127,7 +138,9 @@ export async function fetchSingleUser(userId: string) {
       throw Error("Failed to get user");
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 export const getCookie = (name: string) => {

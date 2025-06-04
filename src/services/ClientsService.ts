@@ -12,7 +12,13 @@ export async function getClients() {
       throw Error("Failed to get clients");
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+   if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
   }
 }
 
@@ -34,6 +40,12 @@ export async function createNewClient(
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
   }
 }

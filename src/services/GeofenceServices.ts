@@ -20,7 +20,9 @@ export async function createGeofence(
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -35,7 +37,9 @@ export async function getGeozones(geozoneOwner: String) {
       throw Error("Failed to get geozones");
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -61,7 +65,9 @@ export async function updateGeozones(
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -84,43 +90,54 @@ export async function attachDevisesToGeozone(
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
 export async function deleteGeozone(geozoneId: String) {
-    
   try {
-    const response = await customAxios.delete(
-      `geozones/${geozoneId}/delete`
+    const response = await customAxios.delete(`geozones/${geozoneId}/delete`);
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
+  }
+}
+
+export async function detachDevicesFromGeozone(
+  geozoneId: String,
+  deviceId: String
+) {
+  try {
+    const response = await customAxios.put(
+      `geozones/${geozoneId}/detach/${deviceId}/action`,
+      {}
     );
     if (response) {
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
-  }
-    
-}
-
-export async function detachDevicesFromGeozone(geozoneId: String, deviceId: String) {
-  try {
-    const response = await customAxios.put(`geozones/${geozoneId}/detach/${deviceId}/action`, {});
-    if(response) {
-      return response;
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
     }
-  } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
   }
 }
 export async function getGeofenceDevices(geozoneId: String) {
-  
   try {
-    const response = await customAxios.get(`geozones/devices/${geozoneId}/list`);
+    const response = await customAxios.get(
+      `geozones/devices/${geozoneId}/list`
+    );
     if (response) {
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }

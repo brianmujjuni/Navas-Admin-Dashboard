@@ -13,7 +13,9 @@ export async function blockDevice(deviceImei: String) {
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -30,7 +32,9 @@ export async function unlockDevice(deviceImei: String) {
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -48,7 +52,9 @@ export async function detachDevicesFromGeozone(
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -59,7 +65,9 @@ export async function getUnitsGeofence(deviceId: String) {
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -76,7 +84,9 @@ export async function deleteDvice(deviceImei: String) {
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -113,7 +123,9 @@ export async function updateDeviceProperties(
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -130,7 +142,9 @@ export async function detachDeviceFromEvents(
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -141,6 +155,8 @@ export async function getDeviceEvents(deviceId: string) {
       return response;
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
