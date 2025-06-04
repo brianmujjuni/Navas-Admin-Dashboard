@@ -56,7 +56,7 @@ const Reports = () => {
     { value: "overspeeding", label: "Overspeeding Report" },
     { value: "trips", label: "Trips Report" },
     // { value: "idiling", label: "Idiling Report" },
-    { value: "parking", label: "Parking Report" },
+    // { value: "parking", label: "Parking Report" },
     { value: "night_driving", label: "Night Driving Report" },
     { value: "geozone", label: "Geozone Report" },
     { value: "device_status", label: "Device Status Report" },
