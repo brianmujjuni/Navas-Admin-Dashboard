@@ -1,5 +1,6 @@
 import customAxios from "../custom-axios";
 import { getCookie } from "./UserService";
+import { formartDate } from "./utilities/Utilities";
 
 export async function getClients() {
   try {
@@ -42,11 +43,14 @@ export async function getDevicesReports(
   exportType: string,
   reportType: string
 ) {
+
+  
+
   const reportData = {
     data: {
       report_devices: devices,
-      start_date: startDate,
-      end_date: endDate,
+      start_date: formartDate(startDate),
+      end_date: formartDate(endDate),
       origin_user: clientId,
       report_state: "IGNITION_ON",
     },
@@ -71,7 +75,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
       }
@@ -92,7 +95,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
         if (
@@ -100,7 +102,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
       }
@@ -140,7 +141,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
         // throw Error(`err: ${(error as any).message}`);
@@ -166,7 +166,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
       }
@@ -187,7 +186,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
       }
@@ -213,7 +211,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
       }
@@ -234,7 +231,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
       }
@@ -259,7 +255,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
       }
@@ -280,7 +275,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
       }
@@ -306,7 +300,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
       }
@@ -317,7 +310,6 @@ export async function getDevicesReports(
           reportData
         );
         if (response) {
-         
           return response;
         } else {
           throw Error("Failed to get night driving reports");
@@ -328,7 +320,6 @@ export async function getDevicesReports(
           error !== null &&
           "response" in error
         ) {
-          // console.log('......',(error as any).response.data.message);
           throw Error(`${(error as any).response.data.message}`);
         }
       }
