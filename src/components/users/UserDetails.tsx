@@ -34,9 +34,11 @@ export default function UserDetails(props: any) {
   const [enablePassword, setEnablePassword] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [updating, setUpdating] = useState(false);
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -71,6 +73,7 @@ export default function UserDetails(props: any) {
   };
   const handlePasswordUpdate = async (data: FormData) => {
     try {
+      setUpdating(true);
       const response = await updateUserPassword(
         props?.userId,
         data.confirmPassword
@@ -81,6 +84,9 @@ export default function UserDetails(props: any) {
           text: "Password updated successfully",
           icon: "success",
         });
+        reset(); // Reset form fields
+        setEnablePassword(false); // Disable password fields
+        props.onHide();
       }
       props.onHide();
     } catch (error) {
@@ -89,6 +95,8 @@ export default function UserDetails(props: any) {
         text: `${(error as Error).message}`,
         icon: "error",
       });
+    } finally {
+      setUpdating(false);
     }
   };
   useEffect(() => {
@@ -111,9 +119,8 @@ export default function UserDetails(props: any) {
     };
     response();
   }, [props.account_uid]);
-  
+
   return (
-    
     <Modal
       {...props}
       size="lg"
@@ -185,7 +192,6 @@ export default function UserDetails(props: any) {
                 type="switch"
                 id="custom-switch"
                 label="Change Password"
-                
                 onClick={() => {
                   setEnablePassword(!enablePassword);
                 }}
@@ -311,21 +317,37 @@ export default function UserDetails(props: any) {
           <Modal.Footer>
             {loading ? (
               <Button variant="primary" disabled>
-              <Spinner
-                as="span"
-                animation="grow"
-                size="sm"
-                role="status"
-                aria-hidden="true"
-              />
-              Loading...
-            </Button>
+                <Spinner
+                  as="span"
+                  animation="grow"
+                  size="sm"
+                  role="status"
+                  aria-hidden="true"
+                />
+                Loading...
+              </Button>
             ) : (
-              <Button type="submit" disabled={!isValid}>
-                Save
+              <Button
+                type="submit"
+                disabled={enablePassword ? !isValid : false || updating}
+              >
+                {updating ? (
+                  <>
+                    <Spinner
+                      as="span"
+                      animation="grow"
+                      size="sm"
+                      role="status"
+                      aria-hidden="true"
+                    />
+                    Updating...
+                  </>
+                ) : (
+                  "Save"
+                )}
               </Button>
             )}
-            
+
             <Button onClick={props.onHide}>Close</Button>
           </Modal.Footer>
         </Form>
