@@ -55,22 +55,22 @@ const Reports = () => {
   const reportOptions = [
     { value: "overspeeding", label: "Overspeeding Report" },
     { value: "trips", label: "Trips Report" },
-    { value: "idiling", label: "Idiling Report" },
+    // { value: "idiling", label: "Idiling Report" },
     { value: "parking", label: "Parking Report" },
     { value: "night_driving", label: "Night Driving Report" },
-    {value: "geozone", label: "Geozone Report"},
+    { value: "geozone", label: "Geozone Report" },
     { value: "device_status", label: "Device Status Report" },
-    { value: "fuel_consumption", label: "Fuel Consumption Report" }
-    
+    { value: "fuel_consumption", label: "Fuel Consumption Report" },
+
     // { value: "stoppage", label: "Stoppage Report" },
     // { value: "harsh_acceleration", label: "Harsh Acceleration Report" },
     // { value: "harsh_breaking", label: "Harsh Breaking Report" },
     // { value: "harsh_cornering", label: "Harsh Cornering Report" },
-    
+
     // { value: "engine_hours", label: "Engine Hours Report" },
     // { value: "engine_status", label: "Engine Status Report" },
     // { value: "battery_status", label: "Battery Status Report" },
-    
+
     // { value: "device_config", label: "Device Configuration Report" },
     // { value: "device_communication", label: "Device Communication Report" },
     // { value: "device_location", label: "Device Location Report" },
