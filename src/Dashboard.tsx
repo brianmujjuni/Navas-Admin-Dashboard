@@ -10,24 +10,24 @@ const Dashboard = () => (
     <SearchSystem></SearchSystem>
     <NavigationBar></NavigationBar>
 
-    <div className="page-content">
-      <div className="page-container">
+    <div className="page-content ">
+      <div className="fluid">
         <div className="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
-          <div className="flex-grow-1">
+          {/* <div className="flex-grow-1">
             <h4 className="fs-18 fw-semibold mb-0">System Panel</h4>
           </div>
 
           <div className="text-end">
             <ol className="breadcrumb m-0 py-0">
-              <li className="breadcrumb-item active">Narvas-System</li>
+              <li className="breadcrumb-item active">Navas-System</li>
             </ol>
-          </div>
+          </div> */}
         </div>
 
-        <DashboardStats></DashboardStats>
+        <DashboardStats />
       </div>
 
-      <Footer/>
+      <Footer />
     </div>
   </div>
 );
