@@ -40,9 +40,9 @@ const FileViewer: React.FC<FileViewerProps> = ({ pdfUrl }) => {
 
   return (
     <div style={{ padding: "20px" }}>
-      <h2>File Viewer</h2>
+      {/* <h2>File Viewer</h2> */}
       
-      <div style={{ marginBottom: "20px" }}>
+      {/* <div style={{ marginBottom: "20px" }}>
         <button 
           onClick={handleDownload}
           disabled={isDownloading}
@@ -57,7 +57,7 @@ const FileViewer: React.FC<FileViewerProps> = ({ pdfUrl }) => {
         >
           {isDownloading ? "Downloading..." : `Download ${fileName}`}
         </button>
-      </div>
+      </div> */}
 
       {isPdf ? (
         <>
