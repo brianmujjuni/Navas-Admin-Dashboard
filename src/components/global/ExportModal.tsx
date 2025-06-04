@@ -14,7 +14,6 @@ export default function ExportModal(props: ModalProps) {
     <Modal.Header closeButton>
       <Modal.Title id="contained-modal-title-vcenter">
         Export PDF / Print
-
       </Modal.Title>
     </Modal.Header>
     <Modal.Body>

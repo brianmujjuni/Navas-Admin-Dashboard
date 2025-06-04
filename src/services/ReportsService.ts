@@ -1,6 +1,6 @@
-
 import customAxios from "../custom-axios";
 import { getCookie } from "./UserService";
+import { formartDate } from "./utilities/Utilities";
 
 export async function getClients() {
   try {
@@ -11,7 +11,10 @@ export async function getClients() {
       throw Error("Failed to get clients");
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      // console.log('......',(error as any).response.data.message);
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
 
@@ -40,14 +43,70 @@ export async function getDevicesReports(
   exportType: string,
   reportType: string
 ) {
+
+  
+
   const reportData = {
     data: {
       report_devices: devices,
-      start_date: startDate,
-      end_date: endDate,
+      start_date: formartDate(startDate),
+      end_date: formartDate(endDate),
       origin_user: clientId,
+      report_state: "IGNITION_ON",
     },
   };
+
+  //overspeeding report
+  if (reportType === "overspeeding") {
+    if (exportType === "excel") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/overspeeding/excel",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get overspeeding reports");
+        }
+      } catch (error) {
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
+      }
+    } else if (exportType === "pdf") {
+      try {
+        const response = await customAxios.post(
+          "data-house/reports/overspeeding/pdf",
+          reportData
+        );
+        if (response) {
+          return response.data;
+        } else {
+          throw Error("Failed to get overspeeding reports");
+        }
+      } catch (error) {
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
+      }
+    }
+  }
 
   //trips report
   if (reportType === "trips") {
@@ -77,69 +136,58 @@ export async function getDevicesReports(
           throw Error("Failed to get trips reports");
         }
       } catch (error) {
-        throw Error(`err: ${(error as any).message}`);
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
+        // throw Error(`err: ${(error as any).message}`);
       }
     }
   }
   //geozone
-  if (exportType === "excel") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/geozone/excel",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get geozone reports");
-      }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
-    }
-  } else if (exportType === "pdf") {
-    try {
-      const response = await customAxios.post(
-        "data-house/reports/geozone/pdf",
-        reportData
-      );
-      if (response) {
-        return response.data;
-      } else {
-        throw Error("Failed to get geozone reports");
-      }
-    } catch (error) {
-      throw Error(`err: ${(error as any).message}`);
-    }
-  }
-  //overspeeding report
-  if (reportType === "overspeeding") {
+  if (reportType === "geozone") {
     if (exportType === "excel") {
       try {
         const response = await customAxios.post(
-          "data-house/reports/overspeeding/excel",
+          "data-house/reports/geozone/excel",
           reportData
         );
         if (response) {
           return response.data;
         } else {
-          throw Error("Failed to get overspeeding reports");
+          throw Error("Failed to get geozone reports");
         }
       } catch (error) {
-        throw Error(`err: ${(error as any).message}`);
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
       }
     } else if (exportType === "pdf") {
       try {
         const response = await customAxios.post(
-          "data-house/reports/overspeeding/excel/pdf",
+          "data-house/reports/geozone/pdf",
           reportData
         );
         if (response) {
           return response.data;
         } else {
-          throw Error("Failed to get overspeeding reports");
+          throw Error("Failed to get geozone reports");
         }
       } catch (error) {
-        throw Error(`err: ${(error as any).message}`);
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
       }
     }
   }
@@ -158,7 +206,13 @@ export async function getDevicesReports(
           throw Error("Failed to get state reports");
         }
       } catch (error) {
-        throw Error(`err: ${(error as any).message}`);
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
       }
     } else if (exportType === "pdf") {
       try {
@@ -172,7 +226,13 @@ export async function getDevicesReports(
           throw Error("Failed to get state reports");
         }
       } catch (error) {
-        throw Error(`err: ${(error as any).message}`);
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
       }
     }
   }
@@ -190,7 +250,13 @@ export async function getDevicesReports(
           throw Error("Failed to get state reports");
         }
       } catch (error) {
-        throw Error(`err: ${(error as any).message}`);
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
       }
     } else if (exportType === "pdf") {
       try {
@@ -204,7 +270,13 @@ export async function getDevicesReports(
           throw Error("Failed to get state reports");
         }
       } catch (error) {
-        throw Error(`err: ${(error as any).message}`);
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
       }
     }
   }
@@ -223,7 +295,13 @@ export async function getDevicesReports(
           throw Error("Failed to get night driving reports");
         }
       } catch (error) {
-        throw Error(`err: ${(error as any).message}`);
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
       }
     } else if (exportType === "pdf") {
       try {
@@ -232,13 +310,18 @@ export async function getDevicesReports(
           reportData
         );
         if (response) {
-          console.log(".....", response);
           return response;
         } else {
           throw Error("Failed to get night driving reports");
         }
       } catch (error) {
-        throw Error(`err: ${(error as any).message}`);
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "response" in error
+        ) {
+          throw Error(`${(error as any).response.data.message}`);
+        }
       }
     }
   }

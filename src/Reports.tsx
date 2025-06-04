@@ -58,27 +58,31 @@ const Reports = () => {
     { value: "idiling", label: "Idiling Report" },
     { value: "parking", label: "Parking Report" },
     { value: "night_driving", label: "Night Driving Report" },
-    { value: "stoppage", label: "Stoppage Report" },
-    { value: "harsh_acceleration", label: "Harsh Acceleration Report" },
-    { value: "harsh_breaking", label: "Harsh Breaking Report" },
-    { value: "harsh_cornering", label: "Harsh Cornering Report" },
-    { value: "fuel_consumption", label: "Fuel Consumption Report" },
-    { value: "engine_hours", label: "Engine Hours Report" },
-    { value: "engine_status", label: "Engine Status Report" },
-    { value: "battery_status", label: "Battery Status Report" },
+    {value: "geozone", label: "Geozone Report"},
     { value: "device_status", label: "Device Status Report" },
-    { value: "device_config", label: "Device Configuration Report" },
-    { value: "device_communication", label: "Device Communication Report" },
-    { value: "device_location", label: "Device Location Report" },
-    { value: "device_speed", label: "Device Speed Report" },
-    { value: "device_temperature", label: "Device Temperature Report" },
-    { value: "device_voltage", label: "Device Voltage Report" },
-    { value: "device_fuel", label: "Device Fuel Report" },
-    { value: "device_ignition", label: "Device Ignition Report" },
-    { value: "device_acceleration", label: "Device Acceleration Report" },
-    { value: "device_breaking", label: "Device Breaking Report" },
+    { value: "fuel_consumption", label: "Fuel Consumption Report" }
+    
+    // { value: "stoppage", label: "Stoppage Report" },
+    // { value: "harsh_acceleration", label: "Harsh Acceleration Report" },
+    // { value: "harsh_breaking", label: "Harsh Breaking Report" },
+    // { value: "harsh_cornering", label: "Harsh Cornering Report" },
+    
+    // { value: "engine_hours", label: "Engine Hours Report" },
+    // { value: "engine_status", label: "Engine Status Report" },
+    // { value: "battery_status", label: "Battery Status Report" },
+    
+    // { value: "device_config", label: "Device Configuration Report" },
+    // { value: "device_communication", label: "Device Communication Report" },
+    // { value: "device_location", label: "Device Location Report" },
+    // { value: "device_speed", label: "Device Speed Report" },
+    // { value: "device_temperature", label: "Device Temperature Report" },
+    // { value: "device_voltage", label: "Device Voltage Report" },
+    // { value: "device_fuel", label: "Device Fuel Report" },
+    // { value: "device_ignition", label: "Device Ignition Report" },
+    // { value: "device_acceleration", label: "Device Acceleration Report" },
+    // { value: "device_breaking", label: "Device Breaking Report" },
   ];
-  
+
   useEffect(() => {
     const fetchClients = async () => {
       try {
@@ -95,7 +99,7 @@ const Reports = () => {
           setClient(data);
         }
       } catch (error) {
-        toast(`Error fetching clients: ${error}`, {
+        toast(`${error}`, {
           type: "error",
           position: "top-right",
           autoClose: 5000,
@@ -126,7 +130,7 @@ const Reports = () => {
           setUnits(data);
         }
       } catch (error) {
-        toast.error(`Error fetching devices: ${error}`, {
+        toast.error(`${error}`, {
           position: "top-right",
           autoClose: 5000,
         });
@@ -138,7 +142,6 @@ const Reports = () => {
   }, [selectedClients]);
 
   useEffect(() => {
-    
     const fetchAllDownloadableReports = async () => {
       try {
         const response = await getUserDownloadableReports();
@@ -147,7 +150,7 @@ const Reports = () => {
           setDownloadableReports(response);
         }
       } catch (error) {
-        toast.error(`Error fetching devices: ${error}`, {
+        toast.error(`${error}`, {
           position: "top-right",
           autoClose: 5000,
         });
@@ -175,7 +178,7 @@ const Reports = () => {
         setFileUrl(response.file_url);
       }
     } catch (error) {
-      toast.error(`Error fetching devices: ${error}`, {
+      toast.error(`${error}`, {
         position: "top-right",
         autoClose: 5000,
       });
@@ -183,7 +186,6 @@ const Reports = () => {
     setIsFetching(false);
   };
   const handleDowloadableReports = (reportUrl: string) => {
-    console.log(reportUrl);
     setFileUrl(reportUrl);
     setModalShow(true);
   };
@@ -276,7 +278,7 @@ const Reports = () => {
                       <Form.Group controlId="formStartDate">
                         <Form.Control
                           type="date"
-                          placeholder="YYYY-MM-DD"
+                          placeholder="yyyy-MM-dd"
                           required
                           value={startDate || ""}
                           // min={new Date().toISOString().split("T")[0]} // Optional: set min date to today
@@ -307,7 +309,7 @@ const Reports = () => {
                       <Form.Group controlId="formEndtDate">
                         <Form.Control
                           type="date"
-                          placeholder="YYYY-MM-DD"
+                          placeholder="yyyy-MM-dd"
                           required
                           value={endDate || ""}
                           min={new Date().toISOString().split("T")[0]} // Optional: set min date to today
@@ -394,7 +396,9 @@ const Reports = () => {
                             >
                               <FaFilePdf
                                 size={20}
-                                onClick={() => handleDowloadableReports(report?.file_link)}
+                                onClick={() =>
+                                  handleDowloadableReports(report?.file_link)
+                                }
                                 style={{ cursor: "pointer" }}
                               />
                               <ExportModal
