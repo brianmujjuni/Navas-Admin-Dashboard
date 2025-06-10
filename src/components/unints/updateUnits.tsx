@@ -27,6 +27,7 @@ export default function UpdateUnits({
   onClose,
   selectedDevice,
 }: UpdateDevicesProps) {
+  console.log(selectedDevice);
   const [deviceName, setDeviceName] = useState(
     selectedDevice?.device_name || ""
   );
@@ -37,6 +38,10 @@ export default function UpdateUnits({
   const [simCard, setSimCard] = useState(selectedDevice?.simcard || "");
   const [currentSimcard, setcurrentSimcard] = useState(
     selectedDevice?.current_simcard || ""
+  );
+
+  const [currentSimCardUid, setCurrentSimCardUid] = useState(
+    selectedDevice?.simcard || ""
   );
   const [carMake, setCarMake] = useState(selectedDevice?.car_make || "");
   const [carModel, setCarModel] = useState(selectedDevice?.car_model || "");
@@ -65,6 +70,7 @@ export default function UpdateUnits({
       setVinNumber(selectedDevice.vin_number || "");
       setCarType(selectedDevice.car_type || "");
       setcurrentSimcard(selectedDevice.current_simcard || "");
+      setCurrentSimCardUid(selectedDevice?.simcard || "");
       setClientUid(selectedDevice?.client_uid || "");
     }
   }, [selectedDevice]);
@@ -96,31 +102,19 @@ export default function UpdateUnits({
     fetchData();
   }, []);
 
-  // "data":{
-  //       "device_imei": "350317174898480",
-  //       "device_name": "UBM 521B",
-  //       "simcard": "MTQ4MjA0MzQyNDg2ODk4ODE=",
-  //       "current_simcard": "MTcwNjE2MTE4OTg4NDQ1MzM=",
-  //       "car_make": "Toyota",
-  //       "car_model": "Harrier",
-  //       "client": "4059196375948222288046452781a5fd1a",
-  //       "vin_number": "001111101",
-  //       "car_type": "seadan"
-  //   }
-
   const handleUpdate = useCallback(async () => {
-    console.log("...", {
-      deviceImei,
-      deviceName,
-      simCard,
-      currentSimcard,
-      carMake,
-      carModel,
-      clientName,
-      vinNumber,
-      carType,
-      clientUid,
-    });
+    // console.log("...", {
+    //   deviceImei,
+    //   deviceName,
+    //   simCard,
+    //   currentSimCardUid,
+    //   carMake,
+    //   carModel,
+    //   clientName,
+    //   vinNumber,
+    //   carType,
+    //   clientUid,
+    // });
     if (
       !deviceName ||
       !deviceImei ||
@@ -141,7 +135,7 @@ export default function UpdateUnits({
         deviceImei,
         deviceName,
         simCard,
-        currentSimcard,
+        currentSimCardUid,
         carMake,
         carModel,
         clientName,
