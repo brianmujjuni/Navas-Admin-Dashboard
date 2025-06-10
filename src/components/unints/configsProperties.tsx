@@ -344,6 +344,9 @@ export default function configsProperties({
         <Button variant="secondary" onClick={onClose}>
           Close
         </Button>
+        <Button variant="primary" >
+          Update
+        </Button>
       </Modal.Footer>
     </Modal>
   );
