@@ -56,7 +56,15 @@ export default function configsProperties({
             </Col>
           </Row>
           <hr className="" />
-          {/* {selectedHardware[0] !== "teltonika" && selectedHardware[0] !== "xirgo_global" ? ( */}
+          {selectedHardware.length === 0 || selectedHardware[0] === "none" ? (
+            <Row md={12} className="mt-3">
+              <Col md={12}>
+                <Alert variant="info">
+                  Please select a hardware type to see configuration options.
+                </Alert>
+              </Col>
+            </Row>
+          ) : (
             <>
               <Row md={12} className="step-content">
                 <Col md={4}>
@@ -329,15 +337,7 @@ export default function configsProperties({
                 </>
               )}
             </>
-          {/* ) : (
-            <Row md={12} className="mt-3">
-              <Col md={12}>
-                <Alert variant="info">
-                  Please select a hardware type to see configuration options.
-                </Alert>
-              </Col>
-            </Row>
-          )} */}
+          )}
         </>
       </Modal.Body>
       <Modal.Footer className="d-flex justify-content-between">
