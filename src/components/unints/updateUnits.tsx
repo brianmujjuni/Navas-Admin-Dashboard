@@ -27,23 +27,26 @@ export default function UpdateUnits({
   onClose,
   selectedDevice,
 }: UpdateDevicesProps) {
-  console.log(selectedDevice)
   const [deviceName, setDeviceName] = useState(
     selectedDevice?.device_name || ""
   );
   const [deviceImei, setDeviceImei] = useState(
     selectedDevice?.device_imei || ""
   );
+
   const [simCard, setSimCard] = useState(selectedDevice?.simcard || "");
-  const [carMake, setCarMake] = useState(selectedDevice?.car_make || "");
-  const [carModel, setCarModel] = useState(selectedDevice?.car_model || "");
-  const [clientName, setClientName] = useState(selectedDevice?.client || "");
-  
-  const [vinNumber, setVinNumber] = useState(selectedDevice?.vin_number || "");
-  const [carType, setCarType] = useState(selectedDevice?.car_type || "");
   const [currentSimcard, setcurrentSimcard] = useState(
     selectedDevice?.current_simcard || ""
   );
+  const [carMake, setCarMake] = useState(selectedDevice?.car_make || "");
+  const [carModel, setCarModel] = useState(selectedDevice?.car_model || "");
+  const [clientName, setClientName] = useState(
+    selectedDevice?.client_uid || selectedDevice?.client || ""
+  );
+
+  const [vinNumber, setVinNumber] = useState(selectedDevice?.vin_number || "");
+  const [carType, setCarType] = useState(selectedDevice?.car_type || "");
+
   const [clientUid, setClientUid] = useState(selectedDevice?.client_uid || "");
 
   const [clients, setClients] = useState<Client[]>([]);
@@ -58,7 +61,7 @@ export default function UpdateUnits({
       setSimCard(selectedDevice.simcard || "");
       setCarMake(selectedDevice.car_make || "");
       setCarModel(selectedDevice.car_model || "");
-      setClientName(selectedDevice.client || "");
+      setClientName(selectedDevice.client_uid || selectedDevice.client || "");
       setVinNumber(selectedDevice.vin_number || "");
       setCarType(selectedDevice.car_type || "");
       setcurrentSimcard(selectedDevice.current_simcard || "");
@@ -106,7 +109,7 @@ export default function UpdateUnits({
   //   }
 
   const handleUpdate = useCallback(async () => {
-    console.log('...',{
+    console.log("...", {
       deviceImei,
       deviceName,
       simCard,
@@ -115,9 +118,9 @@ export default function UpdateUnits({
       carModel,
       clientName,
       vinNumber,
-      carType
-    }
-    );
+      carType,
+      clientUid,
+    });
     if (
       !deviceName ||
       !deviceImei ||
@@ -134,28 +137,28 @@ export default function UpdateUnits({
 
     try {
       setIsLoading(true);
-      // const response = await updateDeviceProperties(
-      //   deviceImei,
-      //   deviceName,
-      //   simCard,
-      //   currentSimcard,
-      //   carMake,
-      //   carModel,
-      //   clientName,
-      //   vinNumber,
-      //   carType
-      // );
+      const response = await updateDeviceProperties(
+        deviceImei,
+        deviceName,
+        simCard,
+        currentSimcard,
+        carMake,
+        carModel,
+        clientName,
+        vinNumber,
+        carType
+      );
 
-      // if (response) {
-      //   toast.success("Device updated successfully", {
-      //     position: "top-right",
-      //     autoClose: 2000,
-      //     hideProgressBar: false,
-      //     closeOnClick: true,
-      //     pauseOnHover: true,
-      //   });
-      //   onClose();
-      // }
+      if (response) {
+        toast.success("Device updated successfully", {
+          position: "top-right",
+          autoClose: 2000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+        });
+        onClose();
+      }
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : "An unknown error occurred";
@@ -203,14 +206,26 @@ export default function UpdateUnits({
               </Form.Group>
             </Col>
             <Col md={4}>
-              <Form.Group controlId="formSimCard">
+              <Form.Group>
                 <Form.Label>Select Simcard</Form.Label>
                 <Form.Select
                   value={simCard}
-                  onChange={(e) => setSimCard(e.target.value)}
+                  onChange={(e) => {
+                    setSimCard(e.target.value);
+                    // Update currentSimcard to show the selected number
+                    const selectedSim = simCards.find(
+                      (s) => s.simcard_uid === e.target.value
+                    );
+                    if (selectedSim) {
+                      setcurrentSimcard(selectedSim.simcard_number);
+                    }
+                  }}
                   required
                 >
-                  <option value={simCard}>{currentSimcard}</option>
+                  <option value={simCard}>
+                    {simCards.find((s) => s.simcard_uid === simCard)
+                      ?.simcard_number || currentSimcard}
+                  </option>
                   <option value="">Select Simcard...</option>
                   {simCards.map((simcard) => (
                     <option
@@ -251,22 +266,31 @@ export default function UpdateUnits({
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group controlId="formClient">
-                <Form.Label>Select Client</Form.Label>
-                <Form.Select
-                  value={clientName}
-                  onChange={(e) => setClientName(e.target.value)}
-                  required
-                >
-                  <option value={clientUid}>{clientName}</option>
-                  <option value="">Select Client...</option>
-                  {clients.map((client) => (
-                    <option key={client.client_uid} value={client.client_uid}>
-                      {client.client_name}
-                    </option>
-                  ))}
-                </Form.Select>
-              </Form.Group>
+              <Form.Select
+                value={clientName}
+                onChange={(e) => {
+                  setClientName(e.target.value);
+                  // Also update clientUid if needed
+                  const selectedClient = clients.find(
+                    (c) => c.client_uid === e.target.value
+                  );
+                  if (selectedClient) {
+                    setClientUid(selectedClient.client_uid);
+                  }
+                }}
+                required
+              >
+                <option value={clientName}>
+                  {clients.find((c) => c.client_uid === clientName)
+                    ?.client_name || clientName}
+                </option>
+                <option value="">Select Client...</option>
+                {clients.map((client) => (
+                  <option key={client.client_uid} value={client.client_uid}>
+                    {client.client_name}
+                  </option>
+                ))}
+              </Form.Select>
             </Col>
           </Row>
 
