@@ -144,7 +144,7 @@ export default function UpdateUnits({
       );
 
       if (response) {
-        toast.success("Device updated successfully", {
+        toast.success("Device properties updated successfully", {
           position: "top-right",
           autoClose: 2000,
           hideProgressBar: false,
