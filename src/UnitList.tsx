@@ -58,6 +58,7 @@ function UnitListing() {
   const [selectedDeviceGeo, setSelectedDeviceGeo] = useState("");
   const [isShowDeviceEventsModal, setIsShowDeviceEventsModal] = useState(false);
   const [selectedEventsDevice, setSelectedEventsDevice] = useState<any>({});
+  const [selectedConfigDevice, setSelectedConfigDevice] = useState<any>({});
 
   const handleShowOptions = () => {
     setShowOptions(!showOptions);
@@ -72,8 +73,9 @@ function UnitListing() {
     setSelectedEventsDevice(deviceImei);
   };
 
-  const handleConfigsProperties = () => {
+  const handleConfigsProperties = (device_imei: string) => {
     setIsShowConfigsProperties(true);
+    setSelectedConfigDevice(device_imei)
   };
   useEffect(() => {
     getAllConfigured_Units();
@@ -235,7 +237,6 @@ function UnitListing() {
       vin_number: String,
       car_type: String,
       client_uid: String
-
     ) => {
       setIsShowEditModal(true);
       setSelectedDevice({
@@ -248,7 +249,7 @@ function UnitListing() {
         vin_number,
         car_type,
         car_make,
-        client_uid
+        client_uid,
       });
     },
     []
@@ -414,7 +415,11 @@ function UnitListing() {
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
-                                <Dropdown.Item onClick={()=>handleConfigsProperties()}>
+                                <Dropdown.Item
+                                  onClick={() =>
+                                    handleConfigsProperties(unit.device_imei)
+                                  }
+                                >
                                   <FaCog className="me-1" size={16} />
                                   <span className="fs-6 text  ">
                                     Configs & Properties
@@ -512,8 +517,8 @@ function UnitListing() {
       />
       <ConfigsProperties
         isModalOpen={isShowConfigsProperties} // This should be controlled by your state
+        selectedDevice={selectedConfigDevice}
         onClose={() => setIsShowConfigsProperties(false)} // Define your close handler
-        
       />
     </>
   );

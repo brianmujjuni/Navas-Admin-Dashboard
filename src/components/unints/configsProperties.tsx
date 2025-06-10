@@ -14,6 +14,7 @@ import SearchableMultiSelect from "../global/SearchableFilter";
 
 interface ConfigsPropertiesProps {
   isModalOpen: boolean;
+  selectedDevice: any;
   onClose: () => void;
 }
 
@@ -25,10 +26,21 @@ const hardwareOptions = [
 ];
 export default function configsProperties({
   isModalOpen,
+  selectedDevice,
   onClose,
 }: ConfigsPropertiesProps) {
   const [selectedHardware, setSelectedHardware] = useState<string[]>([]);
-  console.log("Selected Hardware:", selectedHardware[0]);
+  const [ignitionDetection, setIgnitionDetection] = useState("");
+  const [billingStatus,setBillingStatus] = useState("")
+  const [carType,setCarType] = useState("")
+  const [vinNumber,setVinNumber] = useState("")
+  const [client,setClient] = useState("")
+  const [carModel,setCarModel] = useState("")
+  const [carMake,setCarMake] = useState("")
+  const [driverDetection,setdriverDetection] = useState("")
+  const [engineBlocking,setEngineBlocking] = useState("")
+
+  console.log(".....", selectedDevice);
   return (
     <Modal show={isModalOpen} onHide={onClose} centered size="xl">
       <Modal.Header
@@ -71,6 +83,8 @@ export default function configsProperties({
                   <Form.Group controlId="formDeviceName">
                     <Form.Label>Ignition Detection</Form.Label>
                     <Form.Control
+                      value={ignitionDetection}
+                      onChange={(e) => setIgnitionDetection(e.target.value)}
                       type="text"
                       placeholder="Ignition Detection"
                       required
@@ -104,7 +118,7 @@ export default function configsProperties({
                   <Row md={12} className="mt-3">
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
-                        <Form.Label>Car Make</Form.Label>
+                        <Form.Label>Fuel Consumption</Form.Label>
                         <Form.Control
                           type="text"
                           placeholder="Enter device name"
@@ -114,7 +128,7 @@ export default function configsProperties({
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
-                        <Form.Label>Car Model</Form.Label>
+                        <Form.Label>Fuel Level</Form.Label>
                         <Form.Control
                           type="text"
                           placeholder="Enter device name"
@@ -124,7 +138,7 @@ export default function configsProperties({
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
-                        <Form.Label>Search Client</Form.Label>
+                        <Form.Label>Milage Reading</Form.Label>
                         <Form.Control
                           type="text"
                           placeholder="Enter device name"
@@ -136,7 +150,7 @@ export default function configsProperties({
                   <Row md={12} className="mt-3">
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
-                        <Form.Label>Vin Number</Form.Label>
+                        <Form.Label>Engine Rotations (RPM)</Form.Label>
                         <Form.Control
                           type="text"
                           placeholder="Enter device name"
@@ -146,7 +160,7 @@ export default function configsProperties({
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
-                        <Form.Label>Unit Type</Form.Label>
+                        <Form.Label>Temperature</Form.Label>
                         <Form.Control
                           type="text"
                           placeholder="Enter device name"
@@ -156,7 +170,7 @@ export default function configsProperties({
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
-                        <Form.Label>Billing Plan</Form.Label>
+                        <Form.Label>Weight</Form.Label>
                         <Form.Control
                           type="text"
                           placeholder="Enter device name"
@@ -344,9 +358,7 @@ export default function configsProperties({
         <Button variant="secondary" onClick={onClose}>
           Close
         </Button>
-        <Button variant="primary" >
-          Update
-        </Button>
+        <Button variant="primary">Update</Button>
       </Modal.Footer>
     </Modal>
   );
