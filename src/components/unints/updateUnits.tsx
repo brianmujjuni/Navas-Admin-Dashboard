@@ -92,7 +92,7 @@ export default function UpdateUnits({
           setSimCards(simCardsResponse.data || []);
         }
       } catch (error) {
-        console.error("Error fetching data:", error);
+        
         toast.error("Failed to load data");
       } finally {
         setIsLoading(false);

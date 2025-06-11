@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Modal,
   Container,
@@ -11,6 +11,7 @@ import {
   Alert,
 } from "react-bootstrap";
 import SearchableMultiSelect from "../global/SearchableFilter";
+import { getDeviceParameter } from "../../services/UnitsService";
 
 interface ConfigsPropertiesProps {
   isModalOpen: boolean;
@@ -31,16 +32,109 @@ export default function configsProperties({
 }: ConfigsPropertiesProps) {
   const [selectedHardware, setSelectedHardware] = useState<string[]>([]);
   const [ignitionDetection, setIgnitionDetection] = useState("");
-  const [billingStatus,setBillingStatus] = useState("")
-  const [carType,setCarType] = useState("")
-  const [vinNumber,setVinNumber] = useState("")
-  const [client,setClient] = useState("")
-  const [carModel,setCarModel] = useState("")
-  const [carMake,setCarMake] = useState("")
-  const [driverDetection,setdriverDetection] = useState("")
-  const [engineBlocking,setEngineBlocking] = useState("")
+  const [engineBlocking, setEngineBlocking] = useState("");
+  const [driverDetection, setDriverDetection] = useState("");
+  const [fuelConsumption, setFuelConsumption] = useState("");
+  const [fuelLevel, setFuelLevel] = useState("");
+  const [milageReading, setMilageReading] = useState("");
+  const [engineRotations, setEngineRotations] = useState("");
+  const [temperature, setTemperature] = useState("");
+  const [weight, setWeight] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  console.log(".....", selectedDevice);
+  useEffect(() => {
+    const fetchDeviceConfig = async () => {
+      setIsLoading(true);
+      try {
+        // const response = await getDeviceParameter(selectedDevice,"driver_detection");
+        const [
+          driverDetctionResponse,
+          ignitionDetectionResponse,
+          engineBlockingResponse,
+          fuelConsumptionResponse,
+          fuelLevelResponse,
+          milageReadingResponse,
+          engineRpmResponse,
+          temperatureReadingResponse,
+          weightReadingResponse,
+        ] = await Promise.all([
+          getDeviceParameter(selectedDevice, "driver_detection"),
+          getDeviceParameter(selectedDevice, "ignition_detection"),
+          getDeviceParameter(selectedDevice, "engine_blocking_state"),
+          getDeviceParameter(selectedDevice, "fuel_consumption"),
+          getDeviceParameter(selectedDevice, "fuel_level"),
+          getDeviceParameter(selectedDevice, "mileage_reading"),
+          getDeviceParameter(selectedDevice, "engine_rpm"),
+          getDeviceParameter(selectedDevice, "temperature_reading"),
+          getDeviceParameter(selectedDevice, "weight_reading"),
+        ]);
+        if (driverDetctionResponse.data) {
+          setDriverDetection(driverDetctionResponse?.data?.driver_detection);
+        }
+        if (ignitionDetectionResponse) {
+          const ignitionValue =
+            ignitionDetectionResponse?.data?.ignition_detection === "no-config"
+              ? ""
+              : ignitionDetectionResponse?.data?.ignition_detection;
+          setIgnitionDetection(ignitionValue);
+        }
+        if (engineBlockingResponse) {
+          // console.log(
+          //   "engine detection",
+          //   engineBlockingResponse?.data.engine_blocking_state
+          // );
+          setEngineBlocking(
+            engineBlockingResponse?.data?.engine_blocking_state
+          );
+        }
+        if (fuelConsumptionResponse) {
+          // console.log("fuel consumption", fuelConsumptionResponse?.data.fuel_consumption);
+          setFuelConsumption(fuelConsumptionResponse?.data.fuel_consumption);
+        }
+        if (fuelLevelResponse) {
+          // console.log("fuel level", fuelLevelResponse?.data.fuel_level);
+          setFuelLevel(fuelLevelResponse?.data?.fuel_level);
+        }
+        if (milageReadingResponse) {
+          // console.log("milage reading", milageReadingResponse?.data.mileage_reading);
+          setMilageReading(milageReadingResponse?.data?.mileage_reading);
+        }
+        if (engineRpmResponse) {
+          // console.log("engine rotation", engineRpmResponse?.data.engine_rpm);
+          setEngineRotations(engineRpmResponse?.data?.engine_rpm);
+        }
+        if (temperatureReadingResponse) {
+          // console.log("engine rotation", engineRpmResponse?.data.engine_rpm);
+          setTemperature(temperatureReadingResponse?.data?.temperature_reading);
+        }
+        if (weightReadingResponse) {
+          console.log(
+            "weight",
+            (weightReadingResponse.data.weight_reading =
+              weightReadingResponse?.data?.weight_reading === "no-config"
+                ? ""
+                : weightReadingResponse?.data?.weight_reading)
+          );
+          setWeight(
+            (weightReadingResponse.data.weight_reading =
+              weightReadingResponse?.data?.weight_reading === "no-config"
+                ? ""
+                : weightReadingResponse?.data?.weight_reading)
+          );
+        }
+        // console.log('hiiiii',ignitionResponse.data.driver_detection);temperature_reading
+      } catch (error) {
+        if (error instanceof Error) {
+          console.log(error.message);
+        } else {
+          console.log(error);
+        }
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchDeviceConfig();
+  }, [selectedDevice]);
   return (
     <Modal show={isModalOpen} onHide={onClose} centered size="xl">
       <Modal.Header
@@ -95,6 +189,7 @@ export default function configsProperties({
                   <Form.Group controlId="formDeviceName">
                     <Form.Label>Engine Blocking</Form.Label>
                     <Form.Control
+                      value={engineBlocking}
                       type="text"
                       placeholder="Enter device name"
                       required
@@ -105,6 +200,7 @@ export default function configsProperties({
                   <Form.Group controlId="formDeviceName">
                     <Form.Label>Driver Detection</Form.Label>
                     <Form.Control
+                      value={driverDetection}
                       type="text"
                       placeholder="Enter device name"
                       required
@@ -120,6 +216,7 @@ export default function configsProperties({
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Consumption</Form.Label>
                         <Form.Control
+                          value={fuelConsumption}
                           type="text"
                           placeholder="Enter device name"
                           required
@@ -130,6 +227,7 @@ export default function configsProperties({
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Level</Form.Label>
                         <Form.Control
+                          value={fuelLevel}
                           type="text"
                           placeholder="Enter device name"
                           required
@@ -140,6 +238,7 @@ export default function configsProperties({
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Milage Reading</Form.Label>
                         <Form.Control
+                          value={milageReading}
                           type="text"
                           placeholder="Enter device name"
                           required
@@ -152,6 +251,7 @@ export default function configsProperties({
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Engine Rotations (RPM)</Form.Label>
                         <Form.Control
+                          value={engineRotations}
                           type="text"
                           placeholder="Enter device name"
                           required
@@ -162,6 +262,7 @@ export default function configsProperties({
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Temperature</Form.Label>
                         <Form.Control
+                          value={temperature}
                           type="text"
                           placeholder="Enter device name"
                           required
@@ -172,6 +273,7 @@ export default function configsProperties({
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Weight</Form.Label>
                         <Form.Control
+                          value={weight}
                           type="text"
                           placeholder="Enter device name"
                           required

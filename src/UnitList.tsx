@@ -75,7 +75,7 @@ function UnitListing() {
 
   const handleConfigsProperties = (device_imei: string) => {
     setIsShowConfigsProperties(true);
-    setSelectedConfigDevice(device_imei)
+    setSelectedConfigDevice(device_imei);
   };
   useEffect(() => {
     getAllConfigured_Units();
