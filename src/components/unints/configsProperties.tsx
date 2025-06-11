@@ -65,12 +65,13 @@ export default function configsProperties({
           getDeviceParameter(selectedDevice, "fuel_level"),
           getDeviceParameter(selectedDevice, "mileage_reading"),
           getDeviceParameter(selectedDevice, "engine_rpm"),
-          getDeviceParameter(selectedDevice, "temperature_reading"),
-          getDeviceParameter(selectedDevice, "weight_reading"),
+          getDeviceParameter(selectedDevice, "temprature"),
+          getDeviceParameter(selectedDevice, "weight"),
         ]);
         if (driverDetctionResponse.data) {
           setDriverDetection(driverDetctionResponse?.data?.driver_detection);
         }
+        ///
         if (ignitionDetectionResponse) {
           const ignitionValue =
             ignitionDetectionResponse?.data?.ignition_detection === "no-config"
@@ -78,51 +79,67 @@ export default function configsProperties({
               : ignitionDetectionResponse?.data?.ignition_detection;
           setIgnitionDetection(ignitionValue);
         }
+        ///
         if (engineBlockingResponse) {
-          // console.log(
-          //   "engine detection",
-          //   engineBlockingResponse?.data.engine_blocking_state
-          // );
-          setEngineBlocking(
-            engineBlockingResponse?.data?.engine_blocking_state
-          );
+          const engineBlockingValue =
+            engineBlockingResponse?.data?.engine_blocking_state === "no-config"
+              ? ""
+              : engineBlockingResponse?.data?.engine_blocking_state;
+
+          setEngineBlocking(engineBlockingValue);
         }
+        ///
         if (fuelConsumptionResponse) {
           // console.log("fuel consumption", fuelConsumptionResponse?.data.fuel_consumption);
-          setFuelConsumption(fuelConsumptionResponse?.data.fuel_consumption);
+          const fuelConsumptionValue =
+            fuelConsumptionResponse?.data.fuel_consumption === "no-config"
+              ? ""
+              : fuelConsumptionResponse?.data?.fuel_consumption;
+          setFuelConsumption(fuelConsumptionValue);
         }
+        ///
         if (fuelLevelResponse) {
-          // console.log("fuel level", fuelLevelResponse?.data.fuel_level);
-          setFuelLevel(fuelLevelResponse?.data?.fuel_level);
+          const fuelLevelValue =
+            fuelLevelResponse?.data?.fuel_level === "no-config"
+              ? ""
+              : fuelLevelResponse?.data?.fuel_level;
+          setFuelLevel(fuelLevelValue);
         }
+        ///
         if (milageReadingResponse) {
           // console.log("milage reading", milageReadingResponse?.data.mileage_reading);
-          setMilageReading(milageReadingResponse?.data?.mileage_reading);
+          const meleageReadingValue =
+            milageReadingResponse?.data?.mileage_reading === "no-config"
+              ? ""
+              : milageReadingResponse?.data?.mileage_reading;
+          setMilageReading(meleageReadingValue);
         }
+        ///
         if (engineRpmResponse) {
           // console.log("engine rotation", engineRpmResponse?.data.engine_rpm);
-          setEngineRotations(engineRpmResponse?.data?.engine_rpm);
+          const rpmValue =
+            engineRpmResponse?.data?.engine_rpm === "no-config"
+              ? ""
+              : engineRpmResponse?.data?.engine_rpm;
+          setEngineRotations(rpmValue);
         }
+        ///
         if (temperatureReadingResponse) {
           // console.log("engine rotation", engineRpmResponse?.data.engine_rpm);
-          setTemperature(temperatureReadingResponse?.data?.temperature_reading);
+          const temperatureValue =
+            temperatureReadingResponse?.data?.temprature === "no-config"
+              ? ""
+              : temperatureReadingResponse?.data?.temprature;
+          setTemperature(temperatureValue);
         }
         if (weightReadingResponse) {
-          console.log(
-            "weight",
-            (weightReadingResponse.data.weight_reading =
-              weightReadingResponse?.data?.weight_reading === "no-config"
-                ? ""
-                : weightReadingResponse?.data?.weight_reading)
-          );
-          setWeight(
-            (weightReadingResponse.data.weight_reading =
-              weightReadingResponse?.data?.weight_reading === "no-config"
-                ? ""
-                : weightReadingResponse?.data?.weight_reading)
-          );
+          const weightValue = (weightReadingResponse.data.weight =
+            weightReadingResponse?.data?.weight === "no-config"
+              ? ""
+              : weightReadingResponse?.data?.weight);
+
+          setWeight(weightValue);
         }
-        // console.log('hiiiii',ignitionResponse.data.driver_detection);temperature_reading
       } catch (error) {
         if (error instanceof Error) {
           console.log(error.message);
@@ -190,8 +207,9 @@ export default function configsProperties({
                     <Form.Label>Engine Blocking</Form.Label>
                     <Form.Control
                       value={engineBlocking}
+                      onChange={(e) => setEngineBlocking(e.target.value)}
                       type="text"
-                      placeholder="Enter device name"
+                      placeholder="Enter Engine Blocking"
                       required
                     />
                   </Form.Group>
@@ -201,8 +219,9 @@ export default function configsProperties({
                     <Form.Label>Driver Detection</Form.Label>
                     <Form.Control
                       value={driverDetection}
+                      onChange={(e) => setDriverDetection(e.target.value)}
                       type="text"
-                      placeholder="Enter device name"
+                      placeholder="Enter driver detection"
                       required
                     />
                   </Form.Group>
@@ -217,8 +236,9 @@ export default function configsProperties({
                         <Form.Label>Fuel Consumption</Form.Label>
                         <Form.Control
                           value={fuelConsumption}
+                          onChange={(e) => setFuelConsumption(e.target.value)}
                           type="text"
-                          placeholder="Enter device name"
+                          placeholder="Enter Fuel Consumption"
                           required
                         />
                       </Form.Group>
@@ -228,8 +248,9 @@ export default function configsProperties({
                         <Form.Label>Fuel Level</Form.Label>
                         <Form.Control
                           value={fuelLevel}
+                          onChange={(e) => setFuelLevel(e.target.value)}
                           type="text"
-                          placeholder="Enter device name"
+                          placeholder="Enter fuel level"
                           required
                         />
                       </Form.Group>
@@ -238,9 +259,10 @@ export default function configsProperties({
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Milage Reading</Form.Label>
                         <Form.Control
+                          onChange={(e) => setMilageReading(e.target.value)}
                           value={milageReading}
                           type="text"
-                          placeholder="Enter device name"
+                          placeholder="Enter mileage reading"
                           required
                         />
                       </Form.Group>
@@ -251,9 +273,10 @@ export default function configsProperties({
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Engine Rotations (RPM)</Form.Label>
                         <Form.Control
+                          onChange={(e) => setEngineRotations(e.target.value)}
                           value={engineRotations}
                           type="text"
-                          placeholder="Enter device name"
+                          placeholder="Enter engine rotations"
                           required
                         />
                       </Form.Group>
@@ -262,9 +285,10 @@ export default function configsProperties({
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Temperature</Form.Label>
                         <Form.Control
+                          onChange={(e) => setTemperature(e.target.value)}
                           value={temperature}
                           type="text"
-                          placeholder="Enter device name"
+                          placeholder="Enter device temperature"
                           required
                         />
                       </Form.Group>
@@ -273,9 +297,10 @@ export default function configsProperties({
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Weight</Form.Label>
                         <Form.Control
+                          onChange={(e) => setWeight(e.target.value)}
                           value={weight}
                           type="text"
-                          placeholder="Enter device name"
+                          placeholder="Enter device weight"
                           required
                         />
                       </Form.Group>
