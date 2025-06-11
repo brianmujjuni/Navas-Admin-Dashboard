@@ -1,17 +1,12 @@
-import { useEffect, useState } from "react";
-import {
-  Modal,
-  Container,
-  Row,
-  Col,
-  Card,
-  Form,
-  Button,
-  ProgressBar,
-  Alert,
-} from "react-bootstrap";
+import { useCallback, useEffect, useState } from "react";
+import { Modal, Row, Col, Form, Button, Alert } from "react-bootstrap";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 import SearchableMultiSelect from "../global/SearchableFilter";
-import { getDeviceParameter } from "../../services/UnitsService";
+import {
+  getDeviceParameter,
+  UpdateDeviceConfigs,
+} from "../../services/UnitsService";
 
 interface ConfigsPropertiesProps {
   isModalOpen: boolean;
@@ -152,6 +147,33 @@ export default function configsProperties({
     };
     fetchDeviceConfig();
   }, [selectedDevice]);
+
+  const handleConfigUpdate = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      const response = await UpdateDeviceConfigs();
+      if (response) {
+        toast.success("Device configurations updated successfully", {
+          position: "top-right",
+          autoClose: 2000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+        });
+        onClose();
+      }
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error ? error.message : "An unknown error occurred";
+      Swal.fire({
+        title: "Error",
+        text: errorMessage,
+        icon: "error",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
   return (
     <Modal show={isModalOpen} onHide={onClose} centered size="xl">
       <Modal.Header
@@ -485,7 +507,13 @@ export default function configsProperties({
         <Button variant="secondary" onClick={onClose}>
           Close
         </Button>
-        <Button variant="primary">Update</Button>
+        <Button
+          variant="primary"
+          onClick={handleConfigUpdate}
+          disabled={isLoading}
+        >
+          {isLoading ? "Updating..." : "Update Device"}
+        </Button>
       </Modal.Footer>
     </Modal>
   );
