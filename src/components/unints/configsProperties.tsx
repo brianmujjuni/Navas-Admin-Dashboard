@@ -128,6 +128,7 @@ export default function configsProperties({
           setTemperature(temperatureValue);
         }
         if (weightReadingResponse) {
+          console.log('weight...',weightReadingResponse.data.weight)
           const weightValue = (weightReadingResponse.data.weight =
             weightReadingResponse?.data?.weight === "no-config"
               ? ""

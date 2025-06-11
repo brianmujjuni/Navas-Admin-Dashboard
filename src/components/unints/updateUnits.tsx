@@ -260,6 +260,9 @@ export default function UpdateUnits({
               </Form.Group>
             </Col>
             <Col md={6}>
+            <Form.Group controlId="formclient">
+
+             <Form.Label>Client</Form.Label>
               <Form.Select
                 value={clientName}
                 onChange={(e) => {
@@ -285,6 +288,7 @@ export default function UpdateUnits({
                   </option>
                 ))}
               </Form.Select>
+              </Form.Group>
             </Col>
           </Row>
 
