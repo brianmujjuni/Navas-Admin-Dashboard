@@ -11,7 +11,7 @@ import {
 interface ConfigsPropertiesProps {
   isModalOpen: boolean;
   selectedDevice: any;
-  hardwareType: any
+  hardwareType: any;
   onClose: () => void;
 }
 
@@ -38,7 +38,7 @@ export default function configsProperties({
   const [temperature, setTemperature] = useState("");
   const [weight, setWeight] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  console.log(hardwareType)
+
   useEffect(() => {
     const fetchDeviceConfig = async () => {
       setIsLoading(true);
@@ -205,7 +205,7 @@ export default function configsProperties({
           </Row> */}
           <hr className="" />
           {/* {selectedHardware.length === 0 || selectedHardware[0] === "none" ? ( */}
-          { hardwareType == "" ? (
+          {hardwareType == "" ? (
             <Row md={12} className="mt-3">
               <Col md={12}>
                 <Alert variant="info">
@@ -316,37 +316,25 @@ export default function configsProperties({
               {/*  */}
 
               {/* {selectedHardware[0] === "teltonika" && ( */}
-              { hardwareType === "teltonika" && (
+              {hardwareType === "teltonika" && (
                 <>
                   <Row md={12} className="mt-3">
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din1 Work Time</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din2 Work Time</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din3 Work Time</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -354,31 +342,19 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Consuption</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Level</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Milage Reading</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -386,31 +362,19 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Engine RPM</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>State Of Change</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din4 Work Time</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -418,21 +382,13 @@ export default function configsProperties({
                     <Col md={6}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Temperature Reading</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={6}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Weight Reading</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -440,31 +396,19 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input1</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input2</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input3</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -472,11 +416,7 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input4</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select></Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
