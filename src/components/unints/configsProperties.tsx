@@ -177,6 +177,64 @@ export default function configsProperties({
       setIsLoading(false);
     }
   }, []);
+  
+  function XirgoParameters_List() {
+    const parameters = [
+      "Select Source",
+      "regtime",
+      "sats",
+      "speed",
+      "course",
+      "altitude",
+      "lon",
+      "lat",
+      "avl_driver",
+      "adc2",
+      "adc6",
+      "adc12",
+      "adc16",
+      "cell_id",
+      "engine_hours",
+      "f0",
+      "f100",
+      "f102",
+      "f103",
+      "lls_lvl_add1",
+      "lls_lvl_add2",
+      "lls_lvl_add3",
+      "lls_lvl_add4",
+      "lls_temp_add1",
+      "lls_temp_add2",
+      "lls_temp_add3",
+      "lls_temp_add4",
+      "can_taho",
+      "dallas_id_end",
+      "dallas_id_end_hex",
+      "dallas_id_end_hex_raw",
+      "engine_temp",
+      "mcc",
+      "mnc",
+      "odo",
+      "ta",
+    ];
+
+    return (
+      <>
+        {parameters.map((param) => (
+          <option key={param} value={param}>
+            {param}
+          </option>
+        ))}
+
+        {/* Dynamically generate IN-1 to IN-16 */}
+        {[...Array(16)].map((_, i) => (
+          <option key={`in${i + 1}`} value={`in${i + 1}`}>
+            IN-{i + 1}
+          </option>
+        ))}
+      </>
+    );
+  }
   return (
     <Modal show={isModalOpen} onHide={onClose} centered size="xl">
       <Modal.Header
@@ -222,7 +280,9 @@ export default function configsProperties({
                     <Form.Select
                       value={ignitionDetection}
                       onChange={(e) => setIgnitionDetection(e.target.value)}
-                    ></Form.Select>
+                    >
+                      <option>Select source</option>
+                    </Form.Select>
                   </Form.Group>
                 </Col>
                 <Col md={4}>
@@ -231,7 +291,9 @@ export default function configsProperties({
                     <Form.Select
                       value={engineBlocking}
                       onChange={(e) => setEngineBlocking(e.target.value)}
-                    ></Form.Select>
+                    >
+                      <option>Select source</option>
+                    </Form.Select>
                   </Form.Group>
                 </Col>
                 <Col md={4}>
@@ -240,7 +302,10 @@ export default function configsProperties({
                     <Form.Select
                       value={driverDetection}
                       onChange={(e) => setDriverDetection(e.target.value)}
-                    ></Form.Select>
+                    >
+                      <option>Select source</option>
+                      {/* {XirgoParameters_List()} */}
+                    </Form.Select>
                   </Form.Group>
                 </Col>
               </Row>
@@ -255,7 +320,9 @@ export default function configsProperties({
                         <Form.Select
                           value={fuelConsumption}
                           onChange={(e) => setFuelConsumption(e.target.value)}
-                        ></Form.Select>
+                        >
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
@@ -264,7 +331,9 @@ export default function configsProperties({
                         <Form.Select
                           value={fuelLevel}
                           onChange={(e) => setFuelLevel(e.target.value)}
-                        ></Form.Select>
+                        >
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
@@ -274,7 +343,9 @@ export default function configsProperties({
                         <Form.Select
                           onChange={(e) => setMilageReading(e.target.value)}
                           value={milageReading}
-                        ></Form.Select>
+                        >
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -286,7 +357,9 @@ export default function configsProperties({
                         <Form.Select
                           onChange={(e) => setEngineRotations(e.target.value)}
                           value={engineRotations}
-                        ></Form.Select>
+                        >
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
@@ -296,7 +369,9 @@ export default function configsProperties({
                         <Form.Select
                           onChange={(e) => setTemperature(e.target.value)}
                           value={temperature}
-                        ></Form.Select>
+                        >
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
@@ -322,19 +397,25 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din1 Work Time</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din2 Work Time</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din3 Work Time</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -342,19 +423,25 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Consuption</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Level</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Milage Reading</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -362,19 +449,25 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Engine RPM</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>State Of Change</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din4 Work Time</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -382,13 +475,17 @@ export default function configsProperties({
                     <Col md={6}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Temperature Reading</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={6}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Weight Reading</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -396,19 +493,25 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input1</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input2</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input3</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -416,7 +519,9 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input4</Form.Label>
-                        <Form.Select></Form.Select>
+                        <Form.Select>
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
