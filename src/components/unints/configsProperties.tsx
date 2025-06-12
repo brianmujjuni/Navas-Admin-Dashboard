@@ -38,7 +38,7 @@ export default function configsProperties({
   const [temperature, setTemperature] = useState("");
   const [weight, setWeight] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
+  console.log(hardwareType)
   useEffect(() => {
     const fetchDeviceConfig = async () => {
       setIsLoading(true);
@@ -187,9 +187,9 @@ export default function configsProperties({
       </Modal.Header>
       <Modal.Body>
         <>
-          <Row md={12} className="mb-3 justify-content-end">
-            {" "}
-            {/* Aligns entire row to right */}
+          {/* <Row md={12} className="mb-3 justify-content-end">
+            
+            
             <Col md={6}>
               <Form.Group controlId="formDeviceName">
                 <Form.Label>Select Hardware</Form.Label>
@@ -202,9 +202,10 @@ export default function configsProperties({
                 />
               </Form.Group>
             </Col>
-          </Row>
+          </Row> */}
           <hr className="" />
-          {selectedHardware.length === 0 || selectedHardware[0] === "none" ? (
+          {/* {selectedHardware.length === 0 || selectedHardware[0] === "none" ? ( */}
+          { hardwareType == "" ? (
             <Row md={12} className="mt-3">
               <Col md={12}>
                 <Alert variant="info">
@@ -314,7 +315,8 @@ export default function configsProperties({
 
               {/*  */}
 
-              {selectedHardware[0] === "teltonika" && (
+              {/* {selectedHardware[0] === "teltonika" && ( */}
+              { hardwareType === "teltonika" && (
                 <>
                   <Row md={12} className="mt-3">
                     <Col md={4}>
