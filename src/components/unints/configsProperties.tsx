@@ -11,6 +11,7 @@ import {
 interface ConfigsPropertiesProps {
   isModalOpen: boolean;
   selectedDevice: any;
+  hardwareType: any
   onClose: () => void;
 }
 
@@ -23,6 +24,7 @@ const hardwareOptions = [
 export default function configsProperties({
   isModalOpen,
   selectedDevice,
+  hardwareType,
   onClose,
 }: ConfigsPropertiesProps) {
   const [selectedHardware, setSelectedHardware] = useState<string[]>([]);
@@ -128,7 +130,7 @@ export default function configsProperties({
           setTemperature(temperatureValue);
         }
         if (weightReadingResponse) {
-          console.log('weight...',weightReadingResponse.data.weight)
+          console.log("weight...", weightReadingResponse.data.weight);
           const weightValue = (weightReadingResponse.data.weight =
             weightReadingResponse?.data?.weight === "no-config"
               ? ""
@@ -216,37 +218,28 @@ export default function configsProperties({
                 <Col md={4}>
                   <Form.Group controlId="formDeviceName">
                     <Form.Label>Ignition Detection</Form.Label>
-                    <Form.Control
+                    <Form.Select
                       value={ignitionDetection}
                       onChange={(e) => setIgnitionDetection(e.target.value)}
-                      type="text"
-                      placeholder="Ignition Detection"
-                      required
-                    />
+                    ></Form.Select>
                   </Form.Group>
                 </Col>
                 <Col md={4}>
                   <Form.Group controlId="formDeviceName">
                     <Form.Label>Engine Blocking</Form.Label>
-                    <Form.Control
+                    <Form.Select
                       value={engineBlocking}
                       onChange={(e) => setEngineBlocking(e.target.value)}
-                      type="text"
-                      placeholder="Enter Engine Blocking"
-                      required
-                    />
+                    ></Form.Select>
                   </Form.Group>
                 </Col>
                 <Col md={4}>
                   <Form.Group controlId="formDeviceName">
                     <Form.Label>Driver Detection</Form.Label>
-                    <Form.Control
+                    <Form.Select
                       value={driverDetection}
                       onChange={(e) => setDriverDetection(e.target.value)}
-                      type="text"
-                      placeholder="Enter driver detection"
-                      required
-                    />
+                    ></Form.Select>
                   </Form.Group>
                 </Col>
               </Row>
@@ -257,37 +250,30 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Consumption</Form.Label>
-                        <Form.Control
+
+                        <Form.Select
                           value={fuelConsumption}
                           onChange={(e) => setFuelConsumption(e.target.value)}
-                          type="text"
-                          placeholder="Enter Fuel Consumption"
-                          required
-                        />
+                        ></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Level</Form.Label>
-                        <Form.Control
+                        <Form.Select
                           value={fuelLevel}
                           onChange={(e) => setFuelLevel(e.target.value)}
-                          type="text"
-                          placeholder="Enter fuel level"
-                          required
-                        />
+                        ></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Milage Reading</Form.Label>
-                        <Form.Control
+
+                        <Form.Select
                           onChange={(e) => setMilageReading(e.target.value)}
                           value={milageReading}
-                          type="text"
-                          placeholder="Enter mileage reading"
-                          required
-                        />
+                        ></Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -295,37 +281,31 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Engine Rotations (RPM)</Form.Label>
-                        <Form.Control
+
+                        <Form.Select
                           onChange={(e) => setEngineRotations(e.target.value)}
                           value={engineRotations}
-                          type="text"
-                          placeholder="Enter engine rotations"
-                          required
-                        />
+                        ></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Temperature</Form.Label>
-                        <Form.Control
+
+                        <Form.Select
                           onChange={(e) => setTemperature(e.target.value)}
                           value={temperature}
-                          type="text"
-                          placeholder="Enter device temperature"
-                          required
-                        />
+                        ></Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Weight</Form.Label>
-                        <Form.Control
+
+                        <Form.Select
                           onChange={(e) => setWeight(e.target.value)}
                           value={weight}
-                          type="text"
-                          placeholder="Enter device weight"
-                          required
-                        />
+                        ></Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
