@@ -3,14 +3,17 @@ import { Modal, Row, Col, Form, Button, Alert } from "react-bootstrap";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import SearchableMultiSelect from "../global/SearchableFilter";
+
 import {
   getDeviceParameter,
+  TeltonikaConfigurations_List,
   UpdateDeviceConfigs,
 } from "../../services/UnitsService";
 
 interface ConfigsPropertiesProps {
   isModalOpen: boolean;
   selectedDevice: any;
+  hardwareType: any;
   onClose: () => void;
 }
 
@@ -23,6 +26,7 @@ const hardwareOptions = [
 export default function configsProperties({
   isModalOpen,
   selectedDevice,
+  hardwareType,
   onClose,
 }: ConfigsPropertiesProps) {
   const [selectedHardware, setSelectedHardware] = useState<string[]>([]);
@@ -35,7 +39,22 @@ export default function configsProperties({
   const [engineRotations, setEngineRotations] = useState("");
   const [temperature, setTemperature] = useState("");
   const [weight, setWeight] = useState("");
+  const [din1WorkTime, setDin1WorkTime] = useState("");
+  const [din2WorkTime, setDin2WorkTime] = useState("");
+  const [din3WorkTime, setDin3WorkTime] = useState("");
+  const [din4WorkTime, setDin4WorkTime] = useState("");
+  const [stateOfChange, setStateOfChange] = useState("");
+  const [customInput1,setCustomInput1] = useState("")
+  const [customInput2,setCustomInput2] = useState("")
+  const [customInput3,setCustomInput3] = useState("")
+  const [customInput4,setCustomInput4] = useState("")
+
   const [isLoading, setIsLoading] = useState(false);
+
+  ///list of all teltonika configurations
+  const [TeltonikaOptions, setTeltonikaOptions] = useState(
+    TeltonikaConfigurations_List()
+  );
 
   useEffect(() => {
     const fetchDeviceConfig = async () => {
@@ -128,6 +147,7 @@ export default function configsProperties({
           setTemperature(temperatureValue);
         }
         if (weightReadingResponse) {
+          console.log("weight...", weightReadingResponse.data.weight);
           const weightValue = (weightReadingResponse.data.weight =
             weightReadingResponse?.data?.weight === "no-config"
               ? ""
@@ -174,6 +194,7 @@ export default function configsProperties({
       setIsLoading(false);
     }
   }, []);
+
   return (
     <Modal show={isModalOpen} onHide={onClose} centered size="xl">
       <Modal.Header
@@ -184,24 +205,9 @@ export default function configsProperties({
       </Modal.Header>
       <Modal.Body>
         <>
-          <Row md={12} className="mb-3 justify-content-end">
-            {" "}
-            {/* Aligns entire row to right */}
-            <Col md={6}>
-              <Form.Group controlId="formDeviceName">
-                <Form.Label>Select Hardware</Form.Label>
-                <SearchableMultiSelect
-                  options={hardwareOptions}
-                  selectedValues={selectedHardware}
-                  onChange={setSelectedHardware}
-                  placeholder="Select Hardware"
-                  searchPlaceholder="Select Hardware..."
-                />
-              </Form.Group>
-            </Col>
-          </Row>
           <hr className="" />
-          {selectedHardware.length === 0 || selectedHardware[0] === "none" ? (
+          {/* {selectedHardware.length === 0 || selectedHardware[0] === "none" ? ( */}
+          {hardwareType == "" ? (
             <Row md={12} className="mt-3">
               <Col md={12}>
                 <Alert variant="info">
@@ -215,78 +221,96 @@ export default function configsProperties({
                 <Col md={4}>
                   <Form.Group controlId="formDeviceName">
                     <Form.Label>Ignition Detection</Form.Label>
-                    <Form.Control
+                    <Form.Select
                       value={ignitionDetection}
                       onChange={(e) => setIgnitionDetection(e.target.value)}
-                      type="text"
-                      placeholder="Ignition Detection"
-                      required
-                    />
+                    >
+                      {TeltonikaOptions.map((option: any, idx: number) => (
+                        <option
+                          key={option.value ?? idx}
+                          value={option.value ?? option}
+                        >
+                          {option.label ?? option}
+                        </option>
+                      ))}
+                    </Form.Select>
                   </Form.Group>
                 </Col>
                 <Col md={4}>
                   <Form.Group controlId="formDeviceName">
                     <Form.Label>Engine Blocking</Form.Label>
-                    <Form.Control
+                    <Form.Select
                       value={engineBlocking}
                       onChange={(e) => setEngineBlocking(e.target.value)}
-                      type="text"
-                      placeholder="Enter Engine Blocking"
-                      required
-                    />
+                    >
+                      {TeltonikaOptions.map((option: any, idx: number) => (
+                        <option
+                          key={option.value ?? idx}
+                          value={option.value ?? option}
+                        >
+                          {option.label ?? option}
+                        </option>
+                      ))}
+                    </Form.Select>
                   </Form.Group>
                 </Col>
                 <Col md={4}>
                   <Form.Group controlId="formDeviceName">
                     <Form.Label>Driver Detection</Form.Label>
-                    <Form.Control
+                    <Form.Select
                       value={driverDetection}
                       onChange={(e) => setDriverDetection(e.target.value)}
-                      type="text"
-                      placeholder="Enter driver detection"
-                      required
-                    />
+                    >
+                      {TeltonikaOptions.map((option: any, idx: number) => (
+                        <option
+                          key={option.value ?? idx}
+                          value={option.value ?? option}
+                        >
+                          {option.label ?? option}
+                        </option>
+                      ))}
+                      {/* {XirgoParameters_List()} */}
+                    </Form.Select>
                   </Form.Group>
                 </Col>
               </Row>
               {/*  */}
-              {selectedHardware[0] === "xirgo_global" && (
+              {hardwareType === "xirgo_global" && (
                 <>
                   <Row md={12} className="mt-3">
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Consumption</Form.Label>
-                        <Form.Control
+
+                        <Form.Select
                           value={fuelConsumption}
                           onChange={(e) => setFuelConsumption(e.target.value)}
-                          type="text"
-                          placeholder="Enter Fuel Consumption"
-                          required
-                        />
+                        >
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Level</Form.Label>
-                        <Form.Control
+                        <Form.Select
                           value={fuelLevel}
                           onChange={(e) => setFuelLevel(e.target.value)}
-                          type="text"
-                          placeholder="Enter fuel level"
-                          required
-                        />
+                        >
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Milage Reading</Form.Label>
-                        <Form.Control
+
+                        <Form.Select
                           onChange={(e) => setMilageReading(e.target.value)}
                           value={milageReading}
-                          type="text"
-                          placeholder="Enter mileage reading"
-                          required
-                        />
+                        >
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -294,37 +318,35 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Engine Rotations (RPM)</Form.Label>
-                        <Form.Control
+
+                        <Form.Select
                           onChange={(e) => setEngineRotations(e.target.value)}
                           value={engineRotations}
-                          type="text"
-                          placeholder="Enter engine rotations"
-                          required
-                        />
+                        >
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Temperature</Form.Label>
-                        <Form.Control
+
+                        <Form.Select
                           onChange={(e) => setTemperature(e.target.value)}
                           value={temperature}
-                          type="text"
-                          placeholder="Enter device temperature"
-                          required
-                        />
+                        >
+                          <option>Select source</option>
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Weight</Form.Label>
-                        <Form.Control
+
+                        <Form.Select
                           onChange={(e) => setWeight(e.target.value)}
                           value={weight}
-                          type="text"
-                          placeholder="Enter device weight"
-                          required
-                        />
+                        ></Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -333,37 +355,62 @@ export default function configsProperties({
 
               {/*  */}
 
-              {selectedHardware[0] === "teltonika" && (
+              {/* {selectedHardware[0] === "teltonika" && ( */}
+              {hardwareType === "teltonika" && (
                 <>
                   <Row md={12} className="mt-3">
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din1 Work Time</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select
+                          value={din1WorkTime}
+                          onChange={(e) => setDin1WorkTime(e.target.value)}
+                        >
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din2 Work Time</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select
+                          value={din2WorkTime}
+                          onChange={(e) => setDin2WorkTime(e.target.value)}
+                        >
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din3 Work Time</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select
+                          value={din3WorkTime}
+                          onChange={(e) => setDin3WorkTime(e.target.value)}
+                        >
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -371,31 +418,55 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Consuption</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select
+                          value={fuelConsumption}
+                          onChange={(e) => setFuelConsumption(e.target.value)}
+                        >
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Level</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select
+                          value={fuelLevel}
+                          onChange={(e) => setFuelLevel(e.target.value)}
+                        >
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Milage Reading</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select
+                          value={milageReading}
+                          onChange={(e) => setMilageReading(e.target.value)}
+                        >
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -403,31 +474,46 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Engine RPM</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select value={engineRotations} onChange={(e)=> setEngineRotations(e.target.value)}>
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>State Of Change</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select value={stateOfChange} onChange={(e)=> setStateOfChange(e.target.value)}>
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din4 Work Time</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select value={din4WorkTime} onChange={(e)=> setDin4WorkTime(e.target.value)}>
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -435,21 +521,31 @@ export default function configsProperties({
                     <Col md={6}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Temperature Reading</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select value={temperature} onChange={(e)=> setTemperature(e.target.value)}>
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={6}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Weight Reading</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select value={weight} onChange={(e)=>setWeight(e.target.value)}>
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -457,31 +553,46 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input1</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select value={customInput1} onChange={(e)=> setCustomInput1(e.target.value)} >
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input2</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select value={customInput2} onChange={(e)=> setCustomInput2(e.target.value)}>
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input3</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select value={customInput3} onChange={(e)=> setCustomInput3(e.target.value)}>
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
@@ -489,11 +600,16 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input4</Form.Label>
-                        <Form.Control
-                          type="text"
-                          placeholder="Enter device name"
-                          required
-                        />
+                        <Form.Select value={customInput4} onChange={(e)=> setCustomInput4(e.target.value)}>
+                          {TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>

@@ -13,6 +13,7 @@ import {
   FaBoxOpen,
   FaBusAlt,
   FaCar,
+  FaCloudsmith,
   FaCog,
   FaDog,
   FaEdit,
@@ -59,6 +60,7 @@ function UnitListing() {
   const [isShowDeviceEventsModal, setIsShowDeviceEventsModal] = useState(false);
   const [selectedEventsDevice, setSelectedEventsDevice] = useState<any>({});
   const [selectedConfigDevice, setSelectedConfigDevice] = useState<any>({});
+  const [hardwareType, setHardwareType] = useState("");
 
   const handleShowOptions = () => {
     setShowOptions(!showOptions);
@@ -73,9 +75,13 @@ function UnitListing() {
     setSelectedEventsDevice(deviceImei);
   };
 
-  const handleConfigsProperties = (device_imei: string) => {
+  const handleConfigsProperties = (
+    device_imei: string,
+    hardwareType: string
+  ) => {
     setIsShowConfigsProperties(true);
     setSelectedConfigDevice(device_imei);
+    setHardwareType(hardwareType);
   };
   useEffect(() => {
     getAllConfigured_Units();
@@ -415,14 +421,34 @@ function UnitListing() {
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
+                                {(unit.hardware === "teltonika" ||
+                                  unit.hardware === "xirgo_global") && (
+                                  <>
+                                    <Dropdown.Item
+                                      onClick={() =>
+                                        handleConfigsProperties(
+                                          unit.device_imei,
+                                          unit.hardware
+                                        )
+                                      }
+                                    >
+                                      <FaCog className="me-1" size={16} />
+                                      <span className="fs-6 text">
+                                        Edit Device Configs
+                                      </span>
+                                    </Dropdown.Item>
+                                    <Dropdown.Divider />
+                                  </>
+                                )}
+
                                 <Dropdown.Item
-                                  onClick={() =>
-                                    handleConfigsProperties(unit.device_imei)
-                                  }
+                                // onClick={() =>
+                                //   handleConfigsProperties(unit.device_imei)
+                                // }
                                 >
-                                  <FaCog className="me-1" size={16} />
+                                  <FaCloudsmith className="me-1" size={16} />
                                   <span className="fs-6 text  ">
-                                    Configs & Properties
+                                    Device Details
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
@@ -518,6 +544,7 @@ function UnitListing() {
       <ConfigsProperties
         isModalOpen={isShowConfigsProperties} // This should be controlled by your state
         selectedDevice={selectedConfigDevice}
+        hardwareType={hardwareType}
         onClose={() => setIsShowConfigsProperties(false)} // Define your close handler
       />
     </>
