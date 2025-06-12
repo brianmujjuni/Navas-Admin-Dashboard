@@ -204,14 +204,18 @@ export async function getDevicesReports(
   }
 
   //state report
-  if (reportType === "device_status") {
+  if (
+    reportType === "IGNITION_ON" ||
+    reportType === "IDILING" ||
+    reportType === "PARKING"
+  ) {
     const reportData = {
       data: {
         report_devices: devices,
         start_date: formartDate(startDate),
         end_date: formartDate(endDate),
         origin_user: clientId,
-        report_state: "IGNITION_ON",
+        report_state: reportType,
       },
     };
     if (exportType === "excel") {
