@@ -39,7 +39,19 @@ export default function configsProperties({
   const [engineRotations, setEngineRotations] = useState("");
   const [temperature, setTemperature] = useState("");
   const [weight, setWeight] = useState("");
+  const [din1WorkTime, setDin1WorkTime] = useState("");
+  const [din2WorkTime, setDin2WorkTime] = useState("");
+  const [din3WorkTime, setDin3WorkTime] = useState("");
+  const [din4WorkTime, setDin4WorkTime] = useState("");
+  const [stateOfChange, setStateOfChange] = useState("");
+  const [customInput1,setCustomInput1] = useState("")
+  const [customInput2,setCustomInput2] = useState("")
+  const [customInput3,setCustomInput3] = useState("")
+  const [customInput4,setCustomInput4] = useState("")
+
   const [isLoading, setIsLoading] = useState(false);
+
+  ///list of all teltonika configurations
   const [TeltonikaOptions, setTeltonikaOptions] = useState(
     TeltonikaConfigurations_List()
   );
@@ -183,63 +195,6 @@ export default function configsProperties({
     }
   }, []);
 
-  // function XirgoParameters_List() {
-  //   const parameters = [
-  //     "Select Source",
-  //     "regtime",
-  //     "sats",
-  //     "speed",
-  //     "course",
-  //     "altitude",
-  //     "lon",
-  //     "lat",
-  //     "avl_driver",
-  //     "adc2",
-  //     "adc6",
-  //     "adc12",
-  //     "adc16",
-  //     "cell_id",
-  //     "engine_hours",
-  //     "f0",
-  //     "f100",
-  //     "f102",
-  //     "f103",
-  //     "lls_lvl_add1",
-  //     "lls_lvl_add2",
-  //     "lls_lvl_add3",
-  //     "lls_lvl_add4",
-  //     "lls_temp_add1",
-  //     "lls_temp_add2",
-  //     "lls_temp_add3",
-  //     "lls_temp_add4",
-  //     "can_taho",
-  //     "dallas_id_end",
-  //     "dallas_id_end_hex",
-  //     "dallas_id_end_hex_raw",
-  //     "engine_temp",
-  //     "mcc",
-  //     "mnc",
-  //     "odo",
-  //     "ta",
-  //   ];
-
-  //   return (
-  //     <>
-  //       {parameters.map((param) => (
-  //         <option key={param} value={param}>
-  //           {param}
-  //         </option>
-  //       ))}
-
-  //       {/* Dynamically generate IN-1 to IN-16 */}
-  //       {[...Array(16)].map((_, i) => (
-  //         <option key={`in${i + 1}`} value={`in${i + 1}`}>
-  //           IN-{i + 1}
-  //         </option>
-  //       ))}
-  //     </>
-  //   );
-  // }
   return (
     <Modal show={isModalOpen} onHide={onClose} centered size="xl">
       <Modal.Header
@@ -250,22 +205,6 @@ export default function configsProperties({
       </Modal.Header>
       <Modal.Body>
         <>
-          {/* <Row md={12} className="mb-3 justify-content-end">
-            
-            
-            <Col md={6}>
-              <Form.Group controlId="formDeviceName">
-                <Form.Label>Select Hardware</Form.Label>
-                <SearchableMultiSelect
-                  options={hardwareOptions}
-                  selectedValues={selectedHardware}
-                  onChange={setSelectedHardware}
-                  placeholder="Select Hardware"
-                  searchPlaceholder="Select Hardware..."
-                />
-              </Form.Group>
-            </Col>
-          </Row> */}
           <hr className="" />
           {/* {selectedHardware.length === 0 || selectedHardware[0] === "none" ? ( */}
           {hardwareType == "" ? (
@@ -336,7 +275,7 @@ export default function configsProperties({
                 </Col>
               </Row>
               {/*  */}
-              {selectedHardware[0] === "xirgo_global" && (
+              {hardwareType === "xirgo_global" && (
                 <>
                   <Row md={12} className="mt-3">
                     <Col md={4}>
@@ -423,7 +362,10 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din1 Work Time</Form.Label>
-                        <Form.Select>
+                        <Form.Select
+                          value={din1WorkTime}
+                          onChange={(e) => setDin1WorkTime(e.target.value)}
+                        >
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -438,7 +380,10 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din2 Work Time</Form.Label>
-                        <Form.Select>
+                        <Form.Select
+                          value={din2WorkTime}
+                          onChange={(e) => setDin2WorkTime(e.target.value)}
+                        >
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -453,7 +398,10 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din3 Work Time</Form.Label>
-                        <Form.Select>
+                        <Form.Select
+                          value={din3WorkTime}
+                          onChange={(e) => setDin3WorkTime(e.target.value)}
+                        >
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -470,7 +418,10 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Consuption</Form.Label>
-                        <Form.Select>
+                        <Form.Select
+                          value={fuelConsumption}
+                          onChange={(e) => setFuelConsumption(e.target.value)}
+                        >
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -485,7 +436,10 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Fuel Level</Form.Label>
-                        <Form.Select>
+                        <Form.Select
+                          value={fuelLevel}
+                          onChange={(e) => setFuelLevel(e.target.value)}
+                        >
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -500,7 +454,10 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Milage Reading</Form.Label>
-                        <Form.Select>
+                        <Form.Select
+                          value={milageReading}
+                          onChange={(e) => setMilageReading(e.target.value)}
+                        >
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -517,7 +474,7 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Engine RPM</Form.Label>
-                        <Form.Select>
+                        <Form.Select value={engineRotations} onChange={(e)=> setEngineRotations(e.target.value)}>
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -532,7 +489,7 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>State Of Change</Form.Label>
-                        <Form.Select>
+                        <Form.Select value={stateOfChange} onChange={(e)=> setStateOfChange(e.target.value)}>
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -547,7 +504,7 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Din4 Work Time</Form.Label>
-                        <Form.Select>
+                        <Form.Select value={din4WorkTime} onChange={(e)=> setDin4WorkTime(e.target.value)}>
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -564,7 +521,7 @@ export default function configsProperties({
                     <Col md={6}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Temperature Reading</Form.Label>
-                        <Form.Select>
+                        <Form.Select value={temperature} onChange={(e)=> setTemperature(e.target.value)}>
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -579,7 +536,7 @@ export default function configsProperties({
                     <Col md={6}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Weight Reading</Form.Label>
-                        <Form.Select>
+                        <Form.Select value={weight} onChange={(e)=>setWeight(e.target.value)}>
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -596,7 +553,7 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input1</Form.Label>
-                        <Form.Select>
+                        <Form.Select value={customInput1} onChange={(e)=> setCustomInput1(e.target.value)} >
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -611,7 +568,7 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input2</Form.Label>
-                        <Form.Select>
+                        <Form.Select value={customInput2} onChange={(e)=> setCustomInput2(e.target.value)}>
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -626,7 +583,7 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input3</Form.Label>
-                        <Form.Select>
+                        <Form.Select value={customInput3} onChange={(e)=> setCustomInput3(e.target.value)}>
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
@@ -643,7 +600,7 @@ export default function configsProperties({
                     <Col md={4}>
                       <Form.Group controlId="formDeviceName">
                         <Form.Label>Custom input4</Form.Label>
-                        <Form.Select>
+                        <Form.Select value={customInput4} onChange={(e)=> setCustomInput4(e.target.value)}>
                           {TeltonikaOptions.map((option: any, idx: number) => (
                             <option
                               key={option.value ?? idx}
