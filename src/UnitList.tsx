@@ -13,6 +13,7 @@ import {
   FaBoxOpen,
   FaBusAlt,
   FaCar,
+  FaCloudsmith,
   FaCog,
   FaDog,
   FaEdit,
@@ -422,7 +423,18 @@ function UnitListing() {
                                 >
                                   <FaCog className="me-1" size={16} />
                                   <span className="fs-6 text  ">
-                                    Configs & Properties
+                                    Edit Device Configs 
+                                  </span>
+                                </Dropdown.Item>
+                                <Dropdown.Divider />
+                                <Dropdown.Item
+                                  onClick={() =>
+                                    handleConfigsProperties(unit.device_imei)
+                                  }
+                                >
+                                  <FaCloudsmith className="me-1" size={16} />
+                                  <span className="fs-6 text  ">
+                                    Device Details
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
