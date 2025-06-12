@@ -416,17 +416,24 @@ function UnitListing() {
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
-                                <Dropdown.Item
-                                  onClick={() =>
-                                    handleConfigsProperties(unit.device_imei)
-                                  }
-                                >
-                                  <FaCog className="me-1" size={16} />
-                                  <span className="fs-6 text  ">
-                                    Edit Device Configs 
-                                  </span>
-                                </Dropdown.Item>
-                                <Dropdown.Divider />
+                                {unit.hardware === "teltonika" && (
+                                  <>
+                                    <Dropdown.Item
+                                      onClick={() =>
+                                        handleConfigsProperties(
+                                          unit.device_imei
+                                        )
+                                      }
+                                    >
+                                      <FaCog className="me-1" size={16} />
+                                      <span className="fs-6 text  ">
+                                        Edit Device Configs
+                                      </span>
+                                    </Dropdown.Item>
+                                    <Dropdown.Divider />
+                                  </>
+                                )}
+
                                 <Dropdown.Item
                                   onClick={() =>
                                     handleConfigsProperties(unit.device_imei)
