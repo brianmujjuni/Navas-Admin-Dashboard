@@ -242,6 +242,63 @@ export async function UpdateDeviceConfigs() {
   }
 }
 
+export function XirgoParameters_List() {
+  const parameters = [
+    "Select Source",
+    "regtime",
+    "sats",
+    "speed",
+    "course",
+    "altitude",
+    "lon",
+    "lat",
+    "avl_driver",
+    "adc2",
+    "adc6",
+    "adc12",
+    "adc16",
+    "cell_id",
+    "engine_hours",
+    "f0",
+    "f100",
+    "f102",
+    "f103",
+    "lls_lvl_add1",
+    "lls_lvl_add2",
+    "lls_lvl_add3",
+    "lls_lvl_add4",
+    "lls_temp_add1",
+    "lls_temp_add2",
+    "lls_temp_add3",
+    "lls_temp_add4",
+    "can_taho",
+    "dallas_id_end",
+    "dallas_id_end_hex",
+    "dallas_id_end_hex_raw",
+    "engine_temp",
+    "mcc",
+    "mnc",
+    "odo",
+    "ta",
+  ];
+
+  // Return as an array of objects for use in select options
+  const options = parameters.map((param) => ({
+    value: param,
+    label: param,
+  }));
+
+  // Dynamically generate IN-1 to IN-16
+  for (let i = 1; i <= 16; i++) {
+    options.push({
+      value: `in${i}`,
+      label: `IN-${i}`,
+    });
+  }
+
+  return options;
+}
+
 export function TeltonikaConfigurations_List() {
   return [
     { "value": "", "label": "Select Source" },

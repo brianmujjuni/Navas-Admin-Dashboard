@@ -8,6 +8,7 @@ import {
   getDeviceParameter,
   TeltonikaConfigurations_List,
   UpdateDeviceConfigs,
+  XirgoParameters_List,
 } from "../../services/UnitsService";
 
 interface ConfigsPropertiesProps {
@@ -55,6 +56,8 @@ export default function configsProperties({
   const [TeltonikaOptions, setTeltonikaOptions] = useState(
     TeltonikaConfigurations_List()
   );
+  /// list of all xirgo configurations
+  const [XirgoOptions, setXirgoOptions] = useState(XirgoParameters_List());
 
   useEffect(() => {
     const fetchDeviceConfig = async () => {
@@ -175,15 +178,14 @@ export default function configsProperties({
         if (stateOfChangeResponse) {
           // console.log("...", stateOfChangeResponse);
 
-          const stateOfChangeValue =
-            (stateOfChangeResponse.data.state_change =
-              stateOfChangeResponse.data.state_change === "no-config"
-                ? ""
-                : stateOfChangeResponse.data.state_change);
+          const stateOfChangeValue = (stateOfChangeResponse.data.state_change =
+            stateOfChangeResponse.data.state_change === "no-config"
+              ? ""
+              : stateOfChangeResponse.data.state_change);
 
           setStateOfChange(stateOfChangeValue);
         }
-       
+
         if (din1WorktimeFormularResponse) {
           // console.log("...", din1WorktimeFormularResponse);
 
@@ -238,8 +240,7 @@ export default function configsProperties({
 
           const customInput1value =
             (customInput1FormularResponse.data.custom_input1 =
-              customInput1FormularResponse.data.custom_input1 ===
-              "no-config"
+              customInput1FormularResponse.data.custom_input1 === "no-config"
                 ? ""
                 : customInput1FormularResponse.data.custom_input1);
 
@@ -250,8 +251,7 @@ export default function configsProperties({
 
           const customInput2value =
             (customInput2FormularResponse.data.custom_input2 =
-              customInput2FormularResponse.data.custom_input2 ===
-              "no-config"
+              customInput2FormularResponse.data.custom_input2 === "no-config"
                 ? ""
                 : customInput2FormularResponse.data.custom_input2);
 
@@ -262,20 +262,18 @@ export default function configsProperties({
 
           const customInput3value =
             (customInput3FormularResponse.data.custom_input3 =
-              customInput3FormularResponse.data.custom_input3 ===
-              "no-config"
+              customInput3FormularResponse.data.custom_input3 === "no-config"
                 ? ""
                 : customInput3FormularResponse.data.custom_input3);
 
           setCustomInput3(customInput3value);
         }
-          if (customInput4FormularResponse) {
+        if (customInput4FormularResponse) {
           // console.log("...", customInput4FormularResponse);
 
           const customInput4value =
             (customInput4FormularResponse.data.custom_input4 =
-              customInput4FormularResponse.data.custom_input4 ===
-              "no-config"
+              customInput4FormularResponse.data.custom_input4 === "no-config"
                 ? ""
                 : customInput4FormularResponse.data.custom_input4);
 
@@ -351,14 +349,23 @@ export default function configsProperties({
                       value={ignitionDetection}
                       onChange={(e) => setIgnitionDetection(e.target.value)}
                     >
-                      {TeltonikaOptions.map((option: any, idx: number) => (
-                        <option
-                          key={option.value ?? idx}
-                          value={option.value ?? option}
-                        >
-                          {option.label ?? option}
-                        </option>
-                      ))}
+                      {hardwareType === "teltonika"
+                        ? TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))
+                        : XirgoOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
                     </Form.Select>
                   </Form.Group>
                 </Col>
@@ -369,14 +376,23 @@ export default function configsProperties({
                       value={engineBlocking}
                       onChange={(e) => setEngineBlocking(e.target.value)}
                     >
-                      {TeltonikaOptions.map((option: any, idx: number) => (
-                        <option
-                          key={option.value ?? idx}
-                          value={option.value ?? option}
-                        >
-                          {option.label ?? option}
-                        </option>
-                      ))}
+                      {hardwareType === "teltonika"
+                        ? TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))
+                        : XirgoOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
                     </Form.Select>
                   </Form.Group>
                 </Col>
@@ -387,15 +403,23 @@ export default function configsProperties({
                       value={driverDetection}
                       onChange={(e) => setDriverDetection(e.target.value)}
                     >
-                      {TeltonikaOptions.map((option: any, idx: number) => (
-                        <option
-                          key={option.value ?? idx}
-                          value={option.value ?? option}
-                        >
-                          {option.label ?? option}
-                        </option>
-                      ))}
-                      {/* {XirgoParameters_List()} */}
+                      {hardwareType === "teltonika"
+                        ? TeltonikaOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))
+                        : XirgoOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
                     </Form.Select>
                   </Form.Group>
                 </Col>
@@ -412,7 +436,14 @@ export default function configsProperties({
                           value={fuelConsumption}
                           onChange={(e) => setFuelConsumption(e.target.value)}
                         >
-                          <option>Select source</option>
+                          {XirgoOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
                         </Form.Select>
                       </Form.Group>
                     </Col>
@@ -423,7 +454,14 @@ export default function configsProperties({
                           value={fuelLevel}
                           onChange={(e) => setFuelLevel(e.target.value)}
                         >
-                          <option>Select source</option>
+                          {XirgoOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
                         </Form.Select>
                       </Form.Group>
                     </Col>
@@ -435,7 +473,14 @@ export default function configsProperties({
                           onChange={(e) => setMilageReading(e.target.value)}
                           value={milageReading}
                         >
-                          <option>Select source</option>
+                          {XirgoOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
                         </Form.Select>
                       </Form.Group>
                     </Col>
@@ -449,7 +494,14 @@ export default function configsProperties({
                           onChange={(e) => setEngineRotations(e.target.value)}
                           value={engineRotations}
                         >
-                          <option>Select source</option>
+                          {XirgoOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
                         </Form.Select>
                       </Form.Group>
                     </Col>
@@ -461,7 +513,14 @@ export default function configsProperties({
                           onChange={(e) => setTemperature(e.target.value)}
                           value={temperature}
                         >
-                          <option>Select source</option>
+                          {XirgoOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
                         </Form.Select>
                       </Form.Group>
                     </Col>
@@ -472,7 +531,16 @@ export default function configsProperties({
                         <Form.Select
                           onChange={(e) => setWeight(e.target.value)}
                           value={weight}
-                        ></Form.Select>
+                        >
+                          {XirgoOptions.map((option: any, idx: number) => (
+                            <option
+                              key={option.value ?? idx}
+                              value={option.value ?? option}
+                            >
+                              {option.label ?? option}
+                            </option>
+                          ))}
+                        </Form.Select>
                       </Form.Group>
                     </Col>
                   </Row>
