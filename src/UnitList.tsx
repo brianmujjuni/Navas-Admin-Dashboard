@@ -106,7 +106,7 @@ function UnitListing() {
       )
       .then((response) => {
         if (response.data && response.data.status === "success") {
-          console.log("Units data:", response);
+          
           // const unitsData = response.data.data.map((unit: any) => ({
           //   value: unit.device_uid,
           //   label: unit.device_name,
@@ -214,7 +214,7 @@ function UnitListing() {
           try {
             const res = await deleteDvice(deviceImei);
             if (res) {
-              console.log(res);
+             
               toast("Successfully Deleted Device", {
                 type: "success",
                 position: "top-right",

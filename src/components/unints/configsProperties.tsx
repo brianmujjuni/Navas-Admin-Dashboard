@@ -173,7 +173,7 @@ export default function configsProperties({
           setWeight(weightValue);
         }
         if (stateOfChangeResponse) {
-          console.log("...", stateOfChangeResponse);
+          // console.log("...", stateOfChangeResponse);
 
           const stateOfChangeValue =
             (stateOfChangeResponse.data.state_change =
