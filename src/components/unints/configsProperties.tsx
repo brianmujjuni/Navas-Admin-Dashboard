@@ -51,6 +51,7 @@ export default function configsProperties({
   const [customInput4, setCustomInput4] = useState("");
 
   const [isLoading, setIsLoading] = useState(false);
+  const [isUpdating , setIsUpdating] = useState(false)
 
   ///list of all teltonika configurations
   const [TeltonikaOptions, setTeltonikaOptions] = useState(
@@ -294,8 +295,12 @@ export default function configsProperties({
 
   const handleConfigUpdate = useCallback(async () => {
     try {
-      setIsLoading(true);
-      const response = await UpdateDeviceConfigs();
+      setIsUpdating(true);
+      const UpdateData = {
+        device_imei: selectedDevice?.imei || "",
+        
+      };
+      const response = await UpdateDeviceConfigs(UpdateData);
       if (response) {
         toast.success("Device configurations updated successfully", {
           position: "top-right",
@@ -315,7 +320,7 @@ export default function configsProperties({
         icon: "error",
       });
     } finally {
-      setIsLoading(false);
+      setIsUpdating(false);
     }
   }, []);
 
@@ -847,9 +852,9 @@ export default function configsProperties({
         <Button
           variant="primary"
           onClick={handleConfigUpdate}
-          disabled={isLoading}
+          disabled={isUpdating}
         >
-          {isLoading ? "Updating..." : "Update Device"}
+          {isUpdating ? "Updating..." : "Update Device"}
         </Button>
       </Modal.Footer>
     </Modal>

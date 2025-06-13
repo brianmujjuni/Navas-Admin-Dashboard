@@ -178,10 +178,15 @@ export async function getDeviceParameter(
     }
   }
 }
-export async function UpdateDeviceConfigs() {
+interface UpdateDeviceConfigData {
+  device_imei: string;
+  // add other properties if needed
+}
+
+export async function UpdateDeviceConfigs(updateData: UpdateDeviceConfigData) {
   const deviceConfig = {
     data: {
-      device_imei: "865291046450663",
+      device_imei: updateData.device_imei,
       custom_input1: "no-config",
       custom_input2: "no-config",
       custom_input3: "no-config",
