@@ -11,7 +11,7 @@ export default function unitDetails({
   onClose,
 }: UnitDetailsProps) {
   return (
-    <Modal show={isModalOpen} onHide={onClose} centered size="xl">
+    <Modal show={isModalOpen} onHide={onClose} centered size="lg">
       <Modal.Header
         closeButton
         style={{ backgroundColor: "#4b98a0", color: "white" }}
@@ -22,7 +22,7 @@ export default function unitDetails({
         <Modal.Body>
           <hr />
         </Modal.Body>
-        <Modal.Footer className="d-flex justify-content-between">
+        <Modal.Footer className="">
           <Button variant="primary" onClick={onClose}>
             Close
           </Button>
