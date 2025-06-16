@@ -45,6 +45,7 @@ import UpdateUnits from "./components/unints/updateUnits";
 import ManageGeozones from "./components/unints/manageGeozones";
 import ManageDeviceEvents from "./components/unints/manageDeviceEvents";
 import ConfigsProperties from "./components/unints/configsProperties";
+import UnitDetails from "./components/unints/unitDetails";
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
   //   { value: string; label: string }[]
@@ -52,6 +53,7 @@ function UnitListing() {
   const [unitsList, setUnitsList] = useState<any[]>([]); // Adjusted to any[] for flexibility
   const [showOptions, setShowOptions] = useState(false);
   const [isShowEditModal, setIsShowEditModal] = useState(false);
+  const [isShowDetailsModal, setIsShowDetailsModal] = useState(false);
   // const [selectedUnit, setSelectedUnit] = useState<any>(null);
   const [selectedDevice, setSelectedDevice] = useState<any>({});
   const [isShowManageGeozones, setIsShowManageGeozones] = useState(false);
@@ -106,7 +108,6 @@ function UnitListing() {
       )
       .then((response) => {
         if (response.data && response.data.status === "success") {
-          
           // const unitsData = response.data.data.map((unit: any) => ({
           //   value: unit.device_uid,
           //   label: unit.device_name,
@@ -214,7 +215,6 @@ function UnitListing() {
           try {
             const res = await deleteDvice(deviceImei);
             if (res) {
-             
               toast("Successfully Deleted Device", {
                 type: "success",
                 position: "top-right",
@@ -261,6 +261,9 @@ function UnitListing() {
     []
   );
 
+  const handleShowDetails = () => {
+    setIsShowDetailsModal(true);
+  };
   //getAllConfigured_Units();
 
   return (
@@ -442,9 +445,7 @@ function UnitListing() {
                                 )}
 
                                 <Dropdown.Item
-                                // onClick={() =>
-                                //   handleConfigsProperties(unit.device_imei)
-                                // }
+                                  onClick={() => handleShowDetails()}
                                 >
                                   <FaCloudsmith className="me-1" size={16} />
                                   <span className="fs-6 text  ">
@@ -546,6 +547,10 @@ function UnitListing() {
         selectedDevice={selectedConfigDevice}
         hardwareType={hardwareType}
         onClose={() => setIsShowConfigsProperties(false)} // Define your close handler
+      />
+      <UnitDetails
+        isModalOpen={isShowDetailsModal}
+        onClose={() => setIsShowDetailsModal(false)}
       />
     </>
   );
