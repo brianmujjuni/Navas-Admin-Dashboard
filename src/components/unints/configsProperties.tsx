@@ -51,7 +51,7 @@ export default function configsProperties({
   const [customInput4, setCustomInput4] = useState("");
 
   const [isLoading, setIsLoading] = useState(false);
-  const [isUpdating , setIsUpdating] = useState(false)
+  const [isUpdating, setIsUpdating] = useState(false);
 
   ///list of all teltonika configurations
   const [TeltonikaOptions, setTeltonikaOptions] = useState(
@@ -297,8 +297,25 @@ export default function configsProperties({
     try {
       setIsUpdating(true);
       const UpdateData = {
-        device_imei: selectedDevice?.imei || "",
-        
+        device_imei: selectedDevice || "",
+        custom_input1: customInput1 || "no-config",
+        custom_input2: customInput2 || "no-config",
+        custom_input3: customInput3 || "no-config",
+        custom_input4: customInput4 || "no-config",
+        ignition_detect: ignitionDetection || "no-config",
+        engine_blocking: engineBlocking || "no-config",
+        driver_detection: driverDetection || "no-config",
+        din1_work_time: din1WorkTime || "no-config",
+        din2_work_time: din2WorkTime || "no-config",
+        din3_work_time: din3WorkTime || "no-config",
+        din4_work_time: din4WorkTime || "no-config",
+        engine_rpm: engineRotations || "no-config",
+        fuel_consumption: fuelConsumption || "no-config",
+        fuel_level: fuelLevel || "no-config",
+        milage_reading: milageReading || "no-config",
+        state_of_change: stateOfChange || "no-config",
+        temperature_reading: temperature || "no-config",
+        weight_reading: weight || "no-config",
       };
       const response = await UpdateDeviceConfigs(UpdateData);
       if (response) {
@@ -322,7 +339,28 @@ export default function configsProperties({
     } finally {
       setIsUpdating(false);
     }
-  }, []);
+  }, [
+    selectedDevice,
+    customInput1,
+    customInput2,
+    customInput3,
+    customInput4,
+    ignitionDetection,
+    engineBlocking,
+    driverDetection,
+    din1WorkTime,
+    din2WorkTime,
+    din3WorkTime,
+    din4WorkTime,
+    engineRotations,
+    fuelConsumption,
+    fuelLevel,
+    milageReading,
+    stateOfChange,
+    temperature,
+    weight,
+    onClose,
+  ]);
 
   return (
     <Modal show={isModalOpen} onHide={onClose} centered size="xl">

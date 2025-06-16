@@ -370,6 +370,7 @@ export async function getDevicesReports(
 
 export async function getUserDownloadableReports() {
   const clientId = getCookie("_stl_ggl_ctc");
+
   const reportType = "trips";
   try {
     const response = await customAxios.get(
@@ -381,6 +382,8 @@ export async function getUserDownloadableReports() {
       throw Error("Failed to get reports");
     }
   } catch (error) {
-    throw Error(`err: ${(error as any).message}`);
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
   }
 }
