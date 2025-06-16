@@ -261,8 +261,31 @@ function UnitListing() {
     []
   );
 
-  const handleShowDetails = () => {
+  const handleShowDetails = (
+    device_imei: String,
+    device_name: String,
+    simcard: String,
+    current_simcard: String,
+    car_make: String,
+    car_model: String,
+    client: String,
+    vin_number: String,
+    car_type: String,
+    client_uid: String
+  ) => {
     setIsShowDetailsModal(true);
+    setSelectedDevice({
+      device_imei,
+      device_name,
+      simcard,
+      current_simcard,
+      car_model,
+      client,
+      vin_number,
+      car_type,
+      car_make,
+      client_uid,
+    });
   };
   //getAllConfigured_Units();
 
@@ -445,7 +468,20 @@ function UnitListing() {
                                 )}
 
                                 <Dropdown.Item
-                                  onClick={() => handleShowDetails()}
+                                  onClick={() =>
+                                    handleShowDetails(
+                                      unit.device_imei,
+                                      unit.device_name,
+                                      unit.simcard_uid,
+                                      unit.simcard,
+                                      unit.car_make,
+                                      unit.car_model,
+                                      unit.client_name,
+                                      unit.vin_number,
+                                      unit.car_type,
+                                      unit.client_uid
+                                    )
+                                  }
                                 >
                                   <FaCloudsmith className="me-1" size={16} />
                                   <span className="fs-6 text  ">
@@ -550,6 +586,7 @@ function UnitListing() {
       />
       <UnitDetails
         isModalOpen={isShowDetailsModal}
+        selectedDevice={selectedDevice}
         onClose={() => setIsShowDetailsModal(false)}
       />
     </>

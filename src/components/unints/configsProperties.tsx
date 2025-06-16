@@ -363,7 +363,7 @@ export default function configsProperties({
   ]);
 
   return (
-    <Modal show={isModalOpen} onHide={onClose} centered size="xl">
+    <Modal show={isModalOpen} onHide={onClose} centered size="xl" backdrop="static">
       <Modal.Header
         closeButton
         style={{ backgroundColor: "#4b98a0", color: "white" }}
