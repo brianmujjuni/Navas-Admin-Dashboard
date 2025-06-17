@@ -45,6 +45,7 @@ import UpdateUnits from "./components/unints/updateUnits";
 import ManageGeozones from "./components/unints/manageGeozones";
 import ManageDeviceEvents from "./components/unints/manageDeviceEvents";
 import ConfigsProperties from "./components/unints/configsProperties";
+import UnitDetails from "./components/unints/unitDetails";
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
   //   { value: string; label: string }[]
@@ -52,6 +53,7 @@ function UnitListing() {
   const [unitsList, setUnitsList] = useState<any[]>([]); // Adjusted to any[] for flexibility
   const [showOptions, setShowOptions] = useState(false);
   const [isShowEditModal, setIsShowEditModal] = useState(false);
+  const [isShowDetailsModal, setIsShowDetailsModal] = useState(false);
   // const [selectedUnit, setSelectedUnit] = useState<any>(null);
   const [selectedDevice, setSelectedDevice] = useState<any>({});
   const [isShowManageGeozones, setIsShowManageGeozones] = useState(false);
@@ -106,7 +108,6 @@ function UnitListing() {
       )
       .then((response) => {
         if (response.data && response.data.status === "success") {
-          console.log("Units data:", response);
           // const unitsData = response.data.data.map((unit: any) => ({
           //   value: unit.device_uid,
           //   label: unit.device_name,
@@ -214,7 +215,6 @@ function UnitListing() {
           try {
             const res = await deleteDvice(deviceImei);
             if (res) {
-              console.log(res);
               toast("Successfully Deleted Device", {
                 type: "success",
                 position: "top-right",
@@ -261,6 +261,32 @@ function UnitListing() {
     []
   );
 
+  const handleShowDetails = (
+    device_imei: String,
+    device_name: String,
+    simcard: String,
+    current_simcard: String,
+    car_make: String,
+    car_model: String,
+    client: String,
+    vin_number: String,
+    car_type: String,
+    client_uid: String
+  ) => {
+    setIsShowDetailsModal(true);
+    setSelectedDevice({
+      device_imei,
+      device_name,
+      simcard,
+      current_simcard,
+      car_model,
+      client,
+      vin_number,
+      car_type,
+      car_make,
+      client_uid,
+    });
+  };
   //getAllConfigured_Units();
 
   return (
@@ -442,9 +468,20 @@ function UnitListing() {
                                 )}
 
                                 <Dropdown.Item
-                                // onClick={() =>
-                                //   handleConfigsProperties(unit.device_imei)
-                                // }
+                                  onClick={() =>
+                                    handleShowDetails(
+                                      unit.device_imei,
+                                      unit.device_name,
+                                      unit.simcard_uid,
+                                      unit.simcard,
+                                      unit.car_make,
+                                      unit.car_model,
+                                      unit.client_name,
+                                      unit.vin_number,
+                                      unit.car_type,
+                                      unit.client_uid
+                                    )
+                                  }
                                 >
                                   <FaCloudsmith className="me-1" size={16} />
                                   <span className="fs-6 text  ">
@@ -546,6 +583,11 @@ function UnitListing() {
         selectedDevice={selectedConfigDevice}
         hardwareType={hardwareType}
         onClose={() => setIsShowConfigsProperties(false)} // Define your close handler
+      />
+      <UnitDetails
+        isModalOpen={isShowDetailsModal}
+        selectedDevice={selectedDevice}
+        onClose={() => setIsShowDetailsModal(false)}
       />
     </>
   );
