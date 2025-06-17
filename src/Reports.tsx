@@ -21,6 +21,7 @@ import {
   getDevicesByClient,
   getDevicesReports,
   getUserDownloadableReports,
+  getUserDownloadableReportsByType,
 } from "./services/ReportsService";
 import { toast } from "react-toastify";
 import ExportModal from "./components/global/ExportModal";
@@ -147,7 +148,6 @@ const Reports = () => {
       try {
         const response = await getUserDownloadableReports();
         if (response) {
-          // console.log('hello',response);
           setDownloadableReports(response);
         }
       } catch (error) {
@@ -160,7 +160,15 @@ const Reports = () => {
 
     fetchAllDownloadableReports();
   }, []);
-
+  useEffect(()=>{
+    const fetchReports = async ()=>{
+      const response = await getUserDownloadableReportsByType('geofence')
+      if(response){
+        console.log('bbbbbb',response)
+      }
+    }
+    fetchReports()
+  },[])
   const handleFilterReports = async () => {
     setIsFetching(true);
     try {

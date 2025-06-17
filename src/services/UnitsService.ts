@@ -180,75 +180,78 @@ export async function getDeviceParameter(
 }
 interface UpdateDeviceConfigData {
   device_imei: string;
-  customInput1?: any;
-  customInput2?: any;
-  customInput3?: any;
-  customInput4?: any;
-  ignitionDetection?: any;
-  engineBlocking?: any;
-  driverDetection?: any;
-  din1WorkTime?: any;
-  din2WorkTime?: any;
-  din3WorkTime?: any;
-  din4WorkTime?: any;
-  engineRotations?: any;
-  fuelConsumption?: any;
-  fuelLevel?: any;
-  milageReading?: any;
-  stateOfChange?: any;
-  temperature?: any;
-  weight?: any;
+  custom_input1?: any;
+  custom_input2?: any;
+  custom_input3?: any;
+  custom_input4?: any;
+  ignition_detect?: any;
+  engine_blocking?: any;
+  driver_detection?: any;
+  din1_work_time?: any;
+  din2_work_time?: any;
+  din3_work_time?: any;
+  din4_work_time?: any;
+  engine_rpm?: any;
+  fuel_consumption?: any;
+  fuel_level?: any;
+  milage_reading?: any;
+  state_of_change?: any;
+  temperature_reading?: any;
+  weight_reading?: any;
 }
 
+
 export async function UpdateDeviceConfigs(updateData: UpdateDeviceConfigData) {
-  console.log(updateData)
+  console.log("hiiiiii", updateData);
   const deviceConfig = {
     data: {
       device_imei: updateData.device_imei,
 
-      custom_input1: updateData.customInput1,
-      custom_input2: updateData.customInput2,
-      custom_input3: updateData.customInput3,
-      custom_input4: updateData.customInput4,
-      ignition_detect: updateData.ignitionDetection,
-      engine_blocking: updateData.engineBlocking,
-      driver_detection: updateData.driverDetection,
-      din1_work_time: updateData.din1WorkTime,
-      din2_work_time: updateData.din2WorkTime,
-      din3_work_time: updateData.din3WorkTime,
-      din4_work_time: updateData.din4WorkTime,
-      engine_rpm: updateData.engineRotations,
-      fuel_consumption: updateData.fuelConsumption,
-      fuel_level: updateData.fuelLevel,
-      milage_reading: updateData.milageReading,
-      state_of_change: updateData.stateOfChange,
-      temperature_reading: updateData.temperature,
-      weight_reading: updateData.weight,
-      // ignition_formular: "no-config",
-      // din1_worktime_formular: "no-config",
-      // din2_worktime_formular: "no-config",
-      // din3_worktime_formular: "no-config",
-      // din4_worktime_formular: "no-config",
-      // fuel_consumption_formular: "no-config",
-      // fuel_level_formular: "no-config",
-      // milage_formular: "no-config",
-      // engine_rpm_formular: "no-config",
-      // state_of_change_formular: "no-config",
-      // temperature_formular: "no-config",
-      // weight_formular: "no-config",
-      // more_local_configs: [],
-      // custom_input1_formular: "no-config",
-      // custom_input2_formular: "no-config",
-      // custom_input3_formular: "no-config",
-      // custom_input4_formular: "no-config",
-      // refuel_litres_inminute: "no-config",
-      // minimum_refuel_litres: "no-config",
-      // refuel_settling_time: "no-config",
-      // refueling_speed: "no-config",
-      // read_drains_from_can: "no-config",
-      // enabled_refueling_speed: "no-config",
-      // milivolts: [300, 400, 500],
-      // volt_litres: [1, 2, 3],
+      custom_input1: updateData.custom_input1,
+      custom_input2: updateData.custom_input2,
+      custom_input3: updateData.custom_input3,
+      custom_input4: updateData.custom_input4,
+      ignition_detect: updateData.ignition_detect,
+      engine_blocking: updateData.engine_blocking,
+      driver_detection: updateData.driver_detection,
+      din1_work_time: updateData.din1_work_time,
+      din2_work_time: updateData.din2_work_time,
+      din3_work_time: updateData.din3_work_time,
+      din4_work_time: updateData.din4_work_time,
+      engine_rpm: updateData.engine_rpm,
+      fuel_consumption: updateData.fuel_consumption,
+      fuel_level: updateData.fuel_level,
+      milage_reading: updateData.milage_reading,
+      state_of_change: updateData.state_of_change,
+      temperature_reading: updateData.temperature_reading,
+      weight_reading: updateData.weight_reading,
+      //
+      ignition_formular: "no-config",
+      din1_worktime_formular: "no-config",
+      din2_worktime_formular: "no-config",
+      din3_worktime_formular: "no-config",
+      din4_worktime_formular: "no-config",
+      fuel_consumption_formular: "no-config",
+      fuel_level_formular: "no-config",
+      milage_formular: "no-config",
+      engine_rpm_formular: "no-config",
+      state_of_change_formular: "no-config",
+      temperature_formular: "no-config",
+      weight_formular: "no-config",
+      more_local_configs: [],
+      custom_input1_formular: "no-config",
+      custom_input2_formular: "no-config",
+      custom_input3_formular: "no-config",
+      custom_input4_formular: "no-config",
+      refuel_litres_inminute: "no-config",
+      minimum_refuel_litres: "no-config",
+      refuel_settling_time: "no-config",
+      refueling_speed: "no-config",
+      read_drains_from_can: "no-config",
+      enabled_refueling_speed: "no-config",
+      calculate_mileage: "no-config",
+      milivolts: [300, 400, 500],
+      volt_litres: [1, 2, 3],
     },
   };
   try {
