@@ -50,8 +50,10 @@ const Reports = () => {
     file_progress: string;
     file_link: string;
   };
-  
-  const [downloadableReports, setDownloadableReports] = useState<DownloadableReport[]>([]);
+
+  const [downloadableReports, setDownloadableReports] = useState<
+    DownloadableReport[]
+  >([]);
   const [modalShow, setModalShow] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -72,10 +74,12 @@ const Reports = () => {
     const fetchClients = async () => {
       try {
         const response = await getClients();
-        const data = response.map((client: { client_uid: string; client_name: string }) => ({
-          value: client.client_uid,
-          label: client.client_name,
-        }));
+        const data = response.map(
+          (client: { client_uid: string; client_name: string }) => ({
+            value: client.client_uid,
+            label: client.client_name,
+          })
+        );
         setClient(data);
       } catch (error) {
         toast.error(`${error}`);
@@ -91,10 +95,12 @@ const Reports = () => {
       try {
         const accountId = selectedClients[0];
         const response = await getDevicesByClient(accountId);
-        const data = response.data.map((device: { device_imei: string; device_name: string }) => ({
-          value: device.device_imei,
-          label: device.device_name,
-        }));
+        const data = response.data.map(
+          (device: { device_imei: string; device_name: string }) => ({
+            value: device.device_imei,
+            label: device.device_name,
+          })
+        );
         setUnits(data);
       } catch (error) {
         toast.error(`${error}`);
@@ -117,7 +123,9 @@ const Reports = () => {
           // "fuel",
           "PARKING",
         ];
-        const promises = types.map((type) => getUserDownloadableReportsByType(type));
+        const promises = types.map((type) =>
+          getUserDownloadableReportsByType(type)
+        );
         const results = await Promise.all(promises);
         const validReports = results.filter(Boolean).flat();
         setDownloadableReports(validReports);
@@ -177,31 +185,43 @@ const Reports = () => {
           <Col md={4}>
             <Card>
               <Card.Body>
-                <SearchableMultiSelect
-                  options={reportOptions}
-                  selectedValues={selectedReports}
-                  onChange={setselectedReports}
-                  placeholder="Select Report options..."
-                />
+                <Form.Group className="mb-3">
+                  <SearchableMultiSelect
+                    options={reportOptions}
+                    selectedValues={selectedReports}
+                    onChange={setselectedReports}
+                    placeholder="Select Report options..."
+                    searchPlaceholder="Select Report options..."
+                  />
+                </Form.Group>
 
-                <SearchableMultiSelect
-                  options={client}
-                  selectedValues={selectedClients}
-                  onChange={setselectedClients}
-                  placeholder="Select Clients..."
-                />
-
-                <SearchableMultiSelect
-                  options={units}
-                  selectedValues={selectedUnits}
-                  onChange={setselectedUnits}
-                  placeholder="Select Units..."
-                />
+                <Form.Group className="mb-3">
+                  <SearchableMultiSelect
+                    options={client}
+                    selectedValues={selectedClients}
+                    onChange={setselectedClients}
+                    placeholder="Select Clients..."
+                    searchPlaceholder="Select Clients..."
+                  />
+                </Form.Group>
+                <Form.Group className="mb-3">
+                  <SearchableMultiSelect
+                    options={units}
+                    selectedValues={selectedUnits}
+                    onChange={setselectedUnits}
+                    placeholder="Select Units..."
+                    searchPlaceholder="Select Units..."
+                  />
+                </Form.Group>
 
                 <Form.Group as={Row} className="mb-3">
-                  <Form.Label column md={3}><b>Export Format</b></Form.Label>
+                  <Form.Label column md={3}>
+                    <b>Export Format</b>
+                  </Form.Label>
                   <Col md={9}>
-                    <Form.Select onChange={(e) => setExportType(e.target.value)}>
+                    <Form.Select
+                      onChange={(e) => setExportType(e.target.value)}
+                    >
                       <option value={DefaultUnitChoice}>Choose Format</option>
                       <option value={PdfFormat}>PDF Format</option>
                       <option value={ExcelFormat}>Excel Format</option>
@@ -210,7 +230,9 @@ const Reports = () => {
                 </Form.Group>
 
                 <Form.Group as={Row} className="mb-3">
-                  <Form.Label column md={3}><b>Start Date</b></Form.Label>
+                  <Form.Label column md={3}>
+                    <b>Start Date</b>
+                  </Form.Label>
                   <Col md={9}>
                     <Form.Control
                       type="date"
@@ -221,7 +243,9 @@ const Reports = () => {
                 </Form.Group>
 
                 <Form.Group as={Row} className="mb-3">
-                  <Form.Label column md={3}><b>End Date</b></Form.Label>
+                  <Form.Label column md={3}>
+                    <b>End Date</b>
+                  </Form.Label>
                   <Col md={9}>
                     <Form.Control
                       type="date"
@@ -232,7 +256,11 @@ const Reports = () => {
                 </Form.Group>
 
                 <div className="d-flex justify-content-end">
-                  <Button variant="primary" onClick={handleFilterReports} disabled={isFetching}>
+                  <Button
+                    variant="primary"
+                    onClick={handleFilterReports}
+                    disabled={isFetching}
+                  >
                     {isFetching ? (
                       <>
                         <Spinner
@@ -240,7 +268,8 @@ const Reports = () => {
                           animation="grow"
                           size="sm"
                           role="status"
-                        /> Generating Report...
+                        />{" "}
+                        Generating Report...
                       </>
                     ) : (
                       "Generate Report"
@@ -276,20 +305,32 @@ const Reports = () => {
                         <td>{report.report_type}</td>
                         <td>{report.file_datestamp}</td>
                         <td>
-                          <Badge bg={report.file_progress === "completed" ? "success" : "warning"}>
+                          <Badge
+                            bg={
+                              report.file_progress === "completed"
+                                ? "success"
+                                : "warning"
+                            }
+                          >
                             {report.file_progress}
                           </Badge>
                         </td>
                         <td>
                           <div
                             className="fs-18 rounded-circle shadow p-2 d-inline-flex align-items-center justify-content-center"
-                            style={{ width: "50px", height: "50px", backgroundColor: "rgba(10, 141, 167, 0.1)" }}
+                            style={{
+                              width: "50px",
+                              height: "50px",
+                              backgroundColor: "rgba(10, 141, 167, 0.1)",
+                            }}
                             title="Download Report"
                           >
                             <FaFilePdf
                               size={20}
                               style={{ cursor: "pointer" }}
-                              onClick={() => handleDownloadableReports(report.file_link)}
+                              onClick={() =>
+                                handleDownloadableReports(report.file_link)
+                              }
                             />
                           </div>
                         </td>
@@ -307,7 +348,9 @@ const Reports = () => {
                       variant="secondary"
                       size="sm"
                       disabled={currentPage === 1}
-                      onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                      onClick={() =>
+                        setCurrentPage((prev) => Math.max(prev - 1, 1))
+                      }
                     >
                       Previous
                     </Button>{" "}
@@ -315,7 +358,9 @@ const Reports = () => {
                       variant="secondary"
                       size="sm"
                       disabled={currentPage === totalPages}
-                      onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                      onClick={() =>
+                        setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                      }
                     >
                       Next
                     </Button>
