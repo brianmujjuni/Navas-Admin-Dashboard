@@ -43,7 +43,7 @@ const Reports = () => {
   const [exportType, setExportType] = useState<string | null>(null);
   const [isFetching, setIsFetching] = useState(false);
   const [fileUrl, setFileUrl] = useState("");
-  const [downloadableReports, setDownloadableReports] = useState([]);
+  const [downloadableReports, setDownloadableReports] = useState<any[]>([]);
   const [modalShow, setModalShow] = useState(false);
   const options = [
     { value: "pdf", label: "PDF" },
@@ -143,32 +143,50 @@ const Reports = () => {
     fetchDevices();
   }, [selectedClients]);
 
+  // useEffect(() => {
+  //   const fetchAllDownloadableReports = async () => {
+  //     try {
+  //       const response = await getUserDownloadableReports();
+  //       if (response) {
+  //         setDownloadableReports(response);
+  //       }
+  //     } catch (error) {
+  //       toast.error(`${error}`, {
+  //         position: "top-right",
+  //         autoClose: 5000,
+  //       });
+  //     }
+  //   };
+
+  //   fetchAllDownloadableReports();
+  // }, []);
+
   useEffect(() => {
-    const fetchAllDownloadableReports = async () => {
+    const fetchReports = async () => {
       try {
-        const response = await getUserDownloadableReports();
-        if (response) {
-          setDownloadableReports(response);
-        }
+        const types = [
+          "IGNITION_ON",
+          "overspeeding",
+          "IDILING",
+          "geozone",
+          "night_driving",
+          // "fuel",
+          "PARKING",
+          "trips"
+        ];
+        const promises = types.map((type) =>
+          getUserDownloadableReportsByType(type)
+        );
+        const results = await Promise.all(promises);
+        const validReports = results.filter(Boolean).flat();
+        setDownloadableReports(validReports);
       } catch (error) {
-        toast.error(`${error}`, {
-          position: "top-right",
-          autoClose: 5000,
-        });
+        toast.error(`Error fetching reports: ${error}`);
       }
     };
-
-    fetchAllDownloadableReports();
+    fetchReports();
   }, []);
-  useEffect(()=>{
-    const fetchReports = async ()=>{
-      const response = await getUserDownloadableReportsByType('geofence')
-      if(response){
-        console.log('bbbbbb',response)
-      }
-    }
-    fetchReports()
-  },[])
+
   const handleFilterReports = async () => {
     setIsFetching(true);
     try {
