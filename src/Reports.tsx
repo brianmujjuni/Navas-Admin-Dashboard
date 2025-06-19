@@ -345,7 +345,7 @@ const Reports = () => {
                   </span>
                   <div>
                     <Button
-                      variant="secondary"
+                      variant="primary"
                       size="sm"
                       disabled={currentPage === 1}
                       onClick={() =>
@@ -355,7 +355,7 @@ const Reports = () => {
                       Previous
                     </Button>{" "}
                     <Button
-                      variant="secondary"
+                      variant="primary"
                       size="sm"
                       disabled={currentPage === totalPages}
                       onClick={() =>

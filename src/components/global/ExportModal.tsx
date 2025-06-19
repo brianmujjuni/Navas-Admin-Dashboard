@@ -10,6 +10,7 @@ export default function ExportModal(props: ModalProps) {
     size="lg"
     aria-labelledby="contained-modal-title-vcenter"
     centered
+    backdrop="static"
   >
     <Modal.Header closeButton>
       <Modal.Title id="contained-modal-title-vcenter">
