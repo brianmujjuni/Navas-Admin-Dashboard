@@ -8,6 +8,7 @@ import {
   Table,
   Spinner,
   Badge,
+  InputGroup,
 } from "react-bootstrap";
 import SearchSystem from "./search_system";
 import NavigationBar from "./navbar";
@@ -26,6 +27,7 @@ import { toast } from "react-toastify";
 import ExportModal from "./components/global/ExportModal";
 import { FaFilePdf } from "react-icons/fa6";
 import { getCookie } from "./services/UserService";
+import { FaExchangeAlt, FaSearch } from "react-icons/fa";
 
 const DefaultUnitChoice = "";
 const PdfFormat = "pdf";
@@ -110,32 +112,33 @@ const Reports = () => {
     fetchDevices();
   }, [selectedClients]);
 
-  useEffect(() => {
+  const fetchReports = async () => {
     setIsFetching(true);
-    const fetchReports = async () => {
-      try {
-        const types = [
-          "trips",
-          "IGNITION_ON",
-          "overspeeding",
-          "IDILING",
-          "geozone",
-          "night_driving",
-          // "fuel",
-          "PARKING",
-        ];
-        const promises = types.map((type) =>
-          getUserDownloadableReportsByType(type)
-        );
-        const results = await Promise.all(promises);
-        const validReports = results.filter(Boolean).flat();
-        setDownloadableReports(validReports);
-      } catch (error) {
-        toast.error(`Error fetching reports: ${error}`);
-      }finally {
-        setIsFetching(false);
-      }
-    };
+    try {
+      const types = [
+        "trips",
+        "IGNITION_ON",
+        "overspeeding",
+        "IDILING",
+        "geozone",
+        "night_driving",
+        // "fuel",
+        "PARKING",
+      ];
+      const promises = types.map((type) =>
+        getUserDownloadableReportsByType(type)
+      );
+      const results = await Promise.all(promises);
+      const validReports = results.filter(Boolean).flat();
+      setDownloadableReports(validReports);
+    } catch (error) {
+      toast.error(`Error fetching reports: ${error}`);
+    } finally {
+      setIsFetching(false);
+    }
+  };
+
+  useEffect(() => {
     fetchReports();
   }, []);
 
@@ -188,6 +191,13 @@ const Reports = () => {
           <Col md={4}>
             <Card>
               <Card.Body>
+                <div>
+                  <h5 className="mb-3">Generate Report</h5>
+                  <p className="text-muted">
+                    Select the report type, clients, and units to generate a
+                    report.
+                  </p>
+                </div>
                 <Form.Group className="mb-3">
                   <SearchableMultiSelect
                     options={reportOptions}
@@ -286,12 +296,25 @@ const Reports = () => {
           <Col md={8}>
             <Card>
               <Card.Body>
-                <Form.Control
-                  className="mb-3"
-                  placeholder="Search report type..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
+                <div className="d-flex justify-content-between align-items-center mb-3">
+                   <InputGroup className="me-3" style={{ width: "300px" }}>
+                        <InputGroup.Text>
+                          <FaSearch />
+                        </InputGroup.Text>
+                        <Form.Control
+                          placeholder="Search Reports..."
+                          aria-label="Search Reports"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                      </InputGroup>
+                  <Button
+                    className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
+                    onClick={() => fetchReports()}
+                  >
+                    <FaExchangeAlt className="" size={20} />
+                  </Button>
+                </div>
 
                 <Table striped bordered hover responsive>
                   <thead>
@@ -341,7 +364,7 @@ const Reports = () => {
                     ))}
                   </tbody>
                 </Table>
-                     {isFetching ? (
+                {isFetching ? (
                   <div className="d-flex justify-content-center align-items-center py-5">
                     <div className="spinner-grow text-info" role="status">
                       <span className="visually-hidden">Loading...</span>

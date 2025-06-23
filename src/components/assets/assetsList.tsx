@@ -101,12 +101,12 @@ export default function assetsList() {
                           onChange={(e) => setSearchQuery(e.target.value)}
                         />
                       </InputGroup>
-                       <Button
-                                            className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
-                                            onClick={() => fetchAssets()}
-                                          >
-                                            <FaExchangeAlt className="" size={20} />
-                                          </Button>
+                      <Button
+                        className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
+                        onClick={() => fetchAssets()}
+                      >
+                        <FaExchangeAlt className="" size={20} />
+                      </Button>
                       <Button
                         className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
                         onClick={() => setIshowModal(true)}
