@@ -293,15 +293,15 @@ function UnitListing() {
     });
   };
   // Search functionality
-  // const filterUnits = useMemo(() => {
-  //   return unitsList.filter((r) =>
-  //     r.report_type.toLowerCase().includes(searchQuery.toLowerCase())
-  //   );
-  // }, [unitsList, searchQuery]);
+  const filterUnits = useMemo(() => {
+    return unitsList.filter((r) =>
+      r.device_name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [unitsList, searchQuery]);
 
   //handle pagination
-  const totalPages = Math.ceil(unitsList.length / ITEMS_PER_PAGE);
-  const paginatedUnits = unitsList.slice(
+  const totalPages = Math.ceil(filterUnits.length / ITEMS_PER_PAGE);
+  const paginatedUnits = filterUnits.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
   );
@@ -332,6 +332,9 @@ function UnitListing() {
                         <Form.Control
                           placeholder="Search devices..."
                           aria-label="Search devices"
+                          value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                          
                         />
                       </InputGroup>
                     </div>
