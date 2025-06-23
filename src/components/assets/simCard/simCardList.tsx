@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Button,
   Card,
@@ -16,7 +16,11 @@ import Swal from "sweetalert2";
 export default function simCardList() {
   const [simCards, setSimCards] = useState<any[]>([]);
   const [isShowModal, setIshowModal] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+ 
+ const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isloading, setIsLoading] = useState(true);
+  const ITEMS_PER_PAGE = 10;
   useEffect(() => {
     const LoadSimCards = async () => {
       try {
@@ -34,7 +38,19 @@ export default function simCardList() {
     };
     LoadSimCards();
   }, []);
+ // Search functionality
+  const filterCards = useMemo(() => {
+    return simCards.filter((r) =>
+      r.simcard_number.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [simCards, searchQuery]);
 
+  //handle pagination
+  const totalPages = Math.ceil(filterCards.length / ITEMS_PER_PAGE);
+  const paginatedSimcards = filterCards.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
   // const handleCreateSimCard = (newSimCard: any) => {
   //   setSimCards((prevSimCards) => [...prevSimCards, newSimCard]);
   // };
@@ -61,6 +77,17 @@ export default function simCardList() {
    
     
   };
+
+   if (isloading) {
+    return (
+      <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+        <div className="spinner-grow text-info" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+        <h5>Loading Simcards...</h5>
+      </div>
+    );
+  }
   return (
     <Col
       md={12}
@@ -86,6 +113,8 @@ export default function simCardList() {
                       <Form.Control
                         placeholder="Search simcard..."
                         aria-label="Search simcard"
+                        value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
                       />
                     </InputGroup>
                     <Button
@@ -115,7 +144,7 @@ export default function simCardList() {
                     </tr>
                   </thead>
                   <tbody>
-                    {simCards.map((simCard) => (
+                    {paginatedSimcards.map((simCard) => (
                       <tr key={simCard.id} className="">
                         <td className="ps-4">{simCard.simcard_number}</td>
                         <td>{simCard.telecom}</td>
@@ -143,7 +172,7 @@ export default function simCardList() {
                 </Table>
               </div>
               {/* Empty State */}
-              {simCards.length === 0 && (
+              {paginatedSimcards.length === 0 && (
                 <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
                   <FaBoxOpen size={48} className="text-muted mb-3" />
                   <h5>No Simcards Found</h5>

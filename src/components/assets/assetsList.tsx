@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Button,
   Card,
@@ -16,21 +16,60 @@ import { set } from "zod";
 export default function assetsList() {
   const [isShowModal, setIshowModal] = useState(false);
   const [assets, setAssets] = useState<any[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isloading, setIsLoading] = useState(true);
+  const ITEMS_PER_PAGE = 10;
 
   useEffect(() => {
     const fetchAssets = async () => {
+      setIsLoading(true);
       try {
         // Simulate fetching assets data
         const response = await fecthAssets(); // Replace with your actual API endpoint
-        console.log("Assets fetched:", response.data);
+        if (!response || !response.data) {
+          throw new Error("No data received from the API");
+        }
+        // Assuming response.data is an array of assets
+        if (!Array.isArray(response.data)) {
+          throw new Error("Invalid data format received from the API");
+        }
         setAssets(response.data);
       } catch (error) {
-        console.error("Error fetching assets:", error);
+        throw new Error(
+          "Error fetching assets: " +
+            (error instanceof Error ? error.message : String(error))
+        );
       }
+      setIsLoading(false);
     };
     fetchAssets();
   }, []);
 
+  // Search functionality
+  const filterAssets = useMemo(() => {
+    return assets.filter((r) =>
+      r.device_imei.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [assets, searchQuery]);
+
+  //handle pagination
+  const totalPages = Math.ceil(filterAssets.length / ITEMS_PER_PAGE);
+  const paginatedUnits = filterAssets.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
+  if (isloading) {
+    return (
+      <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+        <div className="spinner-grow text-info" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+        <h5>Loading Assets...</h5>
+      </div>
+    );
+  }
   return (
     <>
       <Col
@@ -57,6 +96,8 @@ export default function assetsList() {
                         <Form.Control
                           placeholder="Search devices..."
                           aria-label="Search devices"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
                         />
                       </InputGroup>
                       <Button
@@ -87,10 +128,10 @@ export default function assetsList() {
                     </thead>
                     <tbody>
                       {/* Example data, replace with actual data */}
-                      {assets.map((asset, index) => (
+                      {paginatedUnits.map((asset, index) => (
                         <tr
                           key={index}
-                          className="shadow-sm align-middle bg-white rounded-3 "
+                          className="shadow-sm align-middle bg-white rounded-3 p-2"
                         >
                           <td className="ps-4">{asset.device_hardware}</td>
                           <td className="ps-4">{asset.device_vendor}</td>
@@ -109,7 +150,7 @@ export default function assetsList() {
                     </tbody>
                   </Table>
                 </div>
-                {assets.length === 0 && (
+                {paginatedUnits.length === 0 && (
                   <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
                     <FaBoxOpen size={48} className="text-muted mb-3" />
                     <h5>No Devices Found</h5>
@@ -118,6 +159,46 @@ export default function assetsList() {
                     </p>
                   </div>
                 )}
+                {paginatedUnits.length > 0 && (
+                  <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
+                    <span>
+                      Page {currentPage} of {totalPages}
+                    </span>
+                    <div>
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        disabled={currentPage === 1}
+                        onClick={() =>
+                          setCurrentPage((prev) => Math.max(prev - 1, 1))
+                        }
+                      >
+                        Previous
+                      </Button>{" "}
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        disabled={currentPage === totalPages}
+                        onClick={() =>
+                          setCurrentPage((prev) =>
+                            Math.min(prev + 1, totalPages)
+                          )
+                        }
+                      >
+                        Next
+                      </Button>
+                    </div>
+                  </div>
+                )}
+                {/* {paginatedUnits.length === 0 && (
+                  <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+                    <FaBoxOpen size={48} className="text-muted mb-3" />
+                    <h5>No Assets Found</h5>
+                    <p className="text-muted mb-4">
+                      Add a new assets to get started
+                    </p>
+                  </div>
+                )} */}
               </Card.Body>
             </Card>
           </Col>
