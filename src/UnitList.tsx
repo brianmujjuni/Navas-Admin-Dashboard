@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import axios from "axios";
 import Preloader from "./uis-basics/preloader";
 import {
@@ -29,6 +29,7 @@ import {
 } from "react-icons/fa";
 import {
   Badge,
+  Button,
   Card,
   Col,
   Dropdown,
@@ -63,6 +64,10 @@ function UnitListing() {
   const [selectedEventsDevice, setSelectedEventsDevice] = useState<any>({});
   const [selectedConfigDevice, setSelectedConfigDevice] = useState<any>({});
   const [hardwareType, setHardwareType] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [loading, setLoading] = useState(true);
+  const ITEMS_PER_PAGE = 10;
 
   const handleShowOptions = () => {
     setShowOptions(!showOptions);
@@ -287,7 +292,19 @@ function UnitListing() {
       client_uid,
     });
   };
-  //getAllConfigured_Units();
+  // Search functionality
+  // const filterUnits = useMemo(() => {
+  //   return unitsList.filter((r) =>
+  //     r.report_type.toLowerCase().includes(searchQuery.toLowerCase())
+  //   );
+  // }, [unitsList, searchQuery]);
+
+  //handle pagination
+  const totalPages = Math.ceil(unitsList.length / ITEMS_PER_PAGE);
+  const paginatedUnits = unitsList.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
 
   return (
     <>
@@ -339,7 +356,7 @@ function UnitListing() {
                       </tr>
                     </thead>
                     <tbody>
-                      {unitsList.map((unit) => (
+                      {paginatedUnits.map((unit) => (
                         <tr key={unit.device_imei} className="align-middle">
                           <td
                             className="ps-4 text-truncate"
@@ -546,6 +563,34 @@ function UnitListing() {
                       ))}
                     </tbody>
                   </Table>
+                </div>
+
+                <div className="d-flex justify-content-between align-items-center m-3">
+                  <span>
+                    Page {currentPage} of {totalPages}
+                  </span>
+                  <div>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={currentPage === 1}
+                      onClick={() =>
+                        setCurrentPage((prev) => Math.max(prev - 1, 1))
+                      }
+                    >
+                      Previous
+                    </Button>{" "}
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={currentPage === totalPages}
+                      onClick={() =>
+                        setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                      }
+                    >
+                      Next
+                    </Button>
+                  </div>
                 </div>
 
                 {/* Empty State */}
