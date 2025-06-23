@@ -568,7 +568,7 @@ function UnitListing() {
                   </Table>
                 </div>
 
-                <div className="d-flex justify-content-between align-items-center m-3">
+                <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
                   <span>
                     Page {currentPage} of {totalPages}
                   </span>

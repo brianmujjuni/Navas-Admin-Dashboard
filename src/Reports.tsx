@@ -339,7 +339,7 @@ const Reports = () => {
                   </tbody>
                 </Table>
 
-                <div className="d-flex justify-content-between align-items-center">
+                <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
                   <span>
                     Page {currentPage} of {totalPages}
                   </span>
