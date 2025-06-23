@@ -76,9 +76,9 @@ export default function manageGeozones({
             });
           }
           // Simulate API call
-          // deviceGeofences((prev) =>
-          //   prev.filter((geofence) => geofence.geozone_uid !== geofenceId)
-          // );
+          setDeviceGeofences((prev) =>
+            prev.filter((geofence) => geofence.geozone_uid !== geozoneId)
+          );
         }
       } catch (error) {
        
