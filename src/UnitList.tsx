@@ -120,15 +120,15 @@ function UnitListing() {
 
   //   fetchUnits();
   // },[])
-
   function getAllConfigured_Units() {
     setIsLoading(true);
-    let payloadObjt = {
+    const payloadObjt = {
       data: {
         data_level: "inhouse",
         account_uid: "NTI5NjAwODAxMTI2MjIyODA=",
       },
     };
+
     axios
       .post(
         "https://narvas.3dservices.co.ug/devices/configured/all",
@@ -141,17 +141,15 @@ function UnitListing() {
       )
       .then((response) => {
         if (response.data && response.data.status === "success") {
-          // const unitsData = response.data.data.map((unit: any) => ({
-          //   value: unit.device_uid,
-          //   label: unit.device_name,
-          // }));
           setUnitsList(response.data.data);
         }
       })
       .catch((error) => {
         console.error("Error fetching units:", error);
+      })
+      .finally(() => {
+        setIsLoading(false); // ✅ properly set loading to false only when done
       });
-    setIsLoading(false);
   }
 
   const blockDeviceAccess = useCallback(async (deviceImei: String) => {
@@ -334,6 +332,15 @@ function UnitListing() {
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
   );
+  //  if (isloading) {
+  //   return (
+  //     <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+  //       <div className="spinner-grow text-info" role="status">
+  //         <span className="visually-hidden">Loading...</span>
+  //       </div>
+  //       <h5>Loading Units...</h5>
+  //     </div>
+  //   );
 
   return (
     <>
@@ -369,7 +376,6 @@ function UnitListing() {
                   </div>
                 </div>
 
-                {/* Scrollable Table Container */}
                 <div
                   className="flex-grow-1 overflow-auto position-relative"
                   style={{ minHeight: "300px" }} // Minimum height for table area
@@ -386,6 +392,7 @@ function UnitListing() {
                         <th className="pe-4 py-3 text-end">Actions</th>
                       </tr>
                     </thead>
+
                     <tbody>
                       {paginatedUnits.map((unit) => (
                         <tr key={unit.device_imei} className="align-middle">
@@ -595,12 +602,18 @@ function UnitListing() {
                     </tbody>
                   </Table>
                 </div>
-                {/* Loading State */}
-                {isloading && (
-                  <div className="d-flex justify-content-center align-items-center h-100 "></div>
+                {isloading ? (
+                  <div className="d-flex justify-content-center align-items-center py-5">
+                    <div className="spinner-grow text-info" role="status">
+                      <span className="visually-hidden">Loading...</span>
+                    </div>
+                    <h5>Loading Units...</h5>
+                  </div>
+                ) : (
+                  <Table>...</Table>
                 )}
 
-                {unitsList.length > 0 && (
+                {paginatedUnits.length > 0 && (
                   <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
                     <span>
                       Page {currentPage} of {totalPages}
@@ -633,7 +646,7 @@ function UnitListing() {
                 )}
 
                 {/* Empty State */}
-                {unitsList.length === 0 && (
+                {paginatedUnits.length === 0 && (
                   <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
                     <FaBoxOpen size={48} className="text-muted mb-3" />
                     <h5>No Devices Found</h5>

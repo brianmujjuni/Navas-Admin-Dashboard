@@ -19,8 +19,10 @@ export default function manageGeozones({
   selectedDevice,
 }: ManageGeozonesProps) {
   const [deviceGeofences, setDeviceGeofences] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   const fetchDevicesGeofences = useCallback(async (deviceId: String) => {
+    
     try {
       const response = await getUnitsGeofence(deviceId);
       if (response) {
@@ -33,11 +35,15 @@ export default function manageGeozones({
       //     error instanceof Error ? error.message : "An unknown error occurred",
       //   icon: "error",
       // });
+    } finally {
+      
     }
   }, []);
 
   useEffect(() => {
+    
     fetchDevicesGeofences(selectedDevice);
+    
   }, [selectedDevice, fetchDevicesGeofences]);
 
   const detachDeviceFromGeofence = useCallback(
@@ -75,7 +81,7 @@ export default function manageGeozones({
           // );
         }
       } catch (error) {
-        console.error("Error detaching device geofence:", error);
+       
         Swal.fire({
           title: "Error",
           text:
@@ -88,6 +94,8 @@ export default function manageGeozones({
     },
     []
   );
+
+
   return (
     <>
       <Modal show={isModalOpen} onHide={onClose} centered size="lg">

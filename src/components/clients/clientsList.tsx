@@ -47,6 +47,16 @@ export default function clientsList() {
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
   );
+    if (isLoading) {
+    return (
+      <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+        <div className="spinner-grow text-info" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+        <h5>Loading Clients...</h5>
+      </div>
+    );
+  }
   return (
     <Col
       md={12}

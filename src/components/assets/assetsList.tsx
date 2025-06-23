@@ -190,7 +190,7 @@ export default function assetsList() {
                     </div>
                   </div>
                 )}
-                {/* {paginatedUnits.length === 0 && (
+                {paginatedUnits.length === 0 && (
                   <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
                     <FaBoxOpen size={48} className="text-muted mb-3" />
                     <h5>No Assets Found</h5>
@@ -198,7 +198,7 @@ export default function assetsList() {
                       Add a new assets to get started
                     </p>
                   </div>
-                )} */}
+                )}
               </Card.Body>
             </Card>
           </Col>
