@@ -8,7 +8,7 @@ import {
   Row,
   Table,
 } from "react-bootstrap";
-import { FaBoxOpen, FaMedrt, FaSearch } from "react-icons/fa";
+import { FaBoxOpen, FaExchangeAlt, FaMedrt, FaSearch } from "react-icons/fa";
 import CreateAssets from "./createAssets";
 import { fecthAssets } from "../../services/AssetsService";
 import { set } from "zod";
@@ -21,28 +21,29 @@ export default function assetsList() {
   const [isloading, setIsLoading] = useState(true);
   const ITEMS_PER_PAGE = 10;
 
-  useEffect(() => {
-    const fetchAssets = async () => {
-      setIsLoading(true);
-      try {
-        // Simulate fetching assets data
-        const response = await fecthAssets(); // Replace with your actual API endpoint
-        if (!response || !response.data) {
-          throw new Error("No data received from the API");
-        }
-        // Assuming response.data is an array of assets
-        if (!Array.isArray(response.data)) {
-          throw new Error("Invalid data format received from the API");
-        }
-        setAssets(response.data);
-      } catch (error) {
-        throw new Error(
-          "Error fetching assets: " +
-            (error instanceof Error ? error.message : String(error))
-        );
+  const fetchAssets = async () => {
+    setIsLoading(true);
+    try {
+      // Simulate fetching assets data
+      const response = await fecthAssets(); // Replace with your actual API endpoint
+      if (!response || !response.data) {
+        throw new Error("No data received from the API");
       }
-      setIsLoading(false);
-    };
+      // Assuming response.data is an array of assets
+      if (!Array.isArray(response.data)) {
+        throw new Error("Invalid data format received from the API");
+      }
+      setAssets(response.data);
+    } catch (error) {
+      throw new Error(
+        "Error fetching assets: " +
+          (error instanceof Error ? error.message : String(error))
+      );
+    }
+    setIsLoading(false);
+  };
+
+  useEffect(() => {
     fetchAssets();
   }, []);
 
@@ -100,6 +101,12 @@ export default function assetsList() {
                           onChange={(e) => setSearchQuery(e.target.value)}
                         />
                       </InputGroup>
+                       <Button
+                                            className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
+                                            onClick={() => fetchAssets()}
+                                          >
+                                            <FaExchangeAlt className="" size={20} />
+                                          </Button>
                       <Button
                         className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
                         onClick={() => setIshowModal(true)}
