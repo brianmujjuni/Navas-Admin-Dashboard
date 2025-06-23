@@ -123,7 +123,16 @@ export default function clientsList() {
                   </tbody>
                 </Table>
               </div>
-              {clients.length > 0 && (
+               {paginatedClients.length === 0 && (
+                <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+                  <FaBoxOpen size={48} className="text-muted mb-3" />
+                  <h5>No Clients Found</h5>
+                  <p className="text-muted mb-4">
+                    Add a new client to get started
+                  </p>
+                </div>
+              )}
+              {paginatedClients.length > 0 && (
                 <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
                   <span>
                     Page {currentPage} of {totalPages}
@@ -152,15 +161,7 @@ export default function clientsList() {
                   </div>
                 </div>
               )}
-              {clients.length === 0 && (
-                <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
-                  <FaBoxOpen size={48} className="text-muted mb-3" />
-                  <h5>No Clients Found</h5>
-                  <p className="text-muted mb-4">
-                    Add a new client to get started
-                  </p>
-                </div>
-              )}
+             
             </Card.Body>
           </Card>
         </Col>
