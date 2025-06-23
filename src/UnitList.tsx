@@ -47,6 +47,8 @@ import ManageGeozones from "./components/unints/manageGeozones";
 import ManageDeviceEvents from "./components/unints/manageDeviceEvents";
 import ConfigsProperties from "./components/unints/configsProperties";
 import UnitDetails from "./components/unints/unitDetails";
+import customAxios from "./custom-axios";
+import { set } from "zod";
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
   //   { value: string; label: string }[]
@@ -66,7 +68,7 @@ function UnitListing() {
   const [hardwareType, setHardwareType] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [isloading, setIsLoading] = useState(true);
   const ITEMS_PER_PAGE = 10;
 
   const handleShowOptions = () => {
@@ -94,7 +96,33 @@ function UnitListing() {
     getAllConfigured_Units();
   }, []);
 
+  // useEffect(()=>{
+  //   const fetchUnits = async () => {
+  //     try {
+  //       setLoading(true);
+  //       await customAxios.post("/devices/configured/all", {
+  //         params: {
+  //           data_level: "inhouse",
+  //           account_uid: "NTI5NjAwODAxMTI2MjIyODA=",
+  //         },
+  //       })
+  //       .then((response) => {
+  //         if (response.data && response.data.status === "success") {
+  //           setUnitsList(response.data.data);
+  //         }
+  //       });
+  //     } catch (error) {
+  //       console.error("Error fetching units:", error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+
+  //   fetchUnits();
+  // },[])
+
   function getAllConfigured_Units() {
+    setIsLoading(true);
     let payloadObjt = {
       data: {
         data_level: "inhouse",
@@ -123,6 +151,7 @@ function UnitListing() {
       .catch((error) => {
         console.error("Error fetching units:", error);
       });
+    setIsLoading(false);
   }
 
   const blockDeviceAccess = useCallback(async (deviceImei: String) => {
@@ -333,8 +362,7 @@ function UnitListing() {
                           placeholder="Search devices..."
                           aria-label="Search devices"
                           value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                          
+                          onChange={(e) => setSearchQuery(e.target.value)}
                         />
                       </InputGroup>
                     </div>
@@ -567,34 +595,42 @@ function UnitListing() {
                     </tbody>
                   </Table>
                 </div>
-
-                <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
-                  <span>
-                    Page {currentPage} of {totalPages}
-                  </span>
-                  <div>
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      disabled={currentPage === 1}
-                      onClick={() =>
-                        setCurrentPage((prev) => Math.max(prev - 1, 1))
-                      }
-                    >
-                      Previous
-                    </Button>{" "}
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      disabled={currentPage === totalPages}
-                      onClick={() =>
-                        setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-                      }
-                    >
-                      Next
-                    </Button>
+                {/* Loading State */}
+                {isloading && (
+                  <div className="d-flex justify-content-center align-items-center h-100"></div>
+                )}
+                
+                {unitsList.length > 0 && (
+                  <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
+                    <span>
+                      Page {currentPage} of {totalPages}
+                    </span>
+                    <div>
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        disabled={currentPage === 1}
+                        onClick={() =>
+                          setCurrentPage((prev) => Math.max(prev - 1, 1))
+                        }
+                      >
+                        Previous
+                      </Button>{" "}
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        disabled={currentPage === totalPages}
+                        onClick={() =>
+                          setCurrentPage((prev) =>
+                            Math.min(prev + 1, totalPages)
+                          )
+                        }
+                      >
+                        Next
+                      </Button>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Empty State */}
                 {unitsList.length === 0 && (

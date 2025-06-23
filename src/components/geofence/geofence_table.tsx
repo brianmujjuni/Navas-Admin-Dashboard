@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react";
 import {
   deleteGeozone,
   getGeofenceDevices,
@@ -9,6 +9,7 @@ import { getCookie } from "../../services/UserService";
 import AttachGeofenceDevices from "./attachGeofenceDevices";
 import { toast } from "react-toastify";
 import { FaBoxOpen } from "react-icons/fa";
+import { Button } from "react-bootstrap";
 interface Geofence {
   date_created: string;
   geozone_description: string;
@@ -41,6 +42,9 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [clickedGeofence, setClickedGeofence] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 10;
 
   useCallback(() => {
     setUserLoggedIn(getCookie("_stl_ggl_ctc") || "");
@@ -86,15 +90,32 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
     fetchGeofences();
   }, [fetchGeofences]);
 
-  const handleRadioChange = (geofenceId: string,geozoneCordinates: string) => {
+  // Search functionality
+  const filterUnits = useMemo(() => {
+    return geofenceList.filter((r) =>
+      r.geozone_name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [geofenceList, searchQuery]);
+
+  //handle pagination
+  const totalPages = Math.ceil(filterUnits.length / ITEMS_PER_PAGE);
+  const paginatedGeofences = filterUnits.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
+  const handleRadioChange = (geofenceId: string, geozoneCordinates: string) => {
     // Fetch devices associated with the selected geofence
     // console.log("Selected geofence coordinates:", geozoneCordinates);
-    const geozonePointsArray = JSON.parse(geozoneCordinates) as [number, number][];
+    const geozonePointsArray = JSON.parse(geozoneCordinates) as [
+      number,
+      number
+    ][];
     console.log("Parsed geofence coordinates:", geozonePointsArray);
     setSelectedGeofence(geofenceId);
   };
 
-  const handleCheckboxChange = (geofenceId: string,) => {
+  const handleCheckboxChange = (geofenceId: string) => {
     setCheckedGeofences((prev) => {
       const newSet = new Set(prev);
       if (newSet.has(geofenceId)) {
@@ -166,15 +187,42 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
   );
 
   if (isLoading) {
-    return <div className="text-center py-4">Loading geofences...</div>;
+    return (
+      <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+        <div className="spinner-grow text-info" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+        <h5>Loading Geofences...</h5>
+      </div>
+    );
   }
 
-  // if (geofenceList.length === 0) {
-  //   return <div className="text-center py-4">No geofences found</div>;
+  // if (!geofenceList || geofenceList.length === 0) {
+  //   return (
+  //     <div className="text-center py-4">
+  //       <FaBoxOpen size={48} className="text-muted mb-3" />
+  //       <h5>No Geofences</h5>
+  //       <p className="text-muted mb-4">Add a new geofence to get started</p>
+  //     </div>
+  //   );
   // }
 
   return (
     <div className="table-responsive">
+      <div>
+        <div className="d-flex justify-content-between align-items-center mb-3">
+          <h5 className="mb-0">Geofence List</h5>
+          <div className="input-group w-50">
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Search by Geofence Name"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+        </div>
+      </div>
       <table className="table table-hover mb-0">
         <thead className="bg-light-subtle">
           <tr>
@@ -187,7 +235,7 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
           </tr>
         </thead>
         <tbody>
-          {geofenceList.map((geofence) => (
+          {paginatedGeofences.map((geofence) => (
             <tr key={geofence.geozone_uid}>
               <td>
                 <div className="form-check">
@@ -207,7 +255,12 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
                     type="radio"
                     name="geofenceRadio"
                     checked={selectedGeofence === geofence.geozone_uid}
-                    onChange={() => handleRadioChange(geofence.geozone_uid, geofence.geozone_points)}
+                    onChange={() =>
+                      handleRadioChange(
+                        geofence.geozone_uid,
+                        geofence.geozone_points
+                      )
+                    }
                     id={`radio-${geofence.geozone_uid}`}
                   />
                 </div>
@@ -245,10 +298,37 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
           ))}
         </tbody>
       </table>
+      {geofenceList.length > 0 && (
+        <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+          <div>
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={currentPage === 1}
+              onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+            >
+              Previous
+            </Button>{" "}
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={currentPage === totalPages}
+              onClick={() =>
+                setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+              }
+            >
+              Next
+            </Button>
+          </div>
+        </div>
+      )}
       {geofenceList.length === 0 && (
-        <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center mt-3">
+        <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
           <FaBoxOpen size={48} className="text-muted mb-3" />
-          <h5>No Geofences Found</h5>
+          <h5>No Geofences</h5>
           <p className="text-muted mb-4">Add a new geofence to get started</p>
         </div>
       )}
