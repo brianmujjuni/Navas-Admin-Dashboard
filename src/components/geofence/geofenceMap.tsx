@@ -292,10 +292,12 @@ export function GoogleMapPolygonDrawer({
         center={defaultCenter}
         zoom={defaultZoom}
         onLoad={onMapLoad}
+        
         options={{
           mapTypeControl: true,
           streetViewControl: false,
-          fullscreenControl: true,
+          fullscreenControl: false,
+          gestureHandling: "greedy",
         }}
       >
         <DrawingManager
