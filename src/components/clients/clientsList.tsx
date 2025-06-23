@@ -1,11 +1,22 @@
-import { useCallback, useEffect, useState } from "react";
-import { Card, Col, Form, InputGroup, Row, Table } from "react-bootstrap";
-import { FaSearch } from "react-icons/fa";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  Button,
+  Card,
+  Col,
+  Form,
+  InputGroup,
+  Row,
+  Table,
+} from "react-bootstrap";
+import { FaBoxOpen, FaSearch } from "react-icons/fa";
 import { getClients } from "../../services/ClientsService";
 
 export default function clientsList() {
   const [clients, setClients] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const ITEMS_PER_PAGE = 10;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -22,6 +33,20 @@ export default function clientsList() {
     };
     fetchData();
   }, []);
+
+  // Search functionality
+  const filterClients = useMemo(() => {
+    return clients.filter((r) =>
+      r.client_name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [clients, searchQuery]);
+
+  //handle pagination
+  const totalPages = Math.ceil(filterClients.length / ITEMS_PER_PAGE);
+  const paginatedClients = filterClients.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
   return (
     <Col
       md={12}
@@ -46,6 +71,8 @@ export default function clientsList() {
                       <Form.Control
                         placeholder="Clients clients..."
                         aria-label="Search clients"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
                       />
                     </InputGroup>
                   </div>
@@ -56,23 +83,84 @@ export default function clientsList() {
                 className="flex-grow-1 overflow-auto position-relative"
                 style={{ minHeight: "300px" }}
               >
-                <Table hover className="mb-0">
-                  <thead className="bg-light sticky-top">
+                <Table
+                  hover
+                  responsive
+                  bordered
+                  className="mb-0 table-rounded shadow-sm"
+                >
+                  <thead className="bg-light sticky-top border-bottom shadow-sm">
                     <tr>
-                      <th className="ps-4 py-3 text-nowrap">Client Name</th>
-                      <th className="py-3 text-nowrap">Client Email</th>
+                      <th className="ps-4 py-3 text-nowrap text-dark">
+                        Client Name
+                      </th>
+                      <th className="py-3 text-nowrap text-dark">
+                        Client Email
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {clients.map((client) => (
-                      <tr key={client.client_uid} className="align-middle">
-                        <td>{client.client_name}</td>
-                        <td>{client.client_email}</td>
-                      </tr>
-                    ))}
+                    {paginatedClients.length > 0 &&
+                      paginatedClients.map((client) => (
+                        <tr key={client.client_uid} className="align-center">
+                          <td className="ps-4 fw-semibold">
+                            {client.client_name}
+                          </td>
+                          <td
+                            className="text-truncate"
+                            style={{ maxWidth: "300px" }}
+                          >
+                            <a
+                              href={`mailto:${client.client_email}`}
+                              className="text-decoration-none text-primary"
+                              title={client.client_email}
+                            >
+                              {client.client_email}
+                            </a>
+                          </td>
+                        </tr>
+                      ))}
                   </tbody>
                 </Table>
               </div>
+              {clients.length > 0 && (
+                <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
+                  <span>
+                    Page {currentPage} of {totalPages}
+                  </span>
+                  <div>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={currentPage === 1}
+                      onClick={() =>
+                        setCurrentPage((prev) => Math.max(prev - 1, 1))
+                      }
+                    >
+                      Previous
+                    </Button>{" "}
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={currentPage === totalPages}
+                      onClick={() =>
+                        setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                      }
+                    >
+                      Next
+                    </Button>
+                  </div>
+                </div>
+              )}
+              {clients.length === 0 && (
+                <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+                  <FaBoxOpen size={48} className="text-muted mb-3" />
+                  <h5>No Clients Found</h5>
+                  <p className="text-muted mb-4">
+                    Add a new client to get started
+                  </p>
+                </div>
+              )}
             </Card.Body>
           </Card>
         </Col>

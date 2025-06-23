@@ -8,8 +8,8 @@ import Swal from "sweetalert2";
 import { getCookie } from "../../services/UserService";
 import AttachGeofenceDevices from "./attachGeofenceDevices";
 import { toast } from "react-toastify";
-import { FaBoxOpen } from "react-icons/fa";
-import { Button } from "react-bootstrap";
+import { FaBoxOpen, FaSearch } from "react-icons/fa";
+import { Button, Form, InputGroup } from "react-bootstrap";
 interface Geofence {
   date_created: string;
   geozone_description: string;
@@ -212,14 +212,18 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
       <div>
         <div className="d-flex justify-content-between align-items-center mb-3">
           <h5 className="mb-0">Geofence List</h5>
-          <div className="input-group w-50">
-            <input
-              type="text"
-              className="form-control"
-              placeholder="Search by Geofence Name"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
+          <div className="d-flex align-items-center">
+            <InputGroup className="me-3" style={{ width: "300px" }}>
+              <InputGroup.Text>
+                <FaSearch />
+              </InputGroup.Text>
+              <Form.Control
+                placeholder="Search geofence..."
+                aria-label="geofence devices"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </InputGroup>
           </div>
         </div>
       </div>
@@ -229,8 +233,8 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
             <th style={{ width: "30px" }}></th>
             <th style={{ width: "30px" }}></th>
             <th>Geofence Name</th>
-            <th>Geofence Description</th>
-            <th>Geofence Owner</th>
+            <th className="text-truncate">Geofence Description</th>
+            <th className="text-truncate">Geofence Owner</th>
             <th className="text-end">Actions</th>
           </tr>
         </thead>
@@ -265,8 +269,8 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
                   />
                 </div>
               </td>
-              <td>{geofence.geozone_name}</td>
-              <td>{geofence.geozone_description}</td>
+              <td className="text-truncate">{geofence.geozone_name}</td>
+              <td className="text-truncate">{geofence.geozone_description}</td>
               <td>{geofence.geozone_owner_name}</td>
               <td className="text-end pe-3">
                 <div className="hstack gap-2 justify-content-end">
@@ -299,7 +303,7 @@ function GeofenceTable({ handleServerGeofences }: GeofenceTableProps) {
         </tbody>
       </table>
       {geofenceList.length > 0 && (
-        <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
+        <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light rounded">
           <span>
             Page {currentPage} of {totalPages}
           </span>

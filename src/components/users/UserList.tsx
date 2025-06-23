@@ -1,7 +1,7 @@
-import { Badge, Card, Image, Row, Table } from "react-bootstrap";
+import { Badge, Button, Card, Form, Image, Row, Table } from "react-bootstrap";
 import { blockAccount, getInitials } from "../../services/UserService";
 import UserListSkeleton from "./UserListSkeleton";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import UserDetails from "./UserDetails";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
@@ -31,10 +31,28 @@ export default function UserList({ users, loading }: UserListProps) {
   const [modalShow, setModalShow] = useState(false);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null); // Track which user is being edited
   const [isBlocking, setIsBlocking] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const ITEMS_PER_PAGE = 10;
 
   if (loading) {
     return <UserListSkeleton />;
   }
+
+
+  // // Search functionality
+  // const filterUsers = useMemo(() => {
+  //   return users.filter((r) =>
+  //     r.username.toLowerCase().includes(searchQuery.toLowerCase())
+  //   );
+  // }, [users, searchQuery]);
+
+  // //handle pagination
+  // const totalPages = Math.ceil(filterUsers.length / ITEMS_PER_PAGE);
+  // const paginatedUsers = filterUsers.slice(
+  //   (currentPage - 1) * ITEMS_PER_PAGE,
+  //   currentPage * ITEMS_PER_PAGE
+  // );
 
   const handleEditClick = (userId: string) => {
     Swal.fire({
@@ -91,10 +109,21 @@ export default function UserList({ users, loading }: UserListProps) {
   };
 
   return (
+    <>
+    <Form.Control
+        type="text"
+        placeholder="Search by username..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="mb-3"
+      />
+
+  
     <Card className="shadow-lg rounded-md ">
+      
       <Card.Body>
         <Row className="mt-4">
-          <Table  striped bordered hover responsive>
+          <Table striped bordered hover responsive>
             <thead>
               <tr>
                 <th>Avatar</th>
@@ -194,8 +223,38 @@ export default function UserList({ users, loading }: UserListProps) {
               ))}
             </tbody>
           </Table>
+          {/* {users.length > 0 && (
+            <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
+              <span>
+                Page {currentPage} of {totalPages}
+              </span>
+              <div>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  disabled={currentPage === 1}
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.max(prev - 1, 1))
+                  }
+                >
+                  Previous
+                </Button>{" "}
+                <Button
+                  variant="primary"
+                  size="sm"
+                  disabled={currentPage === totalPages}
+                  onClick={() =>
+                    setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                  }
+                >
+                  Next
+                </Button>
+              </div>
+            </div>
+          )} */}
         </Row>
       </Card.Body>
     </Card>
+    </>
   );
 }

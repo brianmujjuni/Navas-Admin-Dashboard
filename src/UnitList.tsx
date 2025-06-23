@@ -597,9 +597,9 @@ function UnitListing() {
                 </div>
                 {/* Loading State */}
                 {isloading && (
-                  <div className="d-flex justify-content-center align-items-center h-100"></div>
+                  <div className="d-flex justify-content-center align-items-center h-100 "></div>
                 )}
-                
+
                 {unitsList.length > 0 && (
                   <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
                     <span>
