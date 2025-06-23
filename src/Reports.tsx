@@ -111,6 +111,7 @@ const Reports = () => {
   }, [selectedClients]);
 
   useEffect(() => {
+    setIsFetching(true);
     const fetchReports = async () => {
       try {
         const types = [
@@ -131,6 +132,8 @@ const Reports = () => {
         setDownloadableReports(validReports);
       } catch (error) {
         toast.error(`Error fetching reports: ${error}`);
+      }finally {
+        setIsFetching(false);
       }
     };
     fetchReports();
@@ -338,7 +341,16 @@ const Reports = () => {
                     ))}
                   </tbody>
                 </Table>
-
+                     {isFetching ? (
+                  <div className="d-flex justify-content-center align-items-center py-5">
+                    <div className="spinner-grow text-info" role="status">
+                      <span className="visually-hidden">Loading...</span>
+                    </div>
+                    <h5>Loading Reports...</h5>
+                  </div>
+                ) : (
+                  <Table>...</Table>
+                )}
                 <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
                   <span>
                     Page {currentPage} of {totalPages}
