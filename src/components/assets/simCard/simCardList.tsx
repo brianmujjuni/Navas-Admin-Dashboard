@@ -8,7 +8,7 @@ import {
   Row,
   Table,
 } from "react-bootstrap";
-import { FaBoxOpen, FaMedrt, FaSearch } from "react-icons/fa";
+import { FaBoxOpen, FaExchangeAlt, FaMedrt, FaSearch } from "react-icons/fa";
 import { deleteSimCard, fetchSimCards } from "../../../services/AssetsService";
 import CreateSimCard from "./createSimCard";
 import { toast } from "react-toastify";
@@ -16,29 +16,43 @@ import Swal from "sweetalert2";
 export default function simCardList() {
   const [simCards, setSimCards] = useState<any[]>([]);
   const [isShowModal, setIshowModal] = useState(false);
- 
- const [currentPage, setCurrentPage] = useState(1);
+
+  const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [isloading, setIsLoading] = useState(true);
   const ITEMS_PER_PAGE = 10;
-  useEffect(() => {
-    const LoadSimCards = async () => {
-      try {
-        setIsLoading(true);
-        // Simulate fetching sim card data
-        // Replace with your actual API call
-        const response = await fetchSimCards(); // Example API endpoint
-        console.log("Sim cards fetched:", response.data);
-        setSimCards(response.data);
-      } catch (error) {
-        console.error("Error fetching sim cards:", error);
-      } finally {
-        setIsLoading(false);
+  // Move LoadSimCards to component scope
+  const LoadSimCards = async () => {
+    try {
+      setIsLoading(true);
+      // Simulate fetching sim card data
+      // Replace with your actual API call
+      const response = await fetchSimCards(); // Example API endpoint
+      if (!response || !response.data) {
+        throw new Error("No data received from the API");
       }
-    };
+      // Assuming response.data is an array of sim cards
+      if (!Array.isArray(response.data)) {
+        throw new Error("Invalid data format received from the API");
+      }
+      setSimCards(response.data);
+    } catch (error) {
+      toast.error(
+        "Error fetching sim cards: " +
+          (error instanceof Error ? error.message : String(error))
+      );
+
+      // Optionally, you can set simCards to an empty array or handle it as needed
+      setSimCards([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
     LoadSimCards();
   }, []);
- // Search functionality
+  // Search functionality
   const filterCards = useMemo(() => {
     return simCards.filter((r) =>
       r.simcard_number.toLowerCase().includes(searchQuery.toLowerCase())
@@ -56,29 +70,27 @@ export default function simCardList() {
   // };
   const handleDeleteSimCard = async (simCardId: string) => {
     Swal.fire({
-          title: "Are you sure?",
-          text: "You won't be able to revert this!",
-          icon: "warning",
-          showCancelButton: true,
-          confirmButtonColor: "#fcba03",
-          cancelButtonColor: "#d33",
-          confirmButtonText: "Yes",
-        }).then(async (result) => {
-          if (result.isConfirmed) {
-             const response = await deleteSimCard(simCardId);
-             if(response){
-              toast.success("Sim card deleted successfully");
-              setSimCards((prevSimCards) =>
-                prevSimCards.filter((simCard) => simCard.simcard_uid !== simCardId)
-              );
-             }
-          }
-        });
-   
-    
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#fcba03",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        const response = await deleteSimCard(simCardId);
+        if (response) {
+          toast.success("Sim card deleted successfully");
+          setSimCards((prevSimCards) =>
+            prevSimCards.filter((simCard) => simCard.simcard_uid !== simCardId)
+          );
+        }
+      }
+    });
   };
 
-   if (isloading) {
+  if (isloading) {
     return (
       <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
         <div className="spinner-grow text-info" role="status">
@@ -114,9 +126,15 @@ export default function simCardList() {
                         placeholder="Search simcard..."
                         aria-label="Search simcard"
                         value={searchQuery}
-                          onChange={(e) => setSearchQuery(e.target.value)}
+                        onChange={(e) => setSearchQuery(e.target.value)}
                       />
                     </InputGroup>
+                    <Button
+                      className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
+                      onClick={() => LoadSimCards()}
+                    >
+                      <FaExchangeAlt className="" size={20} />
+                    </Button>
                     <Button
                       className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
                       onClick={() => setIshowModal(true)}
@@ -159,7 +177,9 @@ export default function simCardList() {
                             Edit
                           </button> */}
                           <button
-                            onClick={() => handleDeleteSimCard(simCard.simcard_uid)}
+                            onClick={() =>
+                              handleDeleteSimCard(simCard.simcard_uid)
+                            }
                             className="btn btn-soft-danger btn-icon btn-sm rounded-circle"
                             title="Delete"
                           >
@@ -171,6 +191,35 @@ export default function simCardList() {
                   </tbody>
                 </Table>
               </div>
+              {paginatedSimcards.length > 0 && (
+                <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
+                  <span>
+                    Page {currentPage} of {totalPages}
+                  </span>
+                  <div>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={currentPage === 1}
+                      onClick={() =>
+                        setCurrentPage((prev) => Math.max(prev - 1, 1))
+                      }
+                    >
+                      Previous
+                    </Button>{" "}
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      disabled={currentPage === totalPages}
+                      onClick={() =>
+                        setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                      }
+                    >
+                      Next
+                    </Button>
+                  </div>
+                </div>
+              )}
               {/* Empty State */}
               {paginatedSimcards.length === 0 && (
                 <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">

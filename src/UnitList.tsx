@@ -18,6 +18,7 @@ import {
   FaDog,
   FaEdit,
   FaEllipsisV,
+  FaExchangeAlt,
   FaExpeditedssl,
   FaFingerprint,
   FaMotorcycle,
@@ -372,6 +373,12 @@ function UnitListing() {
                           onChange={(e) => setSearchQuery(e.target.value)}
                         />
                       </InputGroup>
+                      <Button
+                        className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
+                        onClick={() => getAllConfigured_Units()}
+                      >
+                        <FaExchangeAlt className="" size={20} />
+                      </Button>
                     </div>
                   </div>
                 </div>
