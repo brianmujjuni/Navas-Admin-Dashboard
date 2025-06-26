@@ -22,7 +22,7 @@ export async function createGroup(groupName: string) {
 }
 
 export async function getGroups() {
-  const clientId = getCookie("_stl_ggl_ctp") || "";
+  const clientId = getCookie("_stl_ggl_ctc") || "";
   try {
     const response = await customAxios.get(`groups/client/${clientId}/list`);
     if (response) {
@@ -143,5 +143,3 @@ export async function attachUserToDeviceGroup(groupId: string, userId: string) {
     }
   }
 }
-
-

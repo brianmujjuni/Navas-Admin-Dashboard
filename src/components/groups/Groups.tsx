@@ -1,19 +1,44 @@
-import { Button, Card, Col, Container, Form, Row } from "react-bootstrap";
+import {
+  Button,
+  Card,
+  Col,
+  Container,
+  Form,
+  InputGroup,
+  Row,
+  Table,
+} from "react-bootstrap";
 import Header from "../../header";
 import NavigationBar from "../../navbar";
 import SearchSystem from "../../search_system";
-import { useCallback, useState } from "react";
-import { createGroup } from "../../services/GroupService";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { createGroup, getGroups } from "../../services/GroupService";
 import { toast } from "react-toastify";
+import { FaBoxOpen, FaSearch } from "react-icons/fa";
 
 export default function Groups() {
   const [groupName, setGroupName] = useState("");
+  type Group = {
+    group_name: string;
+    // Add other properties if needed
+  };
+  const [unitGroups, setUnitGroups] = useState<Group[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const ITEMS_PER_PAGE = 10;
 
   const handleSaveGroup = useCallback(async () => {
+    const fetchGroups = async () => {
+      const response = await getGroups();
+      // Ensure response?.data is an array of Group objects
+      setUnitGroups(response?.data || []);
+    };
+
     try {
       const response = await createGroup(groupName);
       if (response) {
         toast.success("Group created successfully!");
+        await fetchGroups();
       }
     } catch (error) {
       if (typeof error === "object" && error !== null && "message" in error) {
@@ -22,8 +47,20 @@ export default function Groups() {
         toast.error("An unexpected error occurred while creating the group.");
       }
     }
-  }, [groupName]);
+  }, []);
 
+  const filterGroups = useMemo(() => {
+    return unitGroups.filter((r) =>
+      r.group_name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [unitGroups, searchQuery]);
+
+  //handle pagination
+  const totalPages = Math.ceil(filterGroups.length / ITEMS_PER_PAGE);
+  const paginatedGroup = filterGroups.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
   return (
     <div className="wrapper d-flex flex-column min-vh-100">
       <Header />
@@ -56,14 +93,129 @@ export default function Groups() {
               </Card.Body>
             </Card>
           </div>
-          <div className="col-md-6">
-            <div className="card">
-              <div className="card-body">
-                <p>Groups management content goes here.</p>
-                {/* Add your groups management components or content here */}
-              </div>
-            </div>
-          </div>
+          <Col
+            md={6}
+            className="d-flex flex-column"
+            style={{
+              height: "calc(100vh - [HEADER_HEIGHT])",
+              minHeight: "100px", // Set your minimum height here
+            }}
+          >
+            <Row className="flex-grow-1 g-0">
+              <Col className="d-flex flex-column h-100">
+                <Card className="shadow-sm flex-grow-1 h-100 d-flex flex-column">
+                  <Card.Body className="p-0 d-flex flex-column overflow-hidden">
+                    <div className="p-3 border-bottom b-white">
+                      <div className="d-flex justify-content-between align-items-center">
+                        <h5 className="mb-0">Group List</h5>
+                        <div className="d-flex align-items-center">
+                          <InputGroup
+                            className="me-3"
+                            style={{ width: "300px" }}
+                          >
+                            <InputGroup.Text>
+                              <FaSearch />
+                            </InputGroup.Text>
+                            <Form.Control
+                              placeholder="Clients clients..."
+                              aria-label="Search clients"
+                              value={searchQuery}
+                              onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                          </InputGroup>
+                        </div>
+                      </div>
+                    </div>
+                    {/* Scrollable Table Container */}
+                    <div
+                      className="flex-grow-1 overflow-auto position-relative"
+                      style={{ minHeight: "300px" }}
+                    >
+                      <Table
+                        hover
+                        responsive
+                        bordered
+                        className="mb-0 table-rounded shadow-sm"
+                      >
+                        <thead className="bg-light sticky-top border-bottom shadow-sm">
+                          <tr>
+                            <th className="ps-4 py-3 text-nowrap text-dark">
+                              Group Name
+                            </th>
+                            <th className="py-3 text-nowrap text-dark">
+                              Client Email
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {/* {paginatedClients.length > 0 &&
+                      paginatedClients.map((client) => (
+                        <tr key={client.client_uid} className="align-center">
+                          <td className="ps-4 fw-semibold">
+                            {client.client_name}
+                          </td>
+                          <td
+                            className="text-truncate"
+                            style={{ maxWidth: "300px" }}
+                          >
+                            <a
+                              href={`mailto:${client.client_email}`}
+                              className="text-decoration-none text-primary"
+                              title={client.client_email}
+                            >
+                              {client.client_email}
+                            </a>
+                          </td>
+                        </tr>
+                      ))} */}
+                        </tbody>
+                      </Table>
+                    </div>
+                    {paginatedGroup.length === 0 && (
+                      <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
+                        <FaBoxOpen size={48} className="text-muted mb-3" />
+                        <h5>No Groups Found</h5>
+                        <p className="text-muted mb-4">
+                          Add a new group to get started
+                        </p>
+                      </div>
+                    )}
+                    {paginatedGroup.length > 0 && (
+                      <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
+                        <span>
+                          Page {currentPage} of {totalPages}
+                        </span>
+                        <div>
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            disabled={currentPage === 1}
+                            onClick={() =>
+                              setCurrentPage((prev) => Math.max(prev - 1, 1))
+                            }
+                          >
+                            Previous
+                          </Button>{" "}
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            disabled={currentPage === totalPages}
+                            onClick={() =>
+                              setCurrentPage((prev) =>
+                                Math.min(prev + 1, totalPages)
+                              )
+                            }
+                          >
+                            Next
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </Card.Body>
+                </Card>
+              </Col>
+            </Row>
+          </Col>
         </Row>
       </Container>
     </div>
