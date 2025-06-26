@@ -2,7 +2,7 @@ import customAxios from "../custom-axios";
 import { getCookie } from "./UserService";
 
 export async function createGroup(groupName: string) {
-  const clientId = getCookie("_stl_ggl_ctp") || "";
+  const clientId = getCookie("_stl_ggl_ctc") || "";
   const groupData = {
     data: {
       group_name: groupName,
