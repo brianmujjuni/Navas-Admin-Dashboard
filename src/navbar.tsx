@@ -27,6 +27,7 @@ function NavigationBar() {
     { path: "/user-management", title: "Users", icon: "ti ti-users-group" },
     { path: "/clients-management", title: "Clients", icon: "ti ti-users-group", group: "management" },
     { path: "/assets-management", title: "Assets", icon: "ti ti-users-group", group: "management" },
+    { path: "/groups", title: "Groups", icon: "ti ti-users-group", group: "management" },
     { path: "/spartan-ai", title: "Spartan-AI", icon: "ti ti-robot" },
     
   ];

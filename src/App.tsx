@@ -13,6 +13,7 @@ import Assets from "./components/assets/assets";
 import EventsManagement from "./eventsList";
 import SpartanAI from "./spartan-ai";
 import { ToastContainer } from "react-toastify";
+import Groups from "./components/groups/Groups";
 function App() {
   return (
     <>
@@ -31,6 +32,7 @@ function App() {
           <Route path="/assets-management" element={<Assets />} />
           <Route path="/events-management" element={<EventsManagement />} />
           <Route path="/spartan-ai" element={<SpartanAI />} />
+          <Route path="/groups" element={<Groups />} />
         </Routes>
       </BrowserRouter>
       <ToastContainer />
