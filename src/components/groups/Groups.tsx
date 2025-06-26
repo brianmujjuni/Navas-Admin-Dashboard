@@ -20,6 +20,7 @@ export default function Groups() {
   const [groupName, setGroupName] = useState("");
   type Group = {
     group_name: string;
+    group_uid: string;
     // Add other properties if needed
   };
   const [unitGroups, setUnitGroups] = useState<Group[]>([]);
@@ -28,17 +29,16 @@ export default function Groups() {
   const ITEMS_PER_PAGE = 10;
 
   const handleSaveGroup = useCallback(async () => {
-    const fetchGroups = async () => {
-      const response = await getGroups();
-      // Ensure response?.data is an array of Group objects
-      setUnitGroups(response?.data || []);
-    };
+    if (!groupName.trim()) {
+      toast.error("Group name cannot be empty.");
+      return;
+    }
 
     try {
       const response = await createGroup(groupName);
       if (response) {
         toast.success("Group created successfully!");
-        await fetchGroups();
+        // await fetchGroups();
       }
     } catch (error) {
       if (typeof error === "object" && error !== null && "message" in error) {
@@ -49,6 +49,16 @@ export default function Groups() {
     }
   }, []);
 
+  useEffect(() => {
+    const fetchGroups = async () => {
+      const response = await getGroups();
+      console.log(response.data);
+      // Ensure response?.data is an array of Group objects
+      setUnitGroups(response?.data || []);
+    };
+    fetchGroups();
+  }, [groupName]);
+
   const filterGroups = useMemo(() => {
     return unitGroups.filter((r) =>
       r.group_name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -57,7 +67,7 @@ export default function Groups() {
 
   //handle pagination
   const totalPages = Math.ceil(filterGroups.length / ITEMS_PER_PAGE);
-  const paginatedGroup = filterGroups.slice(
+  const paginatedGroups = filterGroups.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE
   );
@@ -117,8 +127,8 @@ export default function Groups() {
                               <FaSearch />
                             </InputGroup.Text>
                             <Form.Control
-                              placeholder="Clients clients..."
-                              aria-label="Search clients"
+                              placeholder="Search group..."
+                              aria-label="Search group"
                               value={searchQuery}
                               onChange={(e) => setSearchQuery(e.target.value)}
                             />
@@ -148,30 +158,19 @@ export default function Groups() {
                           </tr>
                         </thead>
                         <tbody>
-                          {/* {paginatedClients.length > 0 &&
-                      paginatedClients.map((client) => (
-                        <tr key={client.client_uid} className="align-center">
+                          {paginatedGroups.length > 0 &&
+                      paginatedGroups.map((group) => (
+                        <tr key={group.group_uid} className="align-center">
                           <td className="ps-4 fw-semibold">
-                            {client.client_name}
+                            {group.group_name}
                           </td>
-                          <td
-                            className="text-truncate"
-                            style={{ maxWidth: "300px" }}
-                          >
-                            <a
-                              href={`mailto:${client.client_email}`}
-                              className="text-decoration-none text-primary"
-                              title={client.client_email}
-                            >
-                              {client.client_email}
-                            </a>
-                          </td>
+                         
                         </tr>
-                      ))} */}
+                      ))}
                         </tbody>
                       </Table>
                     </div>
-                    {paginatedGroup.length === 0 && (
+                    {paginatedGroups.length === 0 && (
                       <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
                         <FaBoxOpen size={48} className="text-muted mb-3" />
                         <h5>No Groups Found</h5>
@@ -180,7 +179,7 @@ export default function Groups() {
                         </p>
                       </div>
                     )}
-                    {paginatedGroup.length > 0 && (
+                    {paginatedGroups.length > 0 && (
                       <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
                         <span>
                           Page {currentPage} of {totalPages}
