@@ -29,10 +29,10 @@ export default function Groups() {
   const ITEMS_PER_PAGE = 10;
 
   const handleSaveGroup = useCallback(async () => {
-    if (!groupName.trim()) {
-      toast.error("Group name cannot be empty.");
-      return;
-    }
+    // if (!groupName.trim()) {
+    //   toast.error("Group name cannot be empty.");
+    //   return;
+    // }
 
     try {
       const response = await createGroup(groupName);
@@ -46,6 +46,9 @@ export default function Groups() {
       } else {
         toast.error("An unexpected error occurred while creating the group.");
       }
+    }finally{
+      setGroupName(""); // Clear the input field after saving
+      setCurrentPage(1); // Reset to the first page after saving
     }
   }, []);
 
@@ -153,20 +156,29 @@ export default function Groups() {
                               Group Name
                             </th>
                             <th className="py-3 text-nowrap text-dark">
-                              Client Email
+                              Actions
                             </th>
                           </tr>
                         </thead>
                         <tbody>
                           {paginatedGroups.length > 0 &&
-                      paginatedGroups.map((group) => (
-                        <tr key={group.group_uid} className="align-center">
-                          <td className="ps-4 fw-semibold">
-                            {group.group_name}
-                          </td>
-                         
-                        </tr>
-                      ))}
+                            paginatedGroups.map((group) => (
+                              <tr
+                                key={group.group_uid}
+                                className="align-center"
+                              >
+                                <td className="ps-4 fw-semibold">
+                                  {group.group_name}
+                                </td>
+                                <td className="flex text-nowrap">
+                                 
+                               
+                                  <Button variant="danger" size="sm">
+                                    Delete
+                                  </Button>
+                                  </td>
+                              </tr>
+                            ))}
                         </tbody>
                       </Table>
                     </div>
