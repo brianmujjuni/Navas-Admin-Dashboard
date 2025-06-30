@@ -14,7 +14,10 @@ import SearchSystem from "../../search_system";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createGroup, getGroups } from "../../services/GroupService";
 import { toast } from "react-toastify";
-import { FaBoxOpen, FaSearch } from "react-icons/fa";
+import { FaBoxOpen, FaFilePdf, FaSearch } from "react-icons/fa";
+import { FiGitMerge } from "react-icons/fi";
+import GroupTabsAttach from "./GroupTabsAttach";
+import { on } from "events";
 
 export default function Groups() {
   const [groupName, setGroupName] = useState("");
@@ -26,6 +29,7 @@ export default function Groups() {
   const [unitGroups, setUnitGroups] = useState<Group[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const ITEMS_PER_PAGE = 10;
 
   const handleSaveGroup = useCallback(async () => {
@@ -46,7 +50,7 @@ export default function Groups() {
       } else {
         toast.error("An unexpected error occurred while creating the group.");
       }
-    }finally{
+    } finally {
       setGroupName(""); // Clear the input field after saving
       setCurrentPage(1); // Reset to the first page after saving
     }
@@ -75,6 +79,7 @@ export default function Groups() {
     currentPage * ITEMS_PER_PAGE
   );
   return (
+    <>
     <div className="wrapper d-flex flex-column min-vh-100">
       <Header />
       <SearchSystem />
@@ -170,13 +175,66 @@ export default function Groups() {
                                 <td className="ps-4 fw-semibold">
                                   {group.group_name}
                                 </td>
-                                <td className="flex text-nowrap">
-                                 
-                               
-                                  <Button variant="danger" size="sm">
-                                    Delete
-                                  </Button>
-                                  </td>
+                                <td>
+                                  <div
+                                    className="fs-18 rounded-circle shadow p-2 d-inline-flex align-items-center justify-content-center me-2"
+                                    style={{
+                                      width: "50px",
+                                      height: "50px",
+                                      backgroundColor:
+                                        "rgba(10, 141, 167, 0.1)",
+                                    }}
+                                    title="Download Report"
+                                  >
+                                    <FiGitMerge
+                                      size={20}
+                                      style={{ cursor: "pointer" }}
+                                      onClick={() =>
+                                        setIsModalOpen(true)
+                                      }
+                                    />
+                                  </div>
+                                  <div
+                                    className="fs-18 rounded-circle shadow p-2 d-inline-flex align-items-center justify-content-center me-2"
+                                    style={{
+                                      width: "50px",
+                                      height: "50px",
+                                      backgroundColor:
+                                        "rgba(10, 141, 167, 0.1)",
+                                    }}
+                                    title="Download Report"
+                                  >
+                                    <FiGitMerge
+                                      size={20}
+                                      style={{ cursor: "pointer" }}
+                                      onClick={() =>
+                                        toast.info(
+                                          "Download functionality is not implemented yet."
+                                        )
+                                      }
+                                    />
+                                  </div>
+                                  <div
+                                    className="fs-18 rounded-circle shadow p-2 d-inline-flex align-items-center justify-content-center"
+                                    style={{
+                                      width: "50px",
+                                      height: "50px",
+                                      backgroundColor:
+                                        "rgba(10, 141, 167, 0.1)",
+                                    }}
+                                    title="Download Report"
+                                  >
+                                    <FiGitMerge
+                                      size={20}
+                                      style={{ cursor: "pointer" }}
+                                      onClick={() =>
+                                        toast.info(
+                                          "Download functionality is not implemented yet."
+                                        )
+                                      }
+                                    />
+                                  </div>
+                                </td>
                               </tr>
                             ))}
                         </tbody>
@@ -230,5 +288,7 @@ export default function Groups() {
         </Row>
       </Container>
     </div>
+    <GroupTabsAttach isModalOpen={isModalOpen} onClose={()=>setIsModalOpen(false)}/>
+    </>
   );
 }

@@ -134,3 +134,57 @@ header a:hover {
   .fs-18:hover{
     color: #4b98a0 !important;
   }
+
+  /* styles.css */
+.custom-tabs .nav-link {
+  color: #333;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  margin-right: 5px;
+  transition: all 0.3s ease;
+}
+
+.custom-tabs .nav-link:hover {
+  color: #4b98a0;
+  border-color: #4b98a0;
+}
+
+.custom-tabs .nav-link.active {
+  color: #4b98a0;
+  font-weight: bold;
+  border: 2px solid #4b98a0;
+  background-color: #e6f4f5; /* Optional subtle background */
+}
+.custom-tabs .nav-link {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+
+.custom-tabs .nav-link.active {
+  border-bottom: 2px solid #4b98a0;
+  background-color: transparent;
+}
+
+/* styles.css */
+.custom-tabs .nav-link {
+  color: #333;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  margin-right: 5px;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+
+.custom-tabs .nav-link:hover {
+  color: #4b98a0;
+  border-color: #4b98a0;
+}
+
+.custom-tabs .nav-link.active {
+  color: white !important;
+  font-weight: bold;
+  border: 1px solid #4b98a0;
+  background-color: #4b98a0 !important;
+}
+

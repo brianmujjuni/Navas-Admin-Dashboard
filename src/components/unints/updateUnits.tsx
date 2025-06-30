@@ -27,7 +27,7 @@ export default function UpdateUnits({
   onClose,
   selectedDevice,
 }: UpdateDevicesProps) {
-  console.log(selectedDevice);
+  
   const [deviceName, setDeviceName] = useState(
     selectedDevice?.device_name || ""
   );
@@ -103,18 +103,7 @@ export default function UpdateUnits({
   }, []);
 
   const handleUpdate = useCallback(async () => {
-    // console.log("...", {
-    //   deviceImei,
-    //   deviceName,
-    //   simCard,
-    //   currentSimCardUid,
-    //   carMake,
-    //   carModel,
-    //   clientName,
-    //   vinNumber,
-    //   carType,
-    //   clientUid,
-    // });
+ 
     if (
       !deviceName ||
       !deviceImei ||
