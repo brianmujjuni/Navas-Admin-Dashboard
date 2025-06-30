@@ -1,4 +1,4 @@
-import { Modal, Tab, Tabs } from "react-bootstrap";
+import { Col, Modal, Row, Tab, Tabs } from "react-bootstrap";
 import { BsHddNetwork, BsPeople } from "react-icons/bs"; // Import your preferred icons
 import SearchableMultiSelect from "../global/SearchableFilter";
 import { useEffect, useState } from "react";
@@ -84,21 +84,26 @@ export default function GroupTabsAttach({
               </span>
             }
           >
-            <SearchableMultiSelect
-              options={client}
-              selectedValues={selectedClients}
-              onChange={setselectedClients}
-              placeholder="Select Clients..."
-              searchPlaceholder="Select Clients..."
-            />
-
-            <SearchableMultiSelect
-              options={units}
-              selectedValues={selectedUnits}
-              onChange={setselectedUnits}
-              placeholder="Select Units..."
-              searchPlaceholder="Select Units..."
-            />
+            <Row className="justify-content-center mt-2">
+              <Col md={6}>
+                <SearchableMultiSelect
+                  options={client}
+                  selectedValues={selectedClients}
+                  onChange={setselectedClients}
+                  placeholder="Select Clients..."
+                  searchPlaceholder="Select Clients..."
+                />
+              </Col>
+              <Col md={6}>
+                <SearchableMultiSelect
+                  options={units}
+                  selectedValues={selectedUnits}
+                  onChange={setselectedUnits}
+                  placeholder="Select Units..."
+                  searchPlaceholder="Select Units..."
+                />
+              </Col>
+            </Row>
           </Tab>
           <Tab
             eventKey="users"
