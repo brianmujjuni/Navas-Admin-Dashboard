@@ -30,13 +30,17 @@ export default function Groups() {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [group,setGroup] = useState("")
   const ITEMS_PER_PAGE = 10;
 
+
+  const handleSelectGroup = useCallback((groupId: string)=>{
+    setIsModalOpen(true)
+    setGroup(groupId)
+  },[])
+
   const handleSaveGroup = useCallback(async () => {
-    // if (!groupName.trim()) {
-    //   toast.error("Group name cannot be empty.");
-    //   return;
-    // }
+    
 
     try {
       const response = await createGroup(groupName);
@@ -169,11 +173,11 @@ export default function Groups() {
                           {paginatedGroups.length > 0 &&
                             paginatedGroups.map((group) => (
                               <tr
-                                key={group.group_uid}
+                                key={group?.group_uid}
                                 className="align-center"
                               >
                                 <td className="ps-4 fw-semibold">
-                                  {group.group_name}
+                                  {group?.group_name}
                                 </td>
                                 <td>
                                   <div
@@ -190,7 +194,7 @@ export default function Groups() {
                                       size={20}
                                       style={{ cursor: "pointer" }}
                                       onClick={() =>
-                                        setIsModalOpen(true)
+                                        handleSelectGroup(group?.group_uid)
                                       }
                                     />
                                   </div>
@@ -288,7 +292,7 @@ export default function Groups() {
         </Row>
       </Container>
     </div>
-    <GroupTabsAttach isModalOpen={isModalOpen} onClose={()=>setIsModalOpen(false)}/>
+    <GroupTabsAttach isModalOpen={isModalOpen} onClose={()=>setIsModalOpen(false) } groupId={group}/>
     </>
   );
 }

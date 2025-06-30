@@ -1,9 +1,10 @@
-import { Col, Modal, Row, Tab, Tabs } from "react-bootstrap";
+import { Col, Form, Modal, Row, Tab, Tabs } from "react-bootstrap";
 import { BsHddNetwork, BsPeople } from "react-icons/bs"; // Import your preferred icons
 import SearchableMultiSelect from "../global/SearchableFilter";
 import { useEffect, useState } from "react";
 import { getClients, getDevicesByClient } from "../../services/ReportsService";
 import { toast } from "react-toastify";
+import { attachDeviceToGroup } from "../../services/GroupService";
 
 interface GroupTabsAttachProps {
   isModalOpen?: boolean;
@@ -20,6 +21,24 @@ export default function GroupTabsAttach({
   const [client, setClient] = useState([]);
   const [units, setUnits] = useState<{ value: string; label: string }[]>([]);
   const [selectedUnits, setselectedUnits] = useState<string[]>([]);
+
+  const attachDevice = async () => {
+    if (!groupId) return toast.error("Group ID is required");
+    if (!selectedUnits.length)
+      return toast.error("Please select at least one unit");
+
+    try {
+      const response = await attachDeviceToGroup(groupId, selectedUnits);
+      if (response) {
+        toast.success("Devices attached successfully");
+        onClose?.();
+      } else {
+        toast.error("Failed to attach devices");
+      }
+    } catch (error) {
+      toast.error(`${error}`);
+    }
+  };
 
   useEffect(() => {
     const fetchClients = async () => {
@@ -86,22 +105,28 @@ export default function GroupTabsAttach({
           >
             <Row className="justify-content-center mt-2">
               <Col md={6}>
-                <SearchableMultiSelect
-                  options={client}
-                  selectedValues={selectedClients}
-                  onChange={setselectedClients}
-                  placeholder="Select Clients..."
-                  searchPlaceholder="Select Clients..."
-                />
+                <Form.Group controlId="formClientSelect">
+                  <Form.Label>Select Client</Form.Label>
+                  <SearchableMultiSelect
+                    options={client}
+                    selectedValues={selectedClients}
+                    onChange={setselectedClients}
+                    placeholder="Select Clients..."
+                    searchPlaceholder="Select Clients..."
+                  />
+                </Form.Group>
               </Col>
               <Col md={6}>
-                <SearchableMultiSelect
-                  options={units}
-                  selectedValues={selectedUnits}
-                  onChange={setselectedUnits}
-                  placeholder="Select Units..."
-                  searchPlaceholder="Select Units..."
-                />
+                <Form.Group>
+                  <Form.Label>Select Units</Form.Label>
+                  <SearchableMultiSelect
+                    options={units}
+                    selectedValues={selectedUnits}
+                    onChange={setselectedUnits}
+                    placeholder="Select Units..."
+                    searchPlaceholder="Select Units..."
+                  />
+                </Form.Group>
               </Col>
             </Row>
           </Tab>
@@ -122,7 +147,7 @@ export default function GroupTabsAttach({
         <button className="btn btn-secondary" onClick={onClose}>
           Close
         </button>
-        <button className="btn btn-secondary" onClick={onClose}>
+        <button className="btn btn-secondary" onClick={() => attachDevice()}>
           Save
         </button>
       </Modal.Footer>
