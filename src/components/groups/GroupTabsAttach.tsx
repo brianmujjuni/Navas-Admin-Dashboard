@@ -4,7 +4,11 @@ import SearchableMultiSelect from "../global/SearchableFilter";
 import { useEffect, useState } from "react";
 import { getClients, getDevicesByClient } from "../../services/ReportsService";
 import { toast } from "react-toastify";
-import { attachDeviceToGroup } from "../../services/GroupService";
+import {
+  attachDeviceToGroup,
+  attachUserToDeviceGroup,
+} from "../../services/GroupService";
+import { set } from "zod";
 
 interface GroupTabsAttachProps {
   isModalOpen?: boolean;
@@ -37,6 +41,27 @@ export default function GroupTabsAttach({
       }
     } catch (error) {
       toast.error(`${error}`);
+    } finally {
+      setselectedClients([]);
+      setselectedUnits([]);
+    }
+  };
+  const handleAttachUser = async () => {
+    if (!selectedClients.length) return toast.error("Please select a client");
+    if (!groupId) return toast.error("Group ID is required");
+
+    try {
+      const response = await attachUserToDeviceGroup(
+        groupId,
+        selectedClients[0]
+      );
+      toast.success("Users attached successfully");
+      onClose?.();
+    } catch (error) {
+      toast.error(`${error}`);
+    } finally {
+      setselectedClients([]);
+      // setselectedUnits([]);
     }
   };
 
@@ -139,7 +164,20 @@ export default function GroupTabsAttach({
               </span>
             }
           >
-            Tab content for Users
+            <Row className="justify-content-center mt-2">
+              <Col md={12}>
+                <Form.Group controlId="formClientSelect">
+                  <Form.Label>Select Client</Form.Label>
+                  <SearchableMultiSelect
+                    options={client}
+                    selectedValues={selectedClients}
+                    onChange={setselectedClients}
+                    placeholder="Select Clients..."
+                    searchPlaceholder="Select Clients..."
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
           </Tab>
         </Tabs>
       </Modal.Body>
@@ -148,7 +186,10 @@ export default function GroupTabsAttach({
           Close
         </button>
         <button className="btn btn-secondary" onClick={() => attachDevice()}>
-          Save
+          Attach Devices
+        </button>
+        <button className="btn btn-secondary" onClick={() => handleAttachUser()}>
+          Attach User
         </button>
       </Modal.Footer>
     </Modal>
