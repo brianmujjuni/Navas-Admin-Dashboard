@@ -58,7 +58,7 @@ export default function Groups() {
       setGroupName(""); // Clear the input field after saving
       setCurrentPage(1); // Reset to the first page after saving
     }
-  }, []);
+  }, [groupName]);
 
   useEffect(() => {
     const fetchGroups = async () => {

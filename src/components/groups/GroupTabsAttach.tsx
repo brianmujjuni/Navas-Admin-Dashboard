@@ -9,6 +9,7 @@ import {
   attachUserToDeviceGroup,
 } from "../../services/GroupService";
 import { set } from "zod";
+import { getUsers } from "../../services/UserService";
 
 interface GroupTabsAttachProps {
   isModalOpen?: boolean;
@@ -22,9 +23,12 @@ export default function GroupTabsAttach({
   groupId,
 }: GroupTabsAttachProps) {
   const [selectedClients, setselectedClients] = useState<string[]>([]);
+  const [selectedUser, setSelectedUser] = useState<string[]>([]);
   const [client, setClient] = useState([]);
+  const [user, setUser] = useState([]);
   const [units, setUnits] = useState<{ value: string; label: string }[]>([]);
   const [selectedUnits, setselectedUnits] = useState<string[]>([]);
+  const [isSavingUser, setIsSavingUser] = useState(false);
 
   const attachDevice = async () => {
     if (!groupId) return toast.error("Group ID is required");
@@ -51,10 +55,7 @@ export default function GroupTabsAttach({
     if (!groupId) return toast.error("Group ID is required");
 
     try {
-      const response = await attachUserToDeviceGroup(
-        groupId,
-        selectedClients[0]
-      );
+      const response = await attachUserToDeviceGroup(groupId, selectedUser[0]);
       toast.success("Users attached successfully");
       onClose?.();
     } catch (error) {
@@ -64,7 +65,26 @@ export default function GroupTabsAttach({
       // setselectedUnits([]);
     }
   };
-
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const response = await getUsers();
+        // account_uid
+        // account_name
+        const data = response.map(
+          (user: { account_uid: string; account_name: string }) => ({
+            value: user.account_uid,
+            label: user.account_name,
+          })
+        );
+        setUser(data);
+        // console.log('.......',response);
+      } catch (error) {
+        toast.error(`${error}`);
+      }
+    };
+    fetchUsers();
+  }, []);
   useEffect(() => {
     const fetchClients = async () => {
       try {
@@ -82,6 +102,7 @@ export default function GroupTabsAttach({
     };
     fetchClients();
   }, []);
+
   useEffect(() => {
     const fetchDevices = async () => {
       if (!selectedClients.length) return setUnits([]);
@@ -167,13 +188,13 @@ export default function GroupTabsAttach({
             <Row className="justify-content-center mt-2">
               <Col md={12}>
                 <Form.Group controlId="formClientSelect">
-                  <Form.Label>Select Client</Form.Label>
+                  <Form.Label>Select User</Form.Label>
                   <SearchableMultiSelect
-                    options={client}
-                    selectedValues={selectedClients}
-                    onChange={setselectedClients}
-                    placeholder="Select Clients..."
-                    searchPlaceholder="Select Clients..."
+                    options={user}
+                    selectedValues={selectedUser}
+                    onChange={setSelectedUser}
+                    placeholder="Select User..."
+                    searchPlaceholder="Select User..."
                   />
                 </Form.Group>
               </Col>
@@ -185,12 +206,18 @@ export default function GroupTabsAttach({
         <button className="btn btn-secondary" onClick={onClose}>
           Close
         </button>
+
         <button className="btn btn-secondary" onClick={() => attachDevice()}>
           Attach Devices
         </button>
-        <button className="btn btn-secondary" onClick={() => handleAttachUser()}>
+        {/* {isSavingUser && ( */}
+        <button
+          className="btn btn-secondary"
+          onClick={() => handleAttachUser()}
+        >
           Attach User
         </button>
+        {/* )} */}
       </Modal.Footer>
     </Modal>
   );
