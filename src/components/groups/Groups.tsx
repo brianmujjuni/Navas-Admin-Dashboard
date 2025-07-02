@@ -16,6 +16,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   createGroup,
   detachDeviceFromGroup,
+  detachUserFromGroup,
   getGroups,
 } from "../../services/GroupService";
 import { toast } from "react-toastify";
@@ -96,6 +97,33 @@ const toggleGroupExpand = (groupId: string) => {
     },
     []
   );
+  const handleDetachUser = useCallback(async(userId: string,groupId: string)=>{
+    try {
+      const response = await detachUserFromGroup(groupId,userId );
+      if(response){
+        toast.success("User detached successfully!");
+        // Optionally, you can refresh the groups or update the state
+        setUnitGroups((prevGroups) =>
+          prevGroups.map((groupIn) =>
+            groupIn.group_uid === group
+              ? {
+                  ...groupIn,
+                  users: groupIn.users.filter(
+                    (user) => user.account_uid !== userId
+                  ),
+                }
+              : groupIn
+          )
+        );
+      }
+    } catch (error) {
+            if (typeof error === "object" && error !== null && "message" in error) {
+        toast.error(`Error: ${(error as any).message}`);
+      } else {
+        toast.error("An unexpected error occurred while creating the group.");
+      }
+    }
+  },[])
   useEffect(() => {
     const fetchGroups = async () => {
       const response = await getGroups();
@@ -320,6 +348,7 @@ const toggleGroupExpand = (groupId: string) => {
                                                     {user.account_fullname}
                                                   </span>
                                                   <FiGitCommit
+                                                  onClick={()=>handleDetachUser(user.account_uid,group.group_uid)}
                                                     size={18}
                                                     className="text-danger"
                                                     style={{

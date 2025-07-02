@@ -145,3 +145,25 @@ export async function attachUserToDeviceGroup(groupId: string, userId: string) {
     }
   }
 }
+
+export async function detachUserFromGroup(
+  groupId: string,
+  // deviceIds: Array<string> = []
+  userId: string
+) {
+  try {
+    const response = await customAxios.put(
+      `groups/${groupId}/users/${userId}/detach`,
+      {}
+    );
+    if (response) {
+      return response;
+    } else {
+      throw Error("Failed to detach user from group");
+    }
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "response" in error) {
+      throw Error(`${(error as any).response.data.message}`);
+    }
+  }
+}
