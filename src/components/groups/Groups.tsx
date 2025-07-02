@@ -3,6 +3,7 @@ import {
   Card,
   Col,
   Container,
+  DropdownDivider,
   Form,
   InputGroup,
   Row,
@@ -33,7 +34,8 @@ export default function Groups() {
   type Group = {
     group_name: string;
     group_uid: string;
-    devices: string[]; // Add devices property as an array of strings
+    devices: any[]; // Change to any[] to allow for device objects with device_name/device_imei
+    users: any[]; // Add users property as an array of user objects
     // Add other properties if needed
   };
   const [unitGroups, setUnitGroups] = useState<Group[]>([]);
@@ -120,6 +122,7 @@ export default function Groups() {
         <Container fluid>
           <h1 className="mt-4">Groups Management</h1>
           <p>Manage your groups here.</p>
+
           <Row>
             <div className="col-md-6">
               <Card className="shadow-sm">
@@ -201,33 +204,15 @@ export default function Groups() {
                           <tbody>
                             {paginatedGroups.length > 0 &&
                               paginatedGroups.map((group) => (
-                                <tr
-                                  key={group?.group_uid}
-                                  className="align-center text-nowrap"
-                                >
-                                  <td className="ps-4 fw-semibold">
-                                    {group?.group_name}
-                                  </td>
-                                  <td>
-                                    <div
-                                      className="fs-18 rounded-circle shadow p-2 d-inline-flex align-items-center justify-content-center me-2"
-                                      style={{
-                                        width: "50px",
-                                        height: "50px",
-                                        backgroundColor:
-                                          "rgba(10, 141, 167, 0.1)",
-                                      }}
-                                      title="Download Report"
-                                    >
-                                      <FiGitMerge
-                                        size={20}
-                                        style={{ cursor: "pointer" }}
-                                        onClick={() =>
-                                          handleSelectGroup(group?.group_uid)
-                                        }
-                                      />
-                                    </div>
-                                    {isShowDevices ? (
+                                <>
+                                  <tr
+                                    key={group?.group_uid}
+                                    className="align-center text-nowrap "
+                                  >
+                                    <td className="ps-4 fw-semibold">
+                                      {group?.group_name}
+                                    </td>
+                                    <td>
                                       <div
                                         className="fs-18 rounded-circle shadow p-2 d-inline-flex align-items-center justify-content-center me-2"
                                         style={{
@@ -238,77 +223,126 @@ export default function Groups() {
                                         }}
                                         title="Download Report"
                                       >
-                                        <FiChevronDown
+                                        <FiGitMerge
                                           size={20}
                                           style={{ cursor: "pointer" }}
                                           onClick={() =>
-                                            setIsShowDevices((prev) => !prev)
+                                            handleSelectGroup(group?.group_uid)
                                           }
                                         />
                                       </div>
-                                    ) : (
-                                      <div
-                                        className="fs-18 rounded-circle shadow p-2 d-inline-flex align-items-center justify-content-center me-2"
-                                        style={{
-                                          width: "50px",
-                                          height: "50px",
-                                          backgroundColor:
-                                            "rgba(10, 141, 167, 0.1)",
-                                        }}
-                                        title="Download Report"
-                                      >
-                                        <FiChevronUp
-                                          size={20}
-                                          style={{ cursor: "pointer" }}
-                                          onClick={() =>
-                                            setIsShowDevices((prev) => !prev)
-                                          }
-                                        />
-                                      </div>
-                                    )}
-
-                                    {group?.devices.length > 0 ? (
-                                      <ul className="list-unstyled m-2">
-                                        {group.devices.map((device, idx) => (
-                                          <li
-                                            key={idx}
-                                            className="d-flex align-items-center justify-content-between p-2 mb-2 border rounded bg-light shadow-sm"
-                                          >
-                                            <span>{device.device_name}</span>
-                                            <FiGitCommit
-                                              size={18}
-                                              className="text-danger"
-                                              style={{ cursor: "pointer" }}
-                                              title="Download PDF"
-                                              onClick={() =>
-                                                handleDetachDevice(
-                                                  group.group_uid,
-                                                  device.device_imei
-                                                )
-                                              }
-                                              onKeyPress={(e) => {
-                                                if (e.key === "Enter")
-                                                  handleSelectGroup(
-                                                    group.group_uid
-                                                  );
-                                              }}
-                                              tabIndex={0}
-                                              role="button"
-                                            />
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    ) : (
-                                      <p className="m-2 text-muted">
-                                        No devices found.
-                                      </p>
-                                    )}
-                                  </td>
-                                </tr>
+                                      {isShowDevices ? (
+                                        <div
+                                          className="fs-18 rounded-circle shadow p-2 d-inline-flex align-items-center justify-content-center me-2"
+                                          style={{
+                                            width: "50px",
+                                            height: "50px",
+                                            backgroundColor:
+                                              "rgba(10, 141, 167, 0.1)",
+                                          }}
+                                          title="Download Report"
+                                        >
+                                          <FiChevronDown
+                                            size={20}
+                                            style={{ cursor: "pointer" }}
+                                            onClick={() =>
+                                              setIsShowDevices((prev) => !prev)
+                                            }
+                                          />
+                                        </div>
+                                      ) : (
+                                        <div
+                                          className="fs-18 rounded-circle shadow p-2 d-inline-flex align-items-center justify-content-center me-2"
+                                          style={{
+                                            width: "50px",
+                                            height: "50px",
+                                            backgroundColor:
+                                              "rgba(10, 141, 167, 0.1)",
+                                          }}
+                                          title="Download Report"
+                                        >
+                                          <FiChevronUp
+                                            size={20}
+                                            style={{ cursor: "pointer" }}
+                                            onClick={() =>
+                                              setIsShowDevices((prev) => !prev)
+                                            }
+                                          />
+                                        </div>
+                                      )}
+                                      <p className="text-muted mt-2">Devices</p>
+                                      {group?.devices.length > 0 ? (
+                                        <ul className="list-unstyled m-2">
+                                          {group.devices.map((device, idx) => (
+                                            <li
+                                              key={idx}
+                                              className="d-flex align-items-center justify-content-between p-2 mb-2 border rounded bg-light shadow-sm"
+                                            >
+                                              <span>{device.device_name}</span>
+                                              <FiGitCommit
+                                                size={18}
+                                                className="text-danger"
+                                                style={{ cursor: "pointer" }}
+                                                title="Download PDF"
+                                                onClick={() =>
+                                                  handleDetachDevice(
+                                                    group.group_uid,
+                                                    device.device_imei
+                                                  )
+                                                }
+                                                onKeyPress={(e) => {
+                                                  if (e.key === "Enter")
+                                                    handleSelectGroup(
+                                                      group.group_uid
+                                                    );
+                                                }}
+                                                tabIndex={0}
+                                                role="button"
+                                              />
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      ) : (
+                                        <p className="m-2 text-muted">
+                                          No devices found.
+                                        </p>
+                                      )}
+                                      <p className="text-muted mt-2">Users</p>
+                                      {group?.users.length > 0 ? (
+                                        <ul className="list-unstyled m-2">
+                                          {group.users.map((user, idx) => (
+                                            <li
+                                              key={idx}
+                                              className="d-flex align-items-center justify-content-between p-2 mb-2 border rounded bg-light shadow-sm"
+                                            >
+                                              <span>
+                                                {user.account_fullname}
+                                              </span>
+                                              <FiGitCommit
+                                                size={18}
+                                                className="text-danger"
+                                                style={{ cursor: "pointer" }}
+                                                title="Download PDF"
+                                                tabIndex={0}
+                                                role="button"
+                                              />
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      ) : (
+                                        <p className="m-2 text-muted">
+                                          No devices found.
+                                        </p>
+                                      )}
+                                    </td>
+                                  </tr>
+                                  <hr className=""/>
+                                </>
                               ))}
                           </tbody>
                         </Table>
                       </div>
+
                       {paginatedGroups.length === 0 && (
                         <div className="flex-grow-1 d-flex flex-column justify-content-center align-items-center">
                           <FaBoxOpen size={48} className="text-muted mb-3" />
