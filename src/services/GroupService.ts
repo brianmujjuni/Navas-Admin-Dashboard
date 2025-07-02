@@ -3,6 +3,7 @@ import { getCookie } from "./UserService";
 
 export async function createGroup(groupName: string) {
   const clientId = getCookie("_stl_ggl_ctc") || "";
+
   const groupData = {
     data: {
       group_name: groupName,
@@ -102,15 +103,16 @@ export async function attachDeviceToGroup(
 }
 export async function detachDeviceFromGroup(
   groupId: string,
-  deviceIds: Array<string> = []
+  // deviceIds: Array<string> = []
+  deviceImei: string
 ) {
   const detachData = {
     data: {
-      devices: deviceIds,
+      devices: deviceImei ? [deviceImei] : [],
     },
   };
   try {
-    const response = await customAxios.post(
+    const response = await customAxios.put(
       `groups/${groupId}/detach-devices`,
       detachData
     );

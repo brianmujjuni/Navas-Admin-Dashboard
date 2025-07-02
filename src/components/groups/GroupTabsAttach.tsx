@@ -51,7 +51,7 @@ export default function GroupTabsAttach({
     }
   };
   const handleAttachUser = async () => {
-    if (!selectedClients.length) return toast.error("Please select a client");
+    if (!selectedUser.length) return toast.error("Please select a client");
     if (!groupId) return toast.error("Group ID is required");
 
     try {
