@@ -196,7 +196,7 @@ const toggleGroupExpand = (groupId: string) => {
                           bordered
                           className="mb-0 table-rounded shadow-sm"
                         >
-                          <thead className="bg-light sticky-top border-bottom shadow-sm">
+                          <thead className="bg-light  border-bottom shadow-sm">
                             <tr>
                               <th className="ps-4 py-3 text-nowrap text-dark">
                                 Group Name
