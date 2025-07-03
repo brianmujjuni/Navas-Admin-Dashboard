@@ -388,7 +388,7 @@ function UnitListing() {
                   style={{ minHeight: "300px" }} // Minimum height for table area
                 >
                   <Table hover className="mb-0">
-                    <thead className="bg-light sticky-top">
+                    <thead className="bg-light ">
                       <tr>
                         <th className="ps-4 py-3 text-nowrap">Unit Name</th>
                         <th className="py-3 text-nowrap">IMEI</th>
