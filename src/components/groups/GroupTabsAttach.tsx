@@ -203,16 +203,16 @@ export default function GroupTabsAttach({
         </Tabs>
       </Modal.Body>
       <Modal.Footer>
-        <button className="btn btn-secondary" onClick={onClose}>
+        <button className="btn btn-primary" onClick={onClose}>
           Close
         </button>
 
-        <button className="btn btn-secondary" onClick={() => attachDevice()}>
+        <button className="btn btn-primary" onClick={() => attachDevice()}>
           Attach Devices
         </button>
         {/* {isSavingUser && ( */}
         <button
-          className="btn btn-secondary"
+          className="btn bt]]"
           onClick={() => handleAttachUser()}
         >
           Attach User
