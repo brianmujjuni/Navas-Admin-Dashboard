@@ -531,7 +531,7 @@ function UnitListing() {
                                     <Dropdown.Divider />
                                   </>
                                 )}
-                                  
+
                                 <Dropdown.Item
                                   onClick={() =>
                                     handleShowDetails(
