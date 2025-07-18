@@ -1,4 +1,4 @@
-import UILogo from "./assets/images/1.png";
+import UILogo from "./assets/images/2-no.png";
 import TopUserAccount from "./top_user_account";
 import TopNotifications from "./top_notifications";
 import TopApps from "./top_apps";
@@ -17,8 +17,8 @@ function Header() {
                 <Image
                   src={UILogo}
                   alt="Oliwa"
-                  height={80}
-                  width={80} // Ensure width = height for a perfect circle
+                  height={100}
+                  width={100} // Ensure width = height for a perfect circle
                   roundedCircle
                   className="shadow "
                 />
