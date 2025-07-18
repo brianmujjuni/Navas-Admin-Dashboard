@@ -8,8 +8,10 @@ import {
   FaSignOutAlt 
 } from 'react-icons/fa';
 import UserAvatar from "./assets/images/user-avatar.png";
+import { getCookie } from './services/UserService';
 
 function TopUserAccount() {
+  // const
   return (
     <div className="topbar-item nav-user">
       <Dropdown>
@@ -26,8 +28,8 @@ function TopUserAccount() {
             alt="User avatar"
           />
           <span className="d-lg-flex flex-column gap-1 d-none">
-            <h5 className="my-0">Eric Lukyamuzi</h5>
-            <h6 className="my-0 fw-normal">System Super Administrator</h6>
+            <h5 className="my-0">{getCookie("_stl_ggl_ctp")}</h5>
+            <h6 className="my-0 fw-normal">{getCookie("_usr_navlink")}</h6>
           </span>
           <FaChevronDown className="d-none d-lg-block align-middle ms-2" />
         </Dropdown.Toggle>
