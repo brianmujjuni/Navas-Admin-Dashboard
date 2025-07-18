@@ -1,34 +1,28 @@
-import UILogo from "./assets/images/narvafleet.png";
+import UILogo from "./assets/images/1.png";
 import TopUserAccount from "./top_user_account";
 import TopNotifications from "./top_notifications";
 import TopApps from "./top_apps";
 import TopSettings from "./top_settings";
 import { Link } from "react-router-dom";
+import Image from "react-bootstrap/Image";
 
 function Header() {
   return (
     <>
       <header className="app-topbar bg-midnight-blue">
         <div className="page-container topbar-menu">
-          <div className="d-flex align-items-center gap-2">
+          <div className="d-flex align-items-center gap-2 ">
             <Link to="/dashboard" className="logo">
-              <span className="logo-light">
-                <span className="logo-lg">
-                  <img src={UILogo} alt="logo"></img>
-                </span>
-                <span className="logo-sm">
-                  <img src={UILogo} alt="small logo"></img>
-                </span>
-              </span>
-
-              <span className="logo-dark">
-                <span className="logo-lg">
-                  <img src={UILogo} alt="dark logo"></img>
-                </span>
-                <span className="logo-sm">
-                  <img src={UILogo} alt="small logo"></img>
-                </span>
-              </span>
+              <div className="mt-2 mr-4">
+                <Image
+                  src={UILogo}
+                  alt="Oliwa"
+                  height={80}
+                  width={80} // Ensure width = height for a perfect circle
+                  roundedCircle
+                  className="shadow "
+                />
+              </div>
             </Link>
 
             <button className="sidenav-toggle-button px-2">

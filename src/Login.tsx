@@ -1,8 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
-import AuthLogo from "./assets/images/narvafleet.png";
+import AuthLogo from "./assets/images/2.png";
 import { useNavigate } from "react-router-dom";
-
+import Image from "react-bootstrap/Image";
 const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -78,12 +78,7 @@ const Login = () => {
           <div className="col-xl-4 col-lg-5 col-md-6">
             <div className="card overflow-hidden text-center h-100 p-xxl-4 p-3 mb-0">
               <a href="/" className="auth-brand mb-3">
-                <img
-                  src={AuthLogo}
-                  alt="Narvas logo"
-                  height="34"
-                  className=""
-                />
+                <Image src={AuthLogo} alt="Oliwa" height={150} rounded />
               </a>
 
               <h4 className="fw-semibold mb-2">Login to Your Account</h4>
@@ -200,7 +195,7 @@ const Login = () => {
                 marginTop: "35%",
               }}
             >
-              Narvas System
+              Navas System
               <sup>
                 <small>&trade;</small>
               </sup>{" "}
