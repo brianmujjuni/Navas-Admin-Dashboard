@@ -211,10 +211,7 @@ export default function GroupTabsAttach({
           Attach Devices
         </button>
         {/* {isSavingUser && ( */}
-        <button
-          className="btn bt]]"
-          onClick={() => handleAttachUser()}
-        >
+        <button className="btn bt]]" onClick={() => handleAttachUser()}>
           Attach User
         </button>
         {/* )} */}

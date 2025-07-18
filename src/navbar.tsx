@@ -1,6 +1,7 @@
 import { Navbar, Nav, NavDropdown, Container } from "react-bootstrap";
 import { useLocation } from "react-router-dom";
 import "./customStyles/NavigationBar.css";
+import { getCookie } from "./services/UserService";
 
 // Define type for navigation items
 type NavItem = {
@@ -14,9 +15,10 @@ function NavigationBar() {
   const location = useLocation();
 
   const isActive = (path: string) => location.pathname === path;
+  
 
   // Organized navigation items
-  const navItems: NavItem[] = [
+  let navItems: NavItem[] = [
     { path: "/dashboard", title: "Dashboard", icon: "ti ti-dashboard" },
     { path: "/monitoring", title: "Live", icon: "ti ti-world" },
     // { path: "/tracks", title: "History", icon: "ti ti-antenna" },
@@ -25,16 +27,51 @@ function NavigationBar() {
     { path: "/geofence", title: "Geofence", icon: "ti ti-fence" },
     { path: "/devices", title: "Units", icon: "ti ti-device-desktop-code" },
     { path: "/user-management", title: "Users", icon: "ti ti-users-group" },
-    { path: "/clients-management", title: "Clients", icon: "ti ti-users-group", group: "management" },
-    { path: "/assets-management", title: "Assets", icon: "ti ti-users-group", group: "management" },
-    { path: "/groups", title: "Groups", icon: "ti ti-users-group", group: "management" },
+    {
+      path: "/clients-management",
+      title: "Clients",
+      icon: "ti ti-users-group",
+      group: "management",
+    },
+    {
+      path: "/assets-management",
+      title: "Assets",
+      icon: "ti ti-users-group",
+      group: "management",
+    },
+    {
+      path: "/groups",
+      title: "Groups",
+      icon: "ti ti-users-group",
+      group: "management",
+    },
     { path: "/spartan-ai", title: "Spartan-AI", icon: "ti ti-robot" },
-    
   ];
 
+  // const loggedIndUserRight = getCookie("_stl_ggl_lvx");
+  // Conditionally exclude specific items
+  if (getCookie("_usr_navlink") === "admin" || getCookie("_stl_ggl_lvx") === "client") {
+    navItems = navItems.filter(
+      (item) =>
+        item.path !== "/clients-management" &&
+        item.path !== "/assets-management"
+    );
+  }
+  //
+
+  if(getCookie("_stl_ggl_lvx") ==="client" && getCookie("_usr_navlink") === "user"){
+
+    navItems = navItems.filter(
+      (item) =>
+        item.path !== "/user-management"
+    );
+  }
+
   // Group items if needed (example grouping management items)
-  const mainItems = navItems.filter(item => !item.group);
-  const managementItems = navItems.filter(item => item.group === "management");
+  const mainItems = navItems.filter((item) => !item.group);
+  const managementItems = navItems.filter(
+    (item) => item.group === "management"
+  );
 
   return (
     <header className="topnav bg-midnight-blue">
@@ -47,7 +84,9 @@ function NavigationBar() {
               {mainItems.map((item) => (
                 <Nav.Item key={item.path} className="nav-item">
                   <Nav.Link
-                    className={`nav-link ${isActive(item.path) ? "active-route" : ""}`}
+                    className={`nav-link ${
+                      isActive(item.path) ? "active-route" : ""
+                    }`}
                     href={item.path}
                   >
                     <span className="menu-icon">
@@ -75,7 +114,9 @@ function NavigationBar() {
                   {managementItems.map((item) => (
                     <NavDropdown.Item
                       key={item.path}
-                      className={`dropdown-item ${isActive(item.path) ? "active-route" : ""}`}
+                      className={`dropdown-item ${
+                        isActive(item.path) ? "active-route" : ""
+                      }`}
                       href={item.path}
                     >
                       <span className="menu-icon">
