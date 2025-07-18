@@ -5,9 +5,8 @@ import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Button from "react-bootstrap/Button";
-import Input from "../global/Input";
 import Swal from "sweetalert2";
-import withReactContent from "sweetalert2-react-content";
+
 
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -21,12 +20,12 @@ const AccountType = {
 };
 
 const AccountRoles = {
-  user: "User",
-  admin: "Admin",
-  bo1_user: "Bo1 User",
-  bo1_admin: "Bo1 Admin",
-  bo_level_support: "Bo Level Support",
-  super_admin: "Super Admin",
+  user: "user",
+  admin: "admin",
+  bo1_user: "bo1_userr",
+  bo1_admin: "bo1_admin",
+  bo_level_support: "bo_level_support",
+  super_admin: "super_admin",
 };
 
 // Map enum values to labels
@@ -39,7 +38,7 @@ const accountTypeLabels = {
 const accountRoleLabels = {
   [AccountRoles.user]: "User",
   [AccountRoles.admin]: "Admin",
-  [AccountRoles.bo1_user]: "Bo1 User",
+  [AccountRoles.bo1_user]: "Bo User",
   [AccountRoles.bo1_admin]: "Bo1 Admin",
   [AccountRoles.bo_level_support]: "Bo Level Support",
   [AccountRoles.super_admin]: "Super Admin",

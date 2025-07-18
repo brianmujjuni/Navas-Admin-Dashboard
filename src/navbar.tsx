@@ -15,7 +15,6 @@ function NavigationBar() {
   const location = useLocation();
 
   const isActive = (path: string) => location.pathname === path;
-  
 
   // Organized navigation items
   let navItems: NavItem[] = [
@@ -50,7 +49,10 @@ function NavigationBar() {
 
   // const loggedIndUserRight = getCookie("_stl_ggl_lvx");
   // Conditionally exclude specific items
-  if (getCookie("_usr_navlink") === "admin" || getCookie("_stl_ggl_lvx") === "client") {
+  if (
+    getCookie("_usr_navlink") === "admin" ||
+    getCookie("_stl_ggl_lvx") === "client"
+  ) {
     navItems = navItems.filter(
       (item) =>
         item.path !== "/clients-management" &&
@@ -59,12 +61,11 @@ function NavigationBar() {
   }
   //
 
-  if(getCookie("_stl_ggl_lvx") ==="client" && getCookie("_usr_navlink") === "user"){
-
-    navItems = navItems.filter(
-      (item) =>
-        item.path !== "/user-management"
-    );
+  if (
+    getCookie("_stl_ggl_lvx") === "client" &&
+    getCookie("_usr_navlink") === "user"
+  ) {
+    navItems = navItems.filter((item) => item.path !== "/user-management");
   }
 
   // Group items if needed (example grouping management items)
