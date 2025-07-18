@@ -110,13 +110,13 @@ export default function UserList({ users, loading }: UserListProps) {
 
   return (
     <>
-    <Form.Control
+    {/* <Form.Control
         type="text"
         placeholder="Search by username..."
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
         className="mb-3"
-      />
+      /> */}
 
   
     <Card className="shadow-lg rounded-md ">

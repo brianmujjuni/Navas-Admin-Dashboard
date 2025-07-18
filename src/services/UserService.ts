@@ -46,8 +46,14 @@ export async function createUser(
 
 export async function getUsers() {
   try {
-    const response = await axios.get(
-      "https://narvas.3dservices.co.ug/users/allx"
+    const client ={
+      data:{
+       "primary_account": getCookie("_stl_ggl_ctp")
+      }
+    }
+    const response = await axios.post(
+      // "https://narvas.3dservices.co.ug/users/allx"
+      "https://narvas.3dservices.co.ug/users/all",client
     );
     if (response) {
       return response.data.data;
