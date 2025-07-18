@@ -11,7 +11,9 @@ import Users from "./components/users/users";
 import Clients from "./components/clients/clients";
 import Assets from "./components/assets/assets";
 import EventsManagement from "./eventsList";
+
 import SpartanAI from "./spartan-ai";
+import PrivateRoute from "./PrivateRoute";
 import { ToastContainer } from "react-toastify";
 import Groups from "./components/groups/Groups";
 function App() {
@@ -20,6 +22,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Login />} />
+          <Route path="" element={<PrivateRoute/>}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/monitoring" element={<Monitoring />} />
           <Route path="/tracks" element={<Tracks />} />
@@ -33,6 +36,7 @@ function App() {
           <Route path="/events-management" element={<EventsManagement />} />
           <Route path="/spartan-ai" element={<SpartanAI />} />
           <Route path="/groups" element={<Groups />} />
+          </Route>
         </Routes>
       </BrowserRouter>
       <ToastContainer />
