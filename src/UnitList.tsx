@@ -48,8 +48,8 @@ import ManageGeozones from "./components/unints/manageGeozones";
 import ManageDeviceEvents from "./components/unints/manageDeviceEvents";
 import ConfigsProperties from "./components/unints/configsProperties";
 import UnitDetails from "./components/unints/unitDetails";
-import customAxios from "./custom-axios";
-import { set } from "zod";
+import { getCookie } from "./services/UserService";
+
 function UnitListing() {
   // const [unitsList, setUnitsList] = useState<
   //   { value: string; label: string }[]
@@ -71,6 +71,7 @@ function UnitListing() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isloading, setIsLoading] = useState(true);
   const ITEMS_PER_PAGE = 10;
+  const userAccountLevel = getCookie("_stl_ggl_lvx");
 
   const handleShowOptions = () => {
     setShowOptions(!showOptions);
@@ -487,27 +488,29 @@ function UnitListing() {
                                 <FaEllipsisV size={14} />
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
-                                <Dropdown.Item
-                                  onClick={() =>
-                                    handleUnitUpdate(
-                                      unit.device_imei,
-                                      unit.device_name,
-                                      unit.simcard_uid,
-                                      unit.simcard,
-                                      unit.car_make,
-                                      unit.car_model,
-                                      unit.client_name,
-                                      unit.vin_number,
-                                      unit.car_type,
-                                      unit.client_uid
-                                    )
-                                  }
-                                >
-                                  <FaEdit className="me-2" size={16} />
-                                  <span className="fs-6 text ">
-                                    Edit Properties
-                                  </span>
-                                </Dropdown.Item>
+                                {userAccountLevel === "inhouse" && (
+                                  <Dropdown.Item
+                                    onClick={() =>
+                                      handleUnitUpdate(
+                                        unit.device_imei,
+                                        unit.device_name,
+                                        unit.simcard_uid,
+                                        unit.simcard,
+                                        unit.car_make,
+                                        unit.car_model,
+                                        unit.client_name,
+                                        unit.vin_number,
+                                        unit.car_type,
+                                        unit.client_uid
+                                      )
+                                    }
+                                  >
+                                    <FaEdit className="me-2" size={16} />
+                                    <span className="fs-6 text ">
+                                      Edit Properties
+                                    </span>
+                                  </Dropdown.Item>
+                                )}
                                 <Dropdown.Divider />
                                 {(unit.hardware === "teltonika" ||
                                   unit.hardware === "xirgo_global") && (
@@ -551,27 +554,34 @@ function UnitListing() {
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
-                                <Dropdown.Item
-                                  onClick={() =>
-                                    blockDeviceAccess(unit.device_imei)
-                                  }
-                                >
-                                  <FaExpeditedssl className="me-4" size={16} />
-                                  <span className="fs-6 text">
-                                    Block Access
-                                  </span>
-                                </Dropdown.Item>
+                                {userAccountLevel === "inhouse" && (
+                                  <Dropdown.Item
+                                    onClick={() =>
+                                      blockDeviceAccess(unit.device_imei)
+                                    }
+                                  >
+                                    <FaExpeditedssl
+                                      className="me-4"
+                                      size={16}
+                                    />
+                                    <span className="fs-6 text">
+                                      Block Access
+                                    </span>
+                                  </Dropdown.Item>
+                                )}
                                 <Dropdown.Divider />
-                                <Dropdown.Item
-                                  onClick={() =>
-                                    unlockDeviceAccess(unit.device_imei)
-                                  }
-                                >
-                                  <FaFingerprint className="me-4" size={16} />
-                                  <span className="fs-6 text">
-                                    Enable Access
-                                  </span>
-                                </Dropdown.Item>
+                                {userAccountLevel === "inhouse" && (
+                                  <Dropdown.Item
+                                    onClick={() =>
+                                      unlockDeviceAccess(unit.device_imei)
+                                    }
+                                  >
+                                    <FaFingerprint className="me-4" size={16} />
+                                    <span className="fs-6 text">
+                                      Enable Access
+                                    </span>
+                                  </Dropdown.Item>
+                                )}
                                 <Dropdown.Divider />
                                 <Dropdown.Item
                                   onClick={() =>
@@ -595,12 +605,16 @@ function UnitListing() {
                                   </span>
                                 </Dropdown.Item>
                                 <Dropdown.Divider />
-                                <Dropdown.Item
-                                  className="text-danger"
-                                  onClick={() => deleteDevice(unit.device_imei)}
-                                >
-                                  <FaTrash className="me-2" /> Delete
-                                </Dropdown.Item>
+                                {userAccountLevel === "inhouse" && (
+                                  <Dropdown.Item
+                                    className="text-danger"
+                                    onClick={() =>
+                                      deleteDevice(unit.device_imei)
+                                    }
+                                  >
+                                    <FaTrash className="me-2" /> Delete
+                                  </Dropdown.Item>
+                                )}
                               </Dropdown.Menu>
                             </Dropdown>
                           </td>

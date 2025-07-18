@@ -1,5 +1,8 @@
-
-import { blockAccount, createUser, getCookie } from "../../services/UserService";
+import {
+  blockAccount,
+  createUser,
+  getCookie,
+} from "../../services/UserService";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
@@ -7,17 +10,22 @@ import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Button from "react-bootstrap/Button";
 import Swal from "sweetalert2";
 
-
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 
-const AccountType = {
-  CLIENT: "client",
-  SERVICE_PROVIDER: "service_provider",
-  INHOUSE: "inhouse",
-};
+const isClient = getCookie("_stl_ggl_lvx") === "client";
+
+const AccountType = isClient
+  ? {
+      CLIENT: "client",
+    }
+  : {
+      CLIENT: "client",
+      SERVICE_PROVIDER: "service_provider",
+      INHOUSE: "inhouse",
+    };
 
 const AccountRoles = {
   user: "user",
@@ -28,12 +36,24 @@ const AccountRoles = {
   super_admin: "super_admin",
 };
 
-// Map enum values to labels
-const accountTypeLabels = {
-  [AccountType.CLIENT]: "Client Account",
-  [AccountType.SERVICE_PROVIDER]: "Service Provider",
-  [AccountType.INHOUSE]: "In House Account",
+// Dynamically build labels only for existing account types
+const labelMap: Record<string, string> = {
+  client: "Client Account",
+  service_provider: "Service Provider",
+  inhouse: "In House Account",
 };
+
+
+const accountTypeLabels: Record<string, string> = Object.fromEntries(
+  Object.values(AccountType).map((type) => [type, labelMap[type] || type])
+);
+
+// // Map enum values to labels
+// const accountTypeLabels = {
+//   [AccountType.CLIENT]: "Client Account",
+//   [AccountType.SERVICE_PROVIDER]: "Service Provider",
+//   [AccountType.INHOUSE]: "In House Account",
+// };
 
 const accountRoleLabels = {
   [AccountRoles.user]: "User",
@@ -45,21 +65,25 @@ const accountRoleLabels = {
 };
 
 // Define Zod schema
-const formSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  accountName: z.string().min(1, "Account name is required"),
-  userName: z.string().min(1, "Username is required"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
-  confirmPassword: z.string().min(8, "Confirm password must be at least 8 characters"),
-  assignedRole: z.string().min(1, "Role is required"),
-  rootAccount: z.string().min(1, "Root account is required"),
-  accountType: z.string().min(1, "Account type is required"),
-  author: z.string().min(1, "Author is required"),
-  billingType: z.string().min(1, "Billing type is required"),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
-  path: ["confirmPassword"],
-});
+const formSchema = z
+  .object({
+    email: z.string().email("Invalid email address"),
+    accountName: z.string().min(1, "Account name is required"),
+    userName: z.string().min(1, "Username is required"),
+    password: z.string().min(8, "Password must be at least 8 characters"),
+    confirmPassword: z
+      .string()
+      .min(8, "Confirm password must be at least 8 characters"),
+    assignedRole: z.string().min(1, "Role is required"),
+    rootAccount: z.string().min(1, "Root account is required"),
+    accountType: z.string().min(1, "Account type is required"),
+    author: z.string().min(1, "Author is required"),
+    billingType: z.string().min(1, "Billing type is required"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ["confirmPassword"],
+  });
 
 type FormData = z.infer<typeof formSchema>;
 
@@ -68,13 +92,12 @@ export default function AccessForm() {
     register,
     handleSubmit,
     formState: { errors, isValid },
-    
   } = useForm<FormData>({
     resolver: zodResolver(formSchema),
     mode: "onChange",
   });
 
-  const promptUserCreation = async (data: FormData)=>{
+  const promptUserCreation = async (data: FormData) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
@@ -93,10 +116,9 @@ export default function AccessForm() {
         await onSubmit(data);
       }
     });
-  }
+  };
   const onSubmit = async (data: FormData) => {
     try {
-      
       const response = await createUser(
         data.accountName,
         data.userName,
@@ -108,8 +130,8 @@ export default function AccessForm() {
         data.author,
         data.billingType
       );
-      toast("successfuly created user", { type: "success" })
-      clearForm(data)
+      toast("successfuly created user", { type: "success" });
+      clearForm(data);
     } catch (error) {
       Swal.fire({
         title: "Error",
@@ -119,24 +141,33 @@ export default function AccessForm() {
     }
   };
 
-  const clearForm = (data: any)=>{
-    data.accountName ="",
-        data.userName ="",
-        data.accountType ="",
-        data.assignedRole ="",
-        data.email = "",
-        data.confirmPassword = "",
-        data.rootAccount ="",
-        data.author = "",
-        data.billingType = ""
-  }
+  const clearForm = (data: any) => {
+    (data.accountName = ""),
+      (data.userName = ""),
+      (data.accountType = ""),
+      (data.assignedRole = ""),
+      (data.email = ""),
+      (data.confirmPassword = ""),
+      (data.rootAccount = ""),
+      (data.author = ""),
+      (data.billingType = "");
+  };
 
- 
   return (
-    <Form noValidate onSubmit={(e) => { e.preventDefault(); handleSubmit((data) => promptUserCreation(data))(e); }}>
+    <Form
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        handleSubmit((data) => promptUserCreation(data))(e);
+      }}
+    >
       <Row className="mb-3">
         <Col>
-          <FloatingLabel controlId="floatingInput" label="Email address" className="mb-1">
+          <FloatingLabel
+            controlId="floatingInput"
+            label="Email address"
+            className="mb-1"
+          >
             <Form.Control
               placeholder="Email Address"
               type="email"
@@ -151,7 +182,11 @@ export default function AccessForm() {
       </Row>
       <Row className="mb-3">
         <Col>
-          <FloatingLabel controlId="floatingPassword" label="Account Name" className="mb-1">
+          <FloatingLabel
+            controlId="floatingPassword"
+            label="Account Name"
+            className="mb-1"
+          >
             <Form.Control
               type="text"
               placeholder="Account Name"
@@ -164,7 +199,11 @@ export default function AccessForm() {
           </FloatingLabel>
         </Col>
         <Col>
-          <FloatingLabel controlId="floatingPasswordConfirm" label="User Name" className="mb-1">
+          <FloatingLabel
+            controlId="floatingPasswordConfirm"
+            label="User Name"
+            className="mb-1"
+          >
             <Form.Control
               type="text"
               placeholder="User Name"
@@ -180,7 +219,11 @@ export default function AccessForm() {
 
       <Row className="mb-3">
         <Col>
-          <FloatingLabel controlId="floatingPassword" label="Password" className="mb-1">
+          <FloatingLabel
+            controlId="floatingPassword"
+            label="Password"
+            className="mb-1"
+          >
             <Form.Control
               type="password"
               placeholder="Password"
@@ -193,7 +236,11 @@ export default function AccessForm() {
           </FloatingLabel>
         </Col>
         <Col>
-          <FloatingLabel controlId="floatingConfirmPassword" label="Confirm Password" className="mb-1">
+          <FloatingLabel
+            controlId="floatingConfirmPassword"
+            label="Confirm Password"
+            className="mb-1"
+          >
             <Form.Control
               type="password"
               placeholder="Confirm Password"
@@ -208,7 +255,11 @@ export default function AccessForm() {
       </Row>
       <Row className="mb-3">
         <Col>
-          <FloatingLabel controlId="account_type" label="Account Type" className="mb-1">
+          <FloatingLabel
+            controlId="account_type"
+            label="Account Type"
+            className="mb-1"
+          >
             <Form.Select
               aria-label="Account Type"
               isInvalid={!!errors.accountType}
@@ -227,7 +278,11 @@ export default function AccessForm() {
         </Col>
 
         <Col>
-          <FloatingLabel controlId="assinged_role" label="Assigned Role" className="mb-1">
+          <FloatingLabel
+            controlId="assinged_role"
+            label="Assigned Role"
+            className="mb-1"
+          >
             <Form.Select
               aria-label="Assigned Role"
               isInvalid={!!errors.assignedRole}
@@ -247,7 +302,11 @@ export default function AccessForm() {
       </Row>
       <Row className="mb-3">
         <Col>
-          <FloatingLabel controlId="root_account" label="Root Account" className="mb-1">
+          <FloatingLabel
+            controlId="root_account"
+            label="Root Account"
+            className="mb-1"
+          >
             <Form.Control
               placeholder="Root Account"
               type="text"
@@ -263,7 +322,6 @@ export default function AccessForm() {
         </Col>
 
         <Col>
-
           <FloatingLabel controlId="author" label="Author" className="mb-1">
             <Form.Control
               placeholder="Author"
@@ -280,7 +338,11 @@ export default function AccessForm() {
           </FloatingLabel>
         </Col>
         <Col>
-          <FloatingLabel controlId="billing_type" label="Billing Type" className="mb-1">
+          <FloatingLabel
+            controlId="billing_type"
+            label="Billing Type"
+            className="mb-1"
+          >
             <Form.Select
               aria-label="Billing Type"
               isInvalid={!!errors.billingType}
@@ -297,11 +359,7 @@ export default function AccessForm() {
 
       <Row>
         <Col className="d-flex justify-content-end">
-          <Button
-            type="submit"
-            className="m-2 p-2"
-            disabled={!isValid}
-          >
+          <Button type="submit" className="m-2 p-2" disabled={!isValid}>
             Submit
           </Button>
           <Button className="m-2 p-2">Close</Button>

@@ -5,8 +5,10 @@ import Header from "./header";
 import UnitListing from "./UnitList";
 import UnitConfigurator from "./Units_Configurator";
 import Footer from "./footer";
+import { getCookie } from "./services/UserService";
 
 const UnitsList = () => {
+  const userAccountLevel = getCookie("_stl_ggl_lvx");
   return (
     <>
       <div className="wrapper">
@@ -18,18 +20,23 @@ const UnitsList = () => {
           <div className="container-fluid">
             <br />
             <div className="row">
-              <div className="col-md-6">
-                <UnitListing/>
+              <div
+                className={
+                  userAccountLevel === "client" ? "col-md-12" : "col-md-6"  
+                }
+              >
+                <UnitListing />
               </div>
-              
 
-              <div className="col-md-6">
-                <div className="card">
-                  <div className="card-body">
-                    <UnitConfigurator></UnitConfigurator>
+              {userAccountLevel !== "client" && (
+                <div className="col-md-6">
+                  <div className="card">
+                    <div className="card-body">
+                      <UnitConfigurator />
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
 
