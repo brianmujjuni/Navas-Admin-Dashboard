@@ -46,7 +46,7 @@ const navigate = useNavigate();
             alt="User avatar"
           />
           <span className="d-lg-flex flex-column gap-1 d-none">
-            <h5 className="my-0">{getCookie("_stl_ggl_ctp")}</h5>
+            {/* <h5 className="my-0">{getCookie("_stl_ggl_ctp")}</h5> */}
             <h6 className="my-0 fw-normal">{getCookie("_usr_navlink")}</h6>
           </span>
           <FaChevronDown className="d-none d-lg-block align-middle ms-2" />
