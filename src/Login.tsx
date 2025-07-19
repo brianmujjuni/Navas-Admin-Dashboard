@@ -195,11 +195,10 @@ const Login = () => {
                 marginTop: "35%",
               }}
             >
-              Navas System
+              OLIWA TRACKING
               <sup>
-                <small>&trade;</small>
-              </sup>{" "}
-              - 3D Services
+                <span>&trade;</span>
+              </sup>
             </h2>
           </div>
         </div>
