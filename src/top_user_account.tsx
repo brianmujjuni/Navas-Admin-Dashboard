@@ -39,27 +39,27 @@ function TopUserAccount() {
             <h6 className="text-overflow m-0">Actions</h6>
           </Dropdown.Header>
 
-          <Dropdown.Item href="#">
+          {/* <Dropdown.Item href="#">
             <FaUserCog className="me-1 fs-17 align-middle" />
             <span className="align-middle">My Account</span>
-          </Dropdown.Item>
+          </Dropdown.Item> */}
 
-          <Dropdown.Item href="#">
+          {/* <Dropdown.Item href="#">
             <FaCog className="me-1 fs-17 align-middle" />
             <span className="align-middle">Settings</span>
-          </Dropdown.Item>
+          </Dropdown.Item> */}
 
-          <Dropdown.Item href="#">
+          {/* <Dropdown.Item href="#">
             <FaLifeRing className="me-1 fs-17 align-middle" />
             <span className="align-middle">Support</span>
           </Dropdown.Item>
 
-          <Dropdown.Divider />
+          <Dropdown.Divider /> */}
 
-          <Dropdown.Item href="#">
+          {/* <Dropdown.Item href="#">
             <FaLock className="me-1 fs-17 align-middle" />
             <span className="align-middle">Lock Screen</span>
-          </Dropdown.Item>
+          </Dropdown.Item> */}
 
           <Dropdown.Item href="#" className="active fw-semibold text-danger">
             <FaSignOutAlt className="me-1 fs-17 align-middle" />
