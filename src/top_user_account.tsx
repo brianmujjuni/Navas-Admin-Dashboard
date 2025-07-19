@@ -31,18 +31,18 @@ const navigate = useNavigate();
     navigate("/");
   };
   return (
-    <div className="topbar-item ">
+    <div className="topbar-item shadow-sm rounded-sm ">
       <Dropdown>
         <Dropdown.Toggle
           variant="link"
           id="user-dropdown"
-          className="topbar-link drop-arrow-none px-2 d-flex align-items-center text-decoration-none"
+          className="topbar-link drop-arrow-none px-2 d-flex align-items-center text-decoration-none "
         >
           <Image
             src={UserAvatar}
             width={50}
             roundedCircle
-            className="me-lg-2"
+            className="me-lg-2 "
             alt="User avatar"
           />
           <span className="d-lg-flex flex-column gap-1 d-none">
