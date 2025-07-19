@@ -31,7 +31,7 @@ const navigate = useNavigate();
     navigate("/");
   };
   return (
-    <div className="topbar-item nav-user">
+    <div className="topbar-item ">
       <Dropdown>
         <Dropdown.Toggle
           variant="link"
@@ -40,7 +40,7 @@ const navigate = useNavigate();
         >
           <Image
             src={UserAvatar}
-            width={32}
+            width={50}
             roundedCircle
             className="me-lg-2"
             alt="User avatar"
