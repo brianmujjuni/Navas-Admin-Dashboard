@@ -511,10 +511,12 @@ function UnitListing() {
                                     </span>
                                   </Dropdown.Item>
                                 )}
+
                                 <Dropdown.Divider />
                                 {(unit.hardware === "teltonika" ||
                                   unit.hardware === "xirgo_global") && (
                                   <>
+                                    userAccountLevel === "inhouse" && (
                                     <Dropdown.Item
                                       onClick={() =>
                                         handleConfigsProperties(
@@ -528,6 +530,7 @@ function UnitListing() {
                                         Edit Device Configs
                                       </span>
                                     </Dropdown.Item>
+                                    )
                                     <Dropdown.Divider />
                                   </>
                                 )}
