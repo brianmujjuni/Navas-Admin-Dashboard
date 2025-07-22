@@ -34,6 +34,8 @@ const PdfFormat = "pdf";
 const ExcelFormat = "excel";
 const ITEMS_PER_PAGE = 10;
 
+const userPreviledge = getCookie("_stl_ggl_lvx")
+
 const Reports = () => {
   const [selectedClients, setselectedClients] = useState<string[]>([]);
   const [selectedReports, setselectedReports] = useState<string[]>([]);
@@ -205,6 +207,7 @@ const Reports = () => {
                     onChange={setselectedReports}
                     placeholder="Select Report options..."
                     searchPlaceholder="Select Report options..."
+                    // disabled={false}
                   />
                 </Form.Group>
 
@@ -215,8 +218,10 @@ const Reports = () => {
                     onChange={setselectedClients}
                     placeholder="Select Clients..."
                     searchPlaceholder="Select Clients..."
+                    disabled={true}
                   />
                 </Form.Group>
+
                 <Form.Group className="mb-3">
                   <SearchableMultiSelect
                     options={units}
