@@ -23,9 +23,16 @@ const SearchableMultiSelect: React.FC<SearchableMultiSelectProps> = ({
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Filter options based on search term
-  const filteredOptions = options.filter((option) =>
-    option.label.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // const filteredOptions = searchTerm
+  //   ? options.filter(({ label }) =>
+  //       label.toLowerCase().includes(searchTerm.trim().toLowerCase())
+  //     )
+  //   : options;
+  const filteredOptions = searchTerm
+  ? options.filter(({ label }) =>
+      label.toLowerCase().startsWith(searchTerm.trim().toLowerCase())
+    )
+  : options;
 
   // Handle click outside to close dropdown
   useEffect(() => {
