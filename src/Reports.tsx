@@ -94,7 +94,9 @@ const Reports = () => {
 
   useEffect(() => {
     const fetchDevices = async () => {
-      if (!selectedClients.length) return setUnits([]);
+      if (!selectedClients?.length && !getCookie("_stl_ggl_ctc")) {
+        return setUnits([]);
+      }
 
       try {
         const accountId = selectedClients?.[0] || getCookie("_stl_ggl_ctc");
