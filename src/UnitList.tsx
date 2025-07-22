@@ -71,7 +71,7 @@ function UnitListing() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isloading, setIsLoading] = useState(true);
   const ITEMS_PER_PAGE = 10;
-  const userAccountLevel = getCookie("_stl_ggl_lvx");
+  const userAccountLevel = getCookie("_stl_ggl_ctc");
 
   const handleShowOptions = () => {
     setShowOptions(!showOptions);
@@ -126,8 +126,8 @@ function UnitListing() {
     setIsLoading(true);
     const payloadObjt = {
       data: {
-        data_level: "inhouse",
-        account_uid: "NTI5NjAwODAxMTI2MjIyODA=",
+        data_level: getCookie("_stl_ggl_lvx"),
+        account_uid: getCookie("_stl_ggl_ctc"),
       },
     };
 
