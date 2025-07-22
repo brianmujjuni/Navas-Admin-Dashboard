@@ -34,7 +34,7 @@ const PdfFormat = "pdf";
 const ExcelFormat = "excel";
 const ITEMS_PER_PAGE = 10;
 
-const userPreviledge = getCookie("_stl_ggl_lvx")
+const userPreviledge = getCookie("_stl_ggl_lvx");
 
 const Reports = () => {
   const [selectedClients, setselectedClients] = useState<string[]>([]);
@@ -97,7 +97,8 @@ const Reports = () => {
       if (!selectedClients.length) return setUnits([]);
 
       try {
-        const accountId = selectedClients[0];
+        const accountId = selectedClients?.[0] || getCookie("_stl_ggl_ctc");
+
         const response = await getDevicesByClient(accountId);
         const data = response.data.map(
           (device: { device_imei: string; device_name: string }) => ({
@@ -302,17 +303,17 @@ const Reports = () => {
             <Card>
               <Card.Body>
                 <div className="d-flex justify-content-between align-items-center mb-3">
-                   <InputGroup className="me-3" style={{ width: "300px" }}>
-                        <InputGroup.Text>
-                          <FaSearch />
-                        </InputGroup.Text>
-                        <Form.Control
-                          placeholder="Search Reports..."
-                          aria-label="Search Reports"
-                          value={searchQuery}
-                          onChange={(e) => setSearchQuery(e.target.value)}
-                        />
-                      </InputGroup>
+                  <InputGroup className="me-3" style={{ width: "300px" }}>
+                    <InputGroup.Text>
+                      <FaSearch />
+                    </InputGroup.Text>
+                    <Form.Control
+                      placeholder="Search Reports..."
+                      aria-label="Search Reports"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                  </InputGroup>
                   <Button
                     className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
                     onClick={() => fetchReports()}
