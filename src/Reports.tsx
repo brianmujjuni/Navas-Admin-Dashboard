@@ -47,6 +47,7 @@ const Reports = () => {
   const [exportType, setExportType] = useState<string | null>(null);
   const [isFetching, setIsFetching] = useState(false);
   const [fileUrl, setFileUrl] = useState("");
+  const [isDisableInput, setIsDisableInput] = useState(false);
   type DownloadableReport = {
     report_id: string;
     report_type: string;
@@ -73,6 +74,16 @@ const Reports = () => {
     { value: "device_status", label: "Device Status Report" },
     { value: "fuel_consumption", label: "Fuel Consumption Report" },
   ];
+  const logedInClientId = getCookie("_stl_ggl_ctc");
+
+  useEffect(() => {
+    const handleDiableInput = () => {
+      if (getCookie("_stl_ggl_lvx") == "client") {
+        setIsDisableInput(true);
+      }
+    };
+    handleDiableInput();
+  }, []);
 
   useEffect(() => {
     const fetchClients = async () => {
@@ -94,12 +105,12 @@ const Reports = () => {
 
   useEffect(() => {
     const fetchDevices = async () => {
-      if (!selectedClients?.length && !getCookie("_stl_ggl_ctc")) {
+      if (!selectedClients?.length && !logedInClientId) {
         return setUnits([]);
       }
 
       try {
-        const accountId = selectedClients?.[0] || getCookie("_stl_ggl_ctc");
+        const accountId = selectedClients?.[0] || logedInClientId;
 
         const response = await getDevicesByClient(accountId);
         const data = response.data.map(
@@ -115,7 +126,7 @@ const Reports = () => {
       }
     };
     fetchDevices();
-  }, [selectedClients]);
+  }, [selectedClients, logedInClientId]);
 
   const fetchReports = async () => {
     setIsFetching(true);
@@ -221,7 +232,7 @@ const Reports = () => {
                     onChange={setselectedClients}
                     placeholder="Select Clients..."
                     searchPlaceholder="Select Clients..."
-                    disabled={true}
+                    disabled={isDisableInput}
                   />
                 </Form.Group>
 
