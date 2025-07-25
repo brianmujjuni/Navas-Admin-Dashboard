@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import AuthLogo from "./assets/images/1-no.png";
+import AuthLogo from "./assets/images/4.png";
 import { useNavigate } from "react-router-dom";
 import Image from "react-bootstrap/Image";
 const Login = () => {
