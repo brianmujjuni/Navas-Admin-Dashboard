@@ -1,4 +1,4 @@
-import UILogo from "./assets/images/2-no.png";
+import UILogo from "./assets/images/3.png";
 import TopUserAccount from "./top_user_account";
 import TopNotifications from "./top_notifications";
 import TopApps from "./top_apps";
