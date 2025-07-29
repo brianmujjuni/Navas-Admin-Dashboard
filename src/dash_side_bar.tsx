@@ -72,7 +72,7 @@ const DashboardSideBar = () => {
   return (
     <div className="dashboard-sidebar">
       {/* Support Alert */}
-      <Alert variant="primary" className="support-alert">
+      {/* <Alert variant="primary" className="support-alert">
         <div className="d-flex align-items-center">
           <BiSupport className="me-2" size={20} />
           <div>
@@ -80,10 +80,10 @@ const DashboardSideBar = () => {
             <div className="support-hours">24/7 Emergency Support</div>
           </div>
         </div>
-      </Alert>
+      </Alert> */}
 
       {/* System Broadcast */}
-      <Card className="system-broadcast mb-4">
+      {/* <Card className="system-broadcast mb-4">
         <Card.Body>
           <div className="d-flex align-items-start mb-3">
             <FiAlertTriangle className="me-2" size={24} color="white" />
@@ -105,10 +105,10 @@ const DashboardSideBar = () => {
             <small className="text-white-50">Tomorrow</small>
           </div>
         </Card.Body>
-      </Card>
+      </Card> */}
 
       {/* Recent Activity */}
-      <Card className="activity-card">
+      {/* <Card className="activity-card">
         <Card.Body className="p-0">
           <div className="card-header px-3 pt-3 pb-2">
             <Card.Title className="mb-0">
@@ -149,7 +149,7 @@ const DashboardSideBar = () => {
             </a>
           </div>
         </Card.Body>
-      </Card>
+      </Card> */}
     </div>
   );
 };

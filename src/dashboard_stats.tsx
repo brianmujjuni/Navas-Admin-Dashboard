@@ -95,20 +95,20 @@ const DashboardStats: React.FC = () => {
   const mainStats: StatCardProps[] = [
     {
       title: "Total Units",
-      value: 687,
+      value: 0,
       icon: <i className="bi bi-device-ssd fs-1" />,
       trend: "up",
     },
     {
       title: "Units Online",
-      value: 90,
+      value: 0,
       icon: <i className="bi bi-plug fs-1" />,
       status: "online",
       trend: "up",
     },
     {
       title: "Units Offline",
-      value: 80,
+      value: 0,
       icon: <i className="bi bi-plug-fill fs-1" />,
       status: "offline",
       trend: "down",
@@ -118,19 +118,19 @@ const DashboardStats: React.FC = () => {
   const vehicleStats: StatCardProps[] = [
     {
       title: "Moving",
-      value: 87,
+      value: 0,
       icon: <i className="bi bi-truck fs-1" />,
       status: "online",
     },
     {
       title: "Parked",
-      value: 87,
+      value: 0,
       icon: <i className="bi bi-p-circle fs-1" />,
       status: "warning",
     },
     {
       title: "Idling",
-      value: 87,
+      value: 0,
       icon: <i className="bi bi-speedometer fs-1" />,
       status: "warning",
     },

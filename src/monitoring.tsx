@@ -14,6 +14,7 @@ import Footer from "./footer";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import axios from "axios";
 import Swal from "sweetalert2"; // <-- import swal
+import { get } from "jquery";
 
 declare var $: any;
 
@@ -47,8 +48,8 @@ const Monitoring = () => {
   ) {
     let payloadObjt = {
       data: {
-        data_level: "inhouse",
-        account_uid: "NTI5NjAwODAxMTI2MjIyODA=",
+        data_level: getCookie("_stl_ggl_lvx"),
+        account_uid: getCookie("_stl_ggl_ctp"),
       },
     };
     axios
