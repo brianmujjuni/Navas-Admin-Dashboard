@@ -71,7 +71,7 @@ function UnitListing() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isloading, setIsLoading] = useState(true);
   const ITEMS_PER_PAGE = 10;
-  const userAccountLevel = getCookie("_stl_ggl_ctc");
+  const userAccountLevel = getCookie("_stl_ggl_lvx");
 
   const handleShowOptions = () => {
     setShowOptions(!showOptions);
