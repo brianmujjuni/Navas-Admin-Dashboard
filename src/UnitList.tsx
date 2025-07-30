@@ -127,7 +127,7 @@ function UnitListing() {
     const payloadObjt = {
       data: {
         data_level: getCookie("_stl_ggl_lvx"),
-        account_uid: getCookie("_stl_ggl_ctc"),
+        account_uid: getCookie("_stl_ggl_ctp"),
       },
     };
 
