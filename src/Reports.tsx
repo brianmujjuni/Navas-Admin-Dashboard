@@ -75,11 +75,11 @@ const Reports = () => {
     { value: "fuel_consumption", label: "Fuel Consumption Report" },
   ];
   const logedInClientId = getCookie("_stl_ggl_ctc");
-
+  console.log("Logged in client ID:", logedInClientId);
   useEffect(() => {
     const handleDiableInput = () => {
       if (getCookie("_stl_ggl_lvx") == "client") {
-        setIsDisableInput(true);
+        // setIsDisableInput(true);
       }
     };
     handleDiableInput();
