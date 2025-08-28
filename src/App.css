@@ -802,4 +802,12 @@ tr:hover {
   text-transform: uppercase;
   letter-spacing: 1px;
 }
+.pagination .page-item.active .page-link {
+  background-color: #fcba03;
+  border-color: #fcba03;
+  color: #fff;
+}
+.pagination .page-link {
+  color: #4b98a0;
+}
 
