@@ -114,6 +114,7 @@ function UnitConfigurator() {
     { value: "teltonika", label: "Teltonika" },
     { value: "wetrack2_gto6", label: "Wetrack2 / GTo6 Protocol" },
     { value: "ruptela", label: "Ruptela" },
+     { value: "et01", label: "ET01" }
   ];
 
   const [clientList, setClientList] = useState([{ value: "", label: "None" }]);
@@ -1591,7 +1592,7 @@ function UnitConfigurator() {
 
     return (
       <div>
-        <h5>Device Model Configurations Locked-Out[_Not-Used_]</h5>
+        <h5>No Device Configuration Required </h5>
         <br></br>
         {loadingWetrack ? (
           <Preloader />
