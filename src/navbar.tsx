@@ -44,7 +44,7 @@ function NavigationBar() {
       icon: "ti ti-users-group",
       group: "management",
     },
-    { path: "/spartan-ai", title: "Spartan-AI", icon: "ti ti-robot" },
+    { path: "/spartan-ai", title: "Wasswa-AI", icon: "ti ti-robot" },
   ];
 
   // const loggedIndUserRight = getCookie("_stl_ggl_lvx");

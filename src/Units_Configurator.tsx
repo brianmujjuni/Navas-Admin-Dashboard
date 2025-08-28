@@ -1616,6 +1616,7 @@ function UnitConfigurator() {
     teltonika: TeltonikaParameters(),
     wetrack2_gto6: Others(),
     ruptela: Others(),
+    et01: Others(),
   };
 
   return (
