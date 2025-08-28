@@ -181,6 +181,7 @@ export default function UserList({ users, loading }: UserListProps) {
         onChange={(e) => setSearchQuery(e.target.value)}
         className="mb-3"
       />
+      
 
       <Card className="shadow-lg rounded-md">
         <Card.Body>
