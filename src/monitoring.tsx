@@ -1,9 +1,3 @@
-declare global {
-  interface Window {
-    imbz_hardware: (imei: string) => void;
-    restore_imbz: (imei: string) => void;
-  }
-}
 import { useState, useEffect, useRef } from "react";
 import SearchSystem from "./search_system";
 import NavigationBar from "./navbar";
@@ -13,8 +7,15 @@ import Preloader from "./uis-basics/preloader";
 import Footer from "./footer";
 import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import axios from "axios";
-import Swal from "sweetalert2"; // <-- import swal
+import Swal from "sweetalert2";
 import { get } from "jquery";
+
+declare global {
+  interface Window {
+    imbz_hardware: (imei: string) => void;
+    restore_imbz: (imei: string) => void;
+  }
+}
 
 declare var $: any;
 
@@ -33,7 +34,7 @@ const Monitoring = () => {
     { value: string; label: string; uuid: string; billing_status: string }[]
   >([]);
   const [canvasLoading, setCanvasLoading] = useState(false);
-  const [searchTerm, setSearchTerm] = useState(""); // <-- for search
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     getAllConfigured_Units(setUnitsList);
@@ -74,7 +75,7 @@ const Monitoring = () => {
         }
       })
       .catch((error) => {
-        setCanvasLoading(false); // stop preloader if error
+        setCanvasLoading(false);
         Swal.fire({
           icon: "error",
           title: "API Error",
@@ -97,18 +98,43 @@ const Monitoring = () => {
   ) {
     setCanvasLoading(false); // Hide preloader when data arrives
 
-    const res = JSON.parse(SSE_DTA);
-    if (res.status !== "success") {
-      setCanvasLoading(false);
+    let res;
+    try {
+      res = JSON.parse(SSE_DTA);
+    } catch (error) {
+      console.error("Error parsing SSE data:", error);
       Swal.fire({
         icon: "error",
-        title: "Device Not Connected",
-        text: "The device is not connected or failed to respond.",
+        title: "Data Error",
+        text: "Failed to parse device data.",
       });
       return;
     }
 
+    // Handle different status cases
+    if (res.status === "no_data") {
+      setCanvasLoading(false);
+      Swal.fire({
+        icon: "error",
+        title: "Device Offline",
+        text: "The device is not sending any data yet",
+      });
+      if (eventSourceRef.current) {
+        eventSourceRef.current.close();
+        eventSourceRef.current = null;
+      }
+      return;
+    } else if (res.status === "heartbeat") {
+      console.log(`Heartbeat received for ${UnitName}, no map update`);
+      return; // Skip map/UI updates for heartbeat
+    } else if (res.status !== "success") {
+      console.warn(`Unexpected status "${res.status}" for ${UnitName}, skipping update`);
+      return; // Skip updates for unknown statuses
+    }
+
+    // Only proceed with updates for status: "success"
     const data = res.data;
+
     const FuelLevel = [
       "No-Data",
       "No_Configuration",
@@ -335,7 +361,7 @@ const Monitoring = () => {
       }
     });
 
-    // 3. Start new stream (NarvaStart will stop previous, reset map, etc.)
+    // 3. Start new stream
     NarvaStart(
       "https://narvasocket.3dservices.co.ug/data-stream/" +
         unit.value +
@@ -510,7 +536,7 @@ const Monitoring = () => {
               style={{
                 position: "fixed",
                 right: 0,
-                top: 125, // set to your navbar height in px
+                top: 125,
                 height: "calc(100vh - 125px)",
                 width: "100%",
                 maxWidth: 400,
@@ -560,7 +586,6 @@ const Monitoring = () => {
                       el.style.visibility = "hidden";
                       el.style.display = "none";
                     }
-                    // Also stop the stream when closing
                     if (eventSourceRef.current) {
                       eventSourceRef.current.close();
                       eventSourceRef.current = null;
@@ -573,7 +598,7 @@ const Monitoring = () => {
                 style={{
                   padding: "24px",
                   overflowY: "auto",
-                  height: "calc(100% - 72px)", // adjust if header height changes
+                  height: "calc(100% - 72px)",
                   position: "relative",
                 }}
               >
@@ -937,8 +962,8 @@ const Monitoring = () => {
                           name="example-email"
                           className="form-control"
                           placeholder="Search Unit..."
-                          value={searchTerm} // <-- bind value
-                          onChange={(e) => setSearchTerm(e.target.value)} // <-- handle change
+                          value={searchTerm}
+                          onChange={(e) => setSearchTerm(e.target.value)}
                         />
                       </div>
                     </div>
