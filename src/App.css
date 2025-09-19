@@ -682,7 +682,7 @@ tr:hover {
 }
 
 .nav-pills .nav-link:hover {
-  background-color: #4b98a0;;
+  background-color: #4b98a0;
   transform: translateX(4px);
 }
 
