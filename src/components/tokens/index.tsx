@@ -6,6 +6,7 @@ import { FaExchangeAlt, FaSearch } from "react-icons/fa";
 import TokenList from "./tokenList";
 import {
   BuyClientTokens,
+  fetchClientTokens,
   getAllAvailableTokens,
 } from "../../services/tokenService";
 import SearchableMultiSelect from "../global/SearchableFilter";
@@ -26,6 +27,7 @@ interface TokenOption {
   value: string;
   label: string;
 }
+
 
 export default function Index() {
   const [availableTokens, setAvailableTokens] = useState([]);
@@ -82,8 +84,10 @@ export default function Index() {
         tokenAmount,
         telephone
       );
-      if(res){
-        toast.info('Please complete the payment to finalize your token purchase.');
+      if (res) {
+        toast.info(
+          "Please complete the payment to finalize your token purchase."
+        );
       }
       setSelectedToken([]);
       setTelephone("");
@@ -95,6 +99,8 @@ export default function Index() {
       console.error("Error purchasing token:", err);
     }
   };
+
+
 
   return (
     <div className="wrapper d-flex flex-column min-vh-100">
