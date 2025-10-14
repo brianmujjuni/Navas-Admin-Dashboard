@@ -20,11 +20,11 @@ export default function TokenList() {
   const logedInClientId = getCookie("_stl_ggl_ctc");
   useEffect(() => {
     const fetchUserTokens = async () => {
-      console.log("Fetching tokens for client ID:", logedInClientId);
+     
       try {
         if (logedInClientId) {
-          const userTokens = await fetchClientTokens('70ae5e03-176f-4fe9-949c-cc8e25693a30');
-          console.log("User Tokens:", userTokens);
+          const userTokens = await fetchClientTokens(logedInClientId);
+         
           setAvailableTokens(userTokens || []);
           // Handle user tokens as needed
         }
