@@ -9,6 +9,7 @@ import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { get } from "jquery";
+import { Container } from "react-bootstrap";
 
 declare global {
   interface Window {
@@ -525,8 +526,8 @@ const Monitoring = () => {
         <SearchSystem />
         <NavigationBar />
 
-        <div className="page-content">
-          <div className="page-container" style={{ position: "relative" }}>
+         <Container fluid>
+          <div className="" style={{ position: "relative" }}>
             {/* --- Place the offcanvas here --- */}
             <div
               className="offcanvas offcanvas-end offcanvas-custom-top"
@@ -1052,10 +1053,10 @@ const Monitoring = () => {
               </div>
             </div>
           </div>
-
+</Container>
           <Footer />
         </div>
-      </div>
+      
     </>
   );
 };
