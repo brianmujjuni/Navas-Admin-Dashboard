@@ -86,7 +86,7 @@ export async function fetchClientTokens(clientId: string) {
         ? (error as { message?: string }).message
         : String(error);
     console.error("Error in fetchClientTokens:", errorMessage);
-    return { status: "error", message: errorMessage }; // Return error object
+    // return { status: "error", message: errorMessage }; // Return error object
   }
 }
 
@@ -156,7 +156,7 @@ export const deviceTokenPausePlay = async (
     return res.data;
   } catch (error: any) {
     console.error(`Error ${status}ing device subscription:`, error);
-    
+
     Alert.alert(
       "Error",
       error.message || `Failed to ${status} device subscription`
