@@ -2,6 +2,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 const API_BASE_URL = "https://narvas.3dservices.co.ug";
+type DeviceStatus = "play" | "pause";
 export async function getAllAvailableTokens() {
   try {
     const response = await axios.get(`${API_BASE_URL}/tokens`, {
@@ -88,3 +89,78 @@ export async function fetchClientTokens(clientId: string) {
     return { status: "error", message: errorMessage }; // Return error object
   }
 }
+
+
+// Timeout utility
+const timeoutPromise = (promise: Promise<any>, time: number): Promise<any> =>
+  Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("Request timed out")), time)
+    ),
+  ]);
+// Retry utility
+const withRetry = async (
+  fn: () => Promise<any>,
+  retries: number = 3
+): Promise<any> => {
+  for (let i = 0; i < retries; i++) {
+    try {
+      return await fn();
+    } catch (error) {
+      if (i === retries - 1) throw error;
+      // Exponential backoff: 1s, 2s, 4s, etc.
+      await new Promise((resolve) =>
+        setTimeout(resolve, 1000 * Math.pow(2, i))
+      );
+    }
+  }
+  throw new Error("Retry logic failed"); // Should never reach here
+};
+
+export const deviceTokenPausePlay = async (
+  deviceImei: string,
+  status: DeviceStatus
+): Promise<any> => {
+  console.log("Device IMEI and Status:", deviceImei, status);
+
+  try {
+    const payloadData = {
+      data: {
+        device_imei: deviceImei,
+      },
+    };
+
+    const endpoint =
+      status === "play"
+        ? `${API_BASE_URL}/tokens/subscriptions/restore`
+        : `${API_BASE_URL}/tokens/subscriptions/pause`;
+
+    // Wrap axios call with retry and timeout
+    const apiCall = () =>
+      timeoutPromise(
+        axios.post(endpoint, payloadData),
+        10000 // 10-second timeout
+      );
+
+    const res = await withRetry(apiCall, 3); // Retry up to 3 times
+
+    Alert.alert(
+      "Info",
+      status === "play"
+        ? "Device Subscription Restored"
+        : "Device Subscription Paused"
+    );
+
+    console.log(`${status} Response:`, res.data);
+    return res.data;
+  } catch (error: any) {
+    console.error(`Error ${status}ing device subscription:`, error);
+    
+    Alert.alert(
+      "Error",
+      error.message || `Failed to ${status} device subscription`
+    );
+    throw error;
+  }
+};

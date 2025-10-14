@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Button,
   Card,
@@ -11,35 +11,21 @@ import {
 import { FaExchangeAlt, FaSearch } from "react-icons/fa";
 import { getCookie } from "../../services/UserService";
 import { fetchClientTokens } from "../../services/tokenService";
+import { getInitials, splitWords } from "../../services/utilities/Utilities";
 
-const availableTokens = [
-  {
-    token_hours_left: "0",
-    token_hours_used: "0",
-    token_name: "lipstar_bikes",
-    token_uid: "da61aa0a-d45e-4310-b03a-46e51c0fd61a",
-  },
-  {
-    token_hours_left: "0",
-    token_hours_used: "0",
-    token_name: "lipstar_bikes",
-    token_uid: "da61aa0a-d45e-4310-b03a-46e51c0fd61c",
-  },
-  {
-    token_hours_left: "0",
-    token_hours_used: "0",
-    token_name: "lipstar_bikes",
-    token_uid: "da61aa0a-d45e-4310-b03a-46e51c0fd61b",
-  },
-];
+
 export default function TokenList() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [availableTokens, setAvailableTokens] = useState<any[]>([]);
   const logedInClientId = getCookie("_stl_ggl_ctc");
   useEffect(() => {
     const fetchUserTokens = async () => {
+      console.log("Fetching tokens for client ID:", logedInClientId);
       try {
         if (logedInClientId) {
-          const userTokens = await fetchClientTokens(logedInClientId);
+          const userTokens = await fetchClientTokens('70ae5e03-176f-4fe9-949c-cc8e25693a30');
           console.log("User Tokens:", userTokens);
+          setAvailableTokens(userTokens || []);
           // Handle user tokens as needed
         }
       } catch (err) {
@@ -65,17 +51,17 @@ export default function TokenList() {
             <Card.Body className="p-0 d-flex flex-column overflow-hidden">
               <div className="p-3 border-bottom b-white">
                 <div className="d-flex justify-content-between align-items-center">
-                  <h5 className="mb-0">Device List</h5>
+                  <h5 className="mb-0">Available Purchased Tokens</h5>
                   <div className="d-flex align-items-center">
                     <InputGroup className="me-3" style={{ width: "300px" }}>
                       <InputGroup.Text>
                         <FaSearch />
                       </InputGroup.Text>
                       <Form.Control
-                        placeholder="Search devices..."
-                        aria-label="Search devices"
-                        value=""
-                        onChange={(e) => {}}
+                        placeholder="Search token..."
+                        aria-label="Search token"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
                       />
                     </InputGroup>
                     <Button
@@ -94,16 +80,33 @@ export default function TokenList() {
                 <Table hover responsive className="mb-0">
                   <thead className="bg-light">
                     <tr>
-                      <th className="ps-4 py-3 text-nowrap">Unit Name</th>
-                      <th className="py-3 text-nowrap">IMEI</th>
-                      <th className="py-3 text-nowrap">Client Name</th>
-                      <th className="py-3 text-nowrap">Hardware</th>
-                      <th className="py-3 text-nowrap">Sim Card</th>
-                      <th className="py-3 text-nowrap">Device Status</th>
-                      <th className="pe-4 py-3 text-end">Actions</th>
+                      <th className="ps-4 py-3 text-nowrap"></th>
+                      <th className="py-3 text-nowrap">Token Name</th>
+                      <th className="py-3 text-nowrap">Number Of Tokens</th>
                     </tr>
                   </thead>
-                  
+                  <tbody>
+                    {availableTokens.map((token) => (
+                      <tr key={token.token_uid}>
+                        <td>
+                          <div
+                            className="d-inline-flex align-items-center justify-content-center rounded-circle text-white"
+                            style={{
+                              width: 50,
+                              height: 50,
+                              background: "#4b98a0",
+                            }}
+                          >
+                            {getInitials(token.token_name)}
+                          </div>
+                        </td>
+                        <td className="align-middle text-nowrap">
+                          {splitWords(token.token_name)}
+                        </td>
+                        <td className="align-middle text-nowrap">5</td>
+                      </tr>
+                    ))}
+                  </tbody>
                 </Table>
               </div>
             </Card.Body>
