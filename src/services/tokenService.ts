@@ -90,7 +90,6 @@ export async function fetchClientTokens(clientId: string) {
   }
 }
 
-
 // Timeout utility
 const timeoutPromise = (promise: Promise<any>, time: number): Promise<any> =>
   Promise.race([
@@ -118,10 +117,10 @@ const withRetry = async (
   throw new Error("Retry logic failed"); // Should never reach here
 };
 
-export const deviceTokenPausePlay = async (
+export async function deviceTokenPausePlay(
   deviceImei: string,
   status: DeviceStatus
-): Promise<any> => {
+): Promise<any> {
   console.log("Device IMEI and Status:", deviceImei, status);
 
   try {
@@ -145,8 +144,7 @@ export const deviceTokenPausePlay = async (
 
     const res = await withRetry(apiCall, 3); // Retry up to 3 times
 
-    Alert.alert(
-      "Info",
+    toast.info(
       status === "play"
         ? "Device Subscription Restored"
         : "Device Subscription Paused"
@@ -156,11 +154,8 @@ export const deviceTokenPausePlay = async (
     return res.data;
   } catch (error: any) {
     console.error(`Error ${status}ing device subscription:`, error);
+    toast.error(error.message || `Failed to ${status} device subscription`);
 
-    Alert.alert(
-      "Error",
-      error.message || `Failed to ${status} device subscription`
-    );
     throw error;
   }
-};
+}

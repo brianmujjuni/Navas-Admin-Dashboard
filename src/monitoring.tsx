@@ -9,11 +9,14 @@ import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { get } from "jquery";
+import { deviceTokenPausePlay } from "./services/tokenService";
+import Form from "react-bootstrap/Form";
 
 declare global {
   interface Window {
     imbz_hardware: (imei: string) => void;
     restore_imbz: (imei: string) => void;
+    playPauseToken: (imei: string, action: string) => void;
   }
 }
 
@@ -128,7 +131,9 @@ const Monitoring = () => {
       console.log(`Heartbeat received for ${UnitName}, no map update`);
       return; // Skip map/UI updates for heartbeat
     } else if (res.status !== "success") {
-      console.warn(`Unexpected status "${res.status}" for ${UnitName}, skipping update`);
+      console.warn(
+        `Unexpected status "${res.status}" for ${UnitName}, skipping update`
+      );
       return; // Skip updates for unknown statuses
     }
 
@@ -211,6 +216,8 @@ const Monitoring = () => {
             Restore
           </a>
         </div>
+        
+
       </div>
     `;
     const controlButtonsContainer = document.getElementById("control_buttons");
@@ -449,6 +456,12 @@ const Monitoring = () => {
         "error"
       );
     }
+  };
+
+  //pause play token on device
+  window.playPauseToken = async function (imei: string, action: string) {
+    const option = action ? "play" : "pause";
+    const response = await deviceTokenPausePlay(imei, option);
   };
 
   // Restore command handler
@@ -997,29 +1010,46 @@ const Monitoring = () => {
                         </div>
                       ) : (
                         filteredUnits.map((unit) => (
-                          <a
-                            key={unit.value}
-                            href="#!"
-                            onClick={() =>
-                              unit.billing_status === "running" &&
-                              handleUnitClick(unit)
-                            }
-                            className={`list-group-item list-group-item-action ${
-                              unit.billing_status !== "running"
-                                ? "disabled"
-                                : ""
-                            }`}
-                            style={{
-                              pointerEvents:
-                                unit.billing_status === "running"
-                                  ? "auto"
-                                  : "none",
-                              opacity:
-                                unit.billing_status === "running" ? 1 : 0.8,
-                            }}
-                          >
-                            {unit.label}
-                          </a>
+                          <div className="mb-1 " key={unit.value}>
+                            <a
+                              // key={unit.value}
+                              href="#!"
+                              onClick={() =>
+                                unit.billing_status === "running" &&
+                                handleUnitClick(unit)
+                              }
+                              className={`list-group-item list-group-item-action d-flex justify-content-between align-items-center ${
+                                unit.billing_status !== "running"
+                                  ? "disabled"
+                                  : ""
+                              }`}
+                              style={{
+                                pointerEvents:
+                                  unit.billing_status === "running"
+                                    ? "auto"
+                                    : "none",
+                                opacity:
+                                  unit.billing_status === "running" ? 1 : 0.8,
+                              }}
+                            >
+                              {unit.label}
+                              <div className="d-flex  px-3 mb-2 bg-light text-dark rounded ">
+                                <Form.Check
+                                  className="me-2"
+                                  type="switch"
+                                  id="restore-token"
+                                  label="Pause token"
+                                  checked
+                                />
+                                <Form.Check
+                                  type="switch"
+                                  id="restore-token"
+                                  label="Restore token"
+                                  checked
+                                />
+                              </div>
+                            </a>
+                          </div>
                         ))
                       )}
                     </div>
