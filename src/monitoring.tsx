@@ -16,7 +16,6 @@ declare global {
   interface Window {
     imbz_hardware: (imei: string) => void;
     restore_imbz: (imei: string) => void;
-    playPauseToken: (imei: string, action: string) => void;
   }
 }
 
@@ -459,7 +458,7 @@ const Monitoring = () => {
   };
 
   //pause play token on device
-  window.playPauseToken = async function (imei: string, action: string) {
+  const playPauseToken = async function (imei: string, action: string) {
     const option = action ? "play" : "pause";
     const response = await deviceTokenPausePlay(imei, option);
   };
@@ -1039,13 +1038,17 @@ const Monitoring = () => {
                                   type="switch"
                                   id="restore-token"
                                   label="Pause token"
-                                  checked
+                                  onClick={() =>
+                                    playPauseToken(unit.value, "pause")
+                                  }
                                 />
                                 <Form.Check
                                   type="switch"
                                   id="restore-token"
                                   label="Restore token"
-                                  checked
+                                  onClick={() =>
+                                    playPauseToken(unit.value, "play")
+                                  }
                                 />
                               </div>
                             </a>
