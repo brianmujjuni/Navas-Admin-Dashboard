@@ -59,8 +59,8 @@ function Header() {
               </button>
             </div>
 
-            <TopNotifications></TopNotifications>
-            <TopApps></TopApps>
+            {/* <TopNotifications></TopNotifications> */}
+            {/* <TopApps></TopApps> */}
             <TopSettings></TopSettings>
             <TopUserAccount></TopUserAccount>
           </div>

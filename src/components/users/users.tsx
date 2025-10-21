@@ -82,12 +82,12 @@ export default function Users() {
             <Card className="mt-1">
               <Card.Body>
                 <Row className="justify-content-end">
-                  <Col
+                  {/* <Col
                     md={9}
                     className="mb-3 mb-md-0 d-flex justify-content-end"
                   >
                     <FilterInput placeholder="Search by name, email, company" />
-                  </Col>
+                  </Col> */}
                   <Col
                     md="auto"
                     className="d-flex flex-row flex-wrap justify-content-end"

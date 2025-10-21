@@ -20,7 +20,7 @@ function NavigationBar() {
   let navItems: NavItem[] = [
     { path: "/dashboard", title: "Dashboard", icon: "ti ti-dashboard" },
     { path: "/monitoring", title: "Live", icon: "ti ti-world" },
-    // { path: "/tracks", title: "History", icon: "ti ti-antenna" },
+
     { path: "/reports", title: "Reports", icon: "ti ti-report" },
     { path: "/events-management", title: "Alerts", icon: "ti ti-bell" },
     { path: "/geofence", title: "Geofence", icon: "ti ti-fence" },
@@ -44,7 +44,8 @@ function NavigationBar() {
       icon: "ti ti-users-group",
       group: "management",
     },
-    { path: "/spartan-ai", title: "Spartan-AI", icon: "ti ti-robot" },
+    { path: "/spartan-ai", title: "Wasswa-AI", icon: "ti ti-robot" },
+    { path: "/tokens", title: "Tokens", icon: "ti ti-antenna" },
   ];
 
   // const loggedIndUserRight = getCookie("_stl_ggl_lvx");

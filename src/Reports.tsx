@@ -9,6 +9,7 @@ import {
   Spinner,
   Badge,
   InputGroup,
+  Pagination,
 } from "react-bootstrap";
 import SearchSystem from "./search_system";
 import NavigationBar from "./navbar";
@@ -25,9 +26,8 @@ import {
 } from "./services/ReportsService";
 import { toast } from "react-toastify";
 import ExportModal from "./components/global/ExportModal";
-import { FaFilePdf } from "react-icons/fa6";
+import { FaFilePdf, FaExchangeAlt, FaSearch } from "react-icons/fa";
 import { getCookie } from "./services/UserService";
-import { FaExchangeAlt, FaSearch } from "react-icons/fa";
 
 const DefaultUnitChoice = "";
 const PdfFormat = "pdf";
@@ -43,7 +43,7 @@ const Reports = () => {
   const [selectedUnits, setselectedUnits] = useState<string[]>([]);
   const [startDate, setStartDate] = useState<string | null>(null);
   const [endDate, setEndDate] = useState<string | null>(null);
-  const [client, setClient] = useState([]);
+  const [client, setClient] = useState<{ value: string; label: string }[]>([]);
   const [exportType, setExportType] = useState<string | null>(null);
   const [isFetching, setIsFetching] = useState(false);
   const [fileUrl, setFileUrl] = useState("");
@@ -75,10 +75,10 @@ const Reports = () => {
     { value: "fuel_consumption", label: "Fuel Consumption Report" },
   ];
   const logedInClientId = getCookie("_stl_ggl_ctc");
-
+// console.log('......',downloadableReports)
   useEffect(() => {
     const handleDiableInput = () => {
-      if (getCookie("_stl_ggl_lvx") == "client") {
+      if (getCookie("_stl_ggl_lvx") === "client") {
         setIsDisableInput(true);
       }
     };
@@ -111,7 +111,6 @@ const Reports = () => {
 
       try {
         const accountId = selectedClients?.[0] || logedInClientId;
-
         const response = await getDevicesByClient(accountId);
         const data = response.data.map(
           (device: { device_imei: string; device_name: string }) => ({
@@ -133,12 +132,11 @@ const Reports = () => {
     try {
       const types = [
         "trips",
-        "IGNITION_ON",
+        // "IGNITION_ON",
         "overspeeding",
         "IDILING",
         "geozone",
         "night_driving",
-        // "fuel",
         "PARKING",
       ];
       const promises = types.map((type) =>
@@ -147,6 +145,7 @@ const Reports = () => {
       const results = await Promise.all(promises);
       const validReports = results.filter(Boolean).flat();
       setDownloadableReports(validReports);
+      console.log("Fetched Reports:", validReports);
     } catch (error) {
       toast.error(`Error fetching reports: ${error}`);
     } finally {
@@ -196,6 +195,39 @@ const Reports = () => {
     currentPage * ITEMS_PER_PAGE
   );
 
+  // Pagination handler
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  // Generate pagination items
+  const renderPaginationItems = () => {
+    const items = [];
+    const maxPagesToShow = 5; // Show up to 5 page numbers
+    let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
+    let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+
+    // Adjust startPage if endPage reaches totalPages
+    if (endPage === totalPages) {
+      startPage = Math.max(1, totalPages - maxPagesToShow + 1);
+    }
+
+    for (let page = startPage; page <= endPage; page++) {
+      items.push(
+        <Pagination.Item
+          key={page}
+          active={page === currentPage}
+          onClick={() => handlePageChange(page)}
+          aria-label={`Go to page ${page}`}
+        >
+          {page}
+        </Pagination.Item>
+      );
+    }
+
+    return items;
+  };
+
   return (
     <div className="wrapper d-flex flex-column min-vh-100">
       <Header />
@@ -221,7 +253,6 @@ const Reports = () => {
                     onChange={setselectedReports}
                     placeholder="Select Report options..."
                     searchPlaceholder="Select Report options..."
-                    // disabled={false}
                   />
                 </Form.Group>
 
@@ -330,8 +361,9 @@ const Reports = () => {
                   <Button
                     className="rounded-circle btn btn-soft-primary btn-icon btn-sm me-2"
                     onClick={() => fetchReports()}
+                    aria-label="Refresh Reports"
                   >
-                    <FaExchangeAlt className="" size={20} />
+                    <FaExchangeAlt size={20} />
                   </Button>
                 </div>
 
@@ -383,43 +415,37 @@ const Reports = () => {
                     ))}
                   </tbody>
                 </Table>
+
                 {isFetching ? (
                   <div className="d-flex justify-content-center align-items-center py-5">
-                    <div className="spinner-grow text-info" role="status">
+                    <Spinner className="text-info" role="status">
                       <span className="visually-hidden">Loading...</span>
-                    </div>
-                    <h5>Loading Reports...</h5>
+                    </Spinner>
+                    <h5 className="ms-2">Loading Reports...</h5>
                   </div>
-                ) : (
-                  <Table>...</Table>
+                ) : filteredReports.length === 0 ? (
+                  <div className="d-flex justify-content-center align-items-center py-5">
+                    <h5>No Reports Available</h5>
+                  </div>
+                ) : null}
+
+                {filteredReports.length > 0 && totalPages > 1 && (
+                  <div className="d-flex justify-content-center align-items-center mt-3">
+                    <Pagination className="mb-0">
+                      <Pagination.Prev
+                        disabled={currentPage === 1}
+                        onClick={() => handlePageChange(currentPage - 1)}
+                        aria-label="Previous page"
+                      />
+                      {renderPaginationItems()}
+                      <Pagination.Next
+                        disabled={currentPage === totalPages}
+                        onClick={() => handlePageChange(currentPage + 1)}
+                        aria-label="Next page"
+                      />
+                    </Pagination>
+                  </div>
                 )}
-                <div className="d-flex justify-content-between align-items-center m-3 shadow-sm p-2 bg-light">
-                  <span>
-                    Page {currentPage} of {totalPages}
-                  </span>
-                  <div>
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      disabled={currentPage === 1}
-                      onClick={() =>
-                        setCurrentPage((prev) => Math.max(prev - 1, 1))
-                      }
-                    >
-                      Previous
-                    </Button>{" "}
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      disabled={currentPage === totalPages}
-                      onClick={() =>
-                        setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-                      }
-                    >
-                      Next
-                    </Button>
-                  </div>
-                </div>
               </Card.Body>
             </Card>
           </Col>

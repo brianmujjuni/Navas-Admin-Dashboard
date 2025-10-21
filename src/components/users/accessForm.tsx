@@ -10,10 +10,12 @@ import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Button from "react-bootstrap/Button";
 import Swal from "sweetalert2";
 
-import { z } from "zod";
+import { set, z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
+import { useMemo, useState } from "react";
+import { getClients } from "../../services/ClientsService";
 
 const isClient = getCookie("_stl_ggl_lvx") === "client";
 
@@ -42,7 +44,6 @@ const labelMap: Record<string, string> = {
   service_provider: "Service Provider",
   inhouse: "In House Account",
 };
-
 
 const accountTypeLabels: Record<string, string> = Object.fromEntries(
   Object.values(AccountType).map((type) => [type, labelMap[type] || type])
@@ -88,9 +89,11 @@ const formSchema = z
 type FormData = z.infer<typeof formSchema>;
 
 export default function AccessForm() {
+  const [clients, setClients] = useState([]);
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -140,6 +143,23 @@ export default function AccessForm() {
       });
     }
   };
+  useMemo(() => {
+    const fetchClients = async () => {
+      try {
+        const response = await getClients();
+        if (response) {
+          setClients(response.data);
+        }
+      } catch (error) {
+        Swal.fire({
+          title: "Error",
+          text: `${(error as Error).message || "Failed to fetch clients"}`,
+          icon: "error",
+        });
+      }
+    };
+    fetchClients();
+  }, []);
 
   const clearForm = (data: any) => {
     (data.accountName = ""),
@@ -152,6 +172,10 @@ export default function AccessForm() {
       (data.author = ""),
       (data.billingType = "");
   };
+  const selectedType = watch("accountType");
+  const isClientAccount = useMemo(() => {
+    return selectedType === AccountType.CLIENT;
+  }, [selectedType]);
 
   return (
     <Form
@@ -307,14 +331,33 @@ export default function AccessForm() {
             label="Root Account"
             className="mb-1"
           >
-            <Form.Control
-              placeholder="Root Account"
-              type="text"
-              value={getCookie("_stl_ggl_ctp") || ""}
-              disabled
-              isInvalid={!!errors.rootAccount}
-              {...register("rootAccount")}
-            />
+            {isClientAccount ? (
+              <Form.Select
+                aria-label="Root Account"
+                isInvalid={!!errors.rootAccount}
+                {...register("rootAccount")}
+              >
+                <>
+                  <option value="">Select Root Account</option>
+
+                  {clients.map((client: any) => (
+                    <option key={client.id} value={client.client_uid}>
+                      {client.client_name}
+                    </option>
+                  ))}
+                </>
+              </Form.Select>
+            ) : (
+              <Form.Control
+                type="text"
+                placeholder="Root Account"
+                value={getCookie("_stl_ggl_ctp") || ""}
+                disabled
+                isInvalid={!!errors.rootAccount}
+                {...register("rootAccount")}
+              />
+            )}
+
             <Form.Control.Feedback type="invalid">
               {errors.rootAccount?.message}
             </Form.Control.Feedback>

@@ -107,7 +107,7 @@ export default function createAssets({ isModalOpen, onClose }: createAssets) {
             <Row md={12}>
               <Col md={6}>
                 <Form.Group controlId="formUnitVendor">
-                  <Form.Label>Unit Vendor</Form.Label>
+                  <Form.Label>Unit Modal</Form.Label>
                   <Form.Select
                     aria-label="Unit Vendor select"
                     required
@@ -190,6 +190,9 @@ export default function createAssets({ isModalOpen, onClose }: createAssets) {
                       <option value="gt06n-device">
                         GT06N Protocol Device
                       </option>
+                       <option value="et01">
+                        ET01
+                      </option>
                     </optgroup>
                     {/* Add more vendors as needed */}
                   </Form.Select>
@@ -213,6 +216,7 @@ export default function createAssets({ isModalOpen, onClose }: createAssets) {
                     <option value="teltonika">Teltonika</option>
                     <option value="other">GT06N Manfacturer</option>
                     <option value="xirgo_global">Xirgo Global</option>
+                    <option value="king sword">King Sword</option>
                     {/* Add more vendors as needed */}
                   </Form.Select>
                   <Form.Control.Feedback type="invalid">

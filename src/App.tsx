@@ -16,6 +16,7 @@ import SpartanAI from "./spartan-ai";
 import PrivateRoute from "./PrivateRoute";
 import { ToastContainer } from "react-toastify";
 import Groups from "./components/groups/Groups";
+import Token from "./components/tokens/index";
 function App() {
   return (
     <>
@@ -36,6 +37,7 @@ function App() {
           <Route path="/events-management" element={<EventsManagement />} />
           <Route path="/spartan-ai" element={<SpartanAI />} />
           <Route path="/groups" element={<Groups />} />
+          <Route path="/tokens" element={<Token />} />
           </Route>
         </Routes>
       </BrowserRouter>
