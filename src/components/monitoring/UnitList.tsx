@@ -4,6 +4,7 @@ import { Card, Form, InputGroup } from "react-bootstrap";
 // import { Preloader } from "../uis-basics/preloader";
 import { Unit } from "./types";
 import { UnitItem } from "./UnitItem";
+import Preloader from "./Preloader";
 
 interface Props {
   units: Unit[];
@@ -38,7 +39,9 @@ export const UnitList = ({
           <h5 className="mb-0">Fleet Monitoring</h5>
         </Card.Header>
         <Card.Body className="d-flex align-items-center justify-content-center">
-          {/* <Preloader /> */}
+          {/* <Preloader fullscreen text="Initializing Map..." /> */}
+          {/* <Preloader /> Default medium size */}
+          <Preloader size="lg"  />
         </Card.Body>
       </Card>
     );
