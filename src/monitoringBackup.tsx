@@ -11,6 +11,7 @@ import Swal from "sweetalert2";
 import { get } from "jquery";
 import { deviceTokenPausePlay } from "./services/tokenService";
 import Form from "react-bootstrap/Form";
+import { Container } from "react-bootstrap";
 
 declare global {
   interface Window {
@@ -532,12 +533,14 @@ const Monitoring = () => {
 
   return (
     <>
-      <div className="wrapper">
+      <div className="wrapper wrapper d-flex flex-column min-vh-100">
         <Header />
         <SearchSystem />
         <NavigationBar />
 
-        <div className="page-content">
+        <div className="container-fluid flex-grow-1">
+          <Container fluid></Container>
+
           <div className="page-container" style={{ position: "relative" }}>
             {/* --- Place the offcanvas here --- */}
             <div

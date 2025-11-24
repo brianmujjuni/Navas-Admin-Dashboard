@@ -1,7 +1,7 @@
 import { Routes, Route, BrowserRouter } from "react-router-dom";
 import Dashboard from "./Dashboard";
 import Login from "./Login";
-import Monitoring from "./monitoring";
+import Monitoring from "./components/monitoring/monitoring";
 import Tracks from "./tracks";
 import UnitsList from "./UnitsManagement";
 import Reports from "./Reports";
