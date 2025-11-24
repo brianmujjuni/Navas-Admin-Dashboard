@@ -133,7 +133,7 @@ export default function Monitoring() {
         <SearchSystem />
         <NavigationBar />
 
-        <Container fluid className="flex-grow-1 position-relative">
+        <Container fluid className="flex-grow-1 position-relative mt-2">
           <div className="row g-3 h-100">
             <div className="col-md-4">
               <UnitList
