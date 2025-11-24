@@ -75,7 +75,7 @@ const Reports = () => {
     { value: "fuel_consumption", label: "Fuel Consumption Report" },
   ];
   const logedInClientId = getCookie("_stl_ggl_ctc");
-// console.log('......',downloadableReports)
+  // console.log('......',downloadableReports)
   useEffect(() => {
     const handleDiableInput = () => {
       if (getCookie("_stl_ggl_lvx") === "client") {
@@ -105,23 +105,25 @@ const Reports = () => {
 
   useEffect(() => {
     const fetchDevices = async () => {
-      if (!selectedClients?.length && !logedInClientId) {
-        return setUnits([]);
-      }
+      if (selectedClients.length > 0) {
+        if (!selectedClients?.length && !logedInClientId) {
+          return setUnits([]);
+        }
 
-      try {
-        const accountId = selectedClients?.[0] || logedInClientId;
-        const response = await getDevicesByClient(accountId);
-        const data = response.data.map(
-          (device: { device_imei: string; device_name: string }) => ({
-            value: device.device_imei,
-            label: device.device_name,
-          })
-        );
-        setUnits(data);
-      } catch (error) {
-        toast.error(`${error}`);
-        setUnits([]);
+        try {
+          const accountId = selectedClients?.[0] || logedInClientId;
+          const response = await getDevicesByClient(accountId);
+          const data = response.data.map(
+            (device: { device_imei: string; device_name: string }) => ({
+              value: device.device_imei,
+              label: device.device_name,
+            })
+          );
+          setUnits(data);
+        } catch (error) {
+          toast.error(`${error}`);
+          setUnits([]);
+        }
       }
     };
     fetchDevices();
@@ -154,7 +156,9 @@ const Reports = () => {
   };
 
   useEffect(() => {
-    fetchReports();
+    if (selectedClients.length > 0) {
+      fetchReports();
+    }
   }, []);
 
   const handleFilterReports = async () => {

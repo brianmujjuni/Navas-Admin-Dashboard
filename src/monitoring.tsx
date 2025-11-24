@@ -33,7 +33,7 @@ const center = {
 
 const Monitoring = () => {
   const [unitsList, setUnitsList] = useState<
-    { value: string; label: string; uuid: string; billing_status: string }[]
+    { value: string; label: string; uuid: string; billing_status: string,subscription_status: string }[]
   >([]);
   const [canvasLoading, setCanvasLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -1014,21 +1014,21 @@ const Monitoring = () => {
                               // key={unit.value}
                               href="#!"
                               onClick={() =>
-                                unit.billing_status === "running" &&
+                                unit.subscription_status === "running" &&
                                 handleUnitClick(unit)
                               }
                               className={`list-group-item list-group-item-action d-flex justify-content-between align-items-center ${
-                                unit.billing_status !== "running"
-                                  ? "disabled"
+                                unit.subscription_status !== "running"
+                                  ? "disable"
                                   : ""
                               }`}
                               style={{
                                 pointerEvents:
-                                  unit.billing_status === "running"
+                                  unit.subscription_status === "running"
                                     ? "auto"
-                                    : "none",
+                                    : "auto",
                                 opacity:
-                                  unit.billing_status === "running" ? 1 : 0.8,
+                                  unit.subscription_status === "running" ? 1 : 1,
                               }}
                             >
                               {unit.label}
