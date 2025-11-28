@@ -40,7 +40,7 @@ export default function Monitoring() {
     },
     () => {
       setIsLoading(false);
-      Swal.fire("Offline", "Device is not sending data", "warning");
+      // Swal.fire("Offline", "Device is not sending data", "warning");
     }
   );
 
