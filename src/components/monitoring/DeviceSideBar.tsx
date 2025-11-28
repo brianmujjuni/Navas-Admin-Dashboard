@@ -164,7 +164,7 @@ export const DeviceSidebar = ({ isOpen, isLoading, unitName, data, onClose, onLo
                 </svg>
               </span>
               <div>
-                <div className="fw-bold">Coords</div>
+                <div className="fw-bold">Coordinates</div>
                 <div className="text-muted">{data.data_latitude}, {data.data_longitude}</div>
               </div>
               </div>
