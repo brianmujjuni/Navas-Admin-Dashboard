@@ -32,17 +32,49 @@ export default function Monitoring() {
     (data, unitName) => {
       setIsLoading(false);
       setDeviceData(data);
+      console.log(`Data received for ${unitName}:`, data);
       const lat = parseFloat(data.data_latitude);
       const lng = parseFloat(data.data_longitude);
       if (!isNaN(lat) && !isNaN(lng)) {
         setPosition({ lat, lng });
       }
     },
+
     () => {
       setIsLoading(false);
+      if(deviceData === null) {
+        Swal.fire("Offline", "Device is not sending data", "warning");
+      }
       // Swal.fire("Offline", "Device is not sending data", "warning");
     }
   );
+
+   // Handle different status cases
+      // if (res.status === "no_data") {
+      //   setCanvasLoading(false);
+      //   Swal.fire({
+      //     icon: "error",
+      //     title: "Device Offline",
+      //     text: "The device is not sending any data yet",
+      //   });
+      //   if (eventSourceRef.current) {
+      //     eventSourceRef.current.close();
+      //     eventSourceRef.current = null;
+      //   }
+      //   return;
+      // } else if (res.status === "heartbeat") {
+      //   console.log(`Heartbeat received for ${UnitName}, no map update`);
+      //   return; // Skip map/UI updates for heartbeat
+      // } else if (res.status !== "success") {
+      //   console.warn(
+      //     `Unexpected status "${res.status}" for ${UnitName}, skipping update`
+      //   );
+      //   return; // Skip updates for unknown statuses
+      // }
+
+
+
+
 
   useEffect(() => {
     axios
