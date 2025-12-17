@@ -44,7 +44,7 @@ function NavigationBar() {
       icon: "ti ti-users-group",
       group: "management",
     },
-    { path: "/spartan-ai", title: "Wasswa-AI", icon: "ti ti-robot" },
+    { path: "/spartan-ai", title: "Waswa-AI", icon: "ti ti-robot" },
     { path: "/tokens", title: "Tokens", icon: "ti ti-antenna" },
   ];
 
